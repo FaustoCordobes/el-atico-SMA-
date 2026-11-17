@@ -134,6 +134,42 @@ main{min-height:60vh}
 .juego small{opacity:.9;font-size:.78rem;position:relative}
 .juego::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:96px;border-radius:10px;border:3px solid #ffffff55;transform:rotate(18deg)}
 
+/* ---------- Club del Ático ---------- */
+.cuenta-btn{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--borde);text-decoration:none;font-weight:700;color:var(--tinta);white-space:nowrap}
+.cuenta-btn:hover,.cuenta-btn.act{border-color:var(--rojo);color:var(--rojo-btn)}
+.club-hero{background:linear-gradient(135deg,#1A202C,#44337A 60%,#9B2C2C);color:#fff}
+.club-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:40px;padding-bottom:40px}
+.club-hero h1{color:#fff} .club-hero p{color:#E2E8F0;max-width:520px}
+.club-hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.club-hero .btn-out{background:transparent;color:#fff;border-color:#ffffff66}
+.club-card{justify-self:center;width:300px;aspect-ratio:1.6;border-radius:18px;padding:20px;background:linear-gradient(135deg,#E53E3E,#6B46C1);box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.club-card::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:#ffffff1f}
+.club-card small{letter-spacing:.2em;font-weight:700;opacity:.85;font-size:.7rem} .club-card b{font-family:var(--f-tit);font-size:1.3rem;margin-top:auto} .club-card span{font-weight:600}
+.club-card .nivel{align-self:flex-start}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.club-ic{font-size:1.8rem;margin-bottom:6px}
+.caja h3+p{margin:0;color:var(--gris);font-size:.92rem}
+.nivel{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff;color:var(--tinta);border:2px solid var(--nc)}
+.nivel-card{border-top:5px solid var(--nc)}
+.premio{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.premio b{color:var(--tinta)} .premio small{color:var(--gris)}
+.premio-pts{align-self:flex-start;background:var(--violeta);color:#fff;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.rank .pos{font-size:1.15rem;font-weight:800;width:44px} .rank tr.yo td{background:#FFFAF0}
+.cuenta-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.avatar{width:64px;height:64px;border-radius:50%;color:#fff;display:grid;place-items:center;font-family:var(--f-tit);font-weight:800;font-size:1.4rem;flex:none}
+.pts-box{background:var(--tinta);color:#fff;border-radius:16px;padding:14px 20px;text-align:center;min-width:180px}
+.pts-box b{display:block;font-family:var(--f-tit);font-size:2.2rem;line-height:1.1} .pts-box small{opacity:.8;font-size:.78rem}
+.barra{height:12px;border-radius:999px;background:#EDF2F7;overflow:hidden;margin-top:8px} .barra span{display:block;height:100%;background:linear-gradient(90deg,#E53E3E,#6B46C1);border-radius:999px}
+.cupon{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px dashed #B794F4;background:#FAF5FF;border-radius:12px;padding:12px;margin-top:8px;flex-wrap:wrap}
+.cupon b{display:block;color:var(--tinta);font-size:.92rem} .cupon small{color:var(--gris);font-size:.78rem}
+.cupon code{font-weight:800;font-size:.95rem;color:var(--violeta);background:#fff;padding:4px 8px;border-radius:6px}
+.cupon.usado{opacity:.55;border-color:var(--borde);background:var(--suave)}
+.premio-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F1F1F3}
+.premio-row:last-child{border:0} .premio-row b{display:block;font-size:.9rem;color:var(--tinta)} .premio-row small{color:var(--violeta);font-weight:700;font-size:.8rem}
+.pts-line{font-size:.85rem;color:var(--violeta);font-weight:600}
+.club-mini{background:#FAF5FF;border:1px solid #D6BCFA;border-radius:12px;padding:10px 12px;font-size:.88rem;margin-top:12px}
+.banda-club{background:linear-gradient(120deg,#44337A,#1A202C)}
+
 /* ---------- Calendario arriba de todo ---------- */
 .cal-top{background:linear-gradient(180deg,#FFF5F5,#fff);padding-top:26px;padding-bottom:30px;border-bottom:1px solid var(--borde)}
 
@@ -329,7 +365,7 @@ main{min-height:60vh}
 .mp-head{background:#009EE3;color:#fff;border-radius:12px;padding:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
 
 /* ---------- Panel del local ---------- */
-.panel{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 44px);background:var(--suave)}
+.panel{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 44px);background:linear-gradient(90deg,#14181F 230px,var(--suave) 230px)}
 .p-side{background:#14181F;color:#CBD5E0;padding:18px 12px;position:sticky;top:0;height:calc(100vh - 44px);overflow:auto}
 .p-side .logo{color:#fff;margin:0 6px 20px}
 .p-tab{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#CBD5E0;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:600;text-align:left;min-height:44px}
@@ -390,6 +426,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:720px}
   .hero-art{display:none}
   .beneficios{grid-template-columns:1fr 1fr}
   .promo,.bienv{grid-template-columns:1fr}
+  .club-hero .wrap{grid-template-columns:1fr} .club-card{width:100%;max-width:320px}
+  .g4{grid-template-columns:1fr 1fr}
+  .cuenta-btn{display:none}
+  .pts-box{width:100%}
   .promo-txt{padding:22px} .promo-img{min-height:160px;order:-1}
   .red-card .r-go{display:none}
   .grupos{grid-template-columns:1fr 1fr;gap:8px}
@@ -410,14 +450,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:720px}
   .card-body{padding:10px}
   .card .btn{min-height:42px;padding:8px 10px;font-size:.85rem;white-space:normal}
   .precios strong{font-size:1.05rem}
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borde);z-index:60;padding-bottom:env(safe-area-inset-bottom)}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borde);z-index:60;padding-bottom:env(safe-area-inset-bottom)}
   .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;font-size:.7rem;font-weight:600;text-decoration:none;color:var(--gris);border:0;background:none;cursor:pointer;position:relative}
   .bnav .act{color:var(--rojo-btn)}
   .bnav .badge{position:absolute;top:6px;left:calc(50% + 4px);background:var(--rojo);color:#fff;border-radius:999px;font-size:.65rem;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
   body.tienda{padding-bottom:58px}
   #toasts{bottom:76px}
   .cookies{bottom:70px}
-  .panel{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr;background:var(--suave)}
   .p-side{position:sticky;top:0;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;z-index:30}
   .p-side .logo{display:none}
   .p-tab{width:auto;flex:none;padding:8px 12px}
@@ -447,7 +487,7 @@ const CONFIG = {
 };
 
 /* ---------- Almacenamiento seguro (funciona aunque localStorage falle) ---------- */
-const KEY = 'aticoHisui_beta_v3';
+const KEY = 'aticoHisui_beta_v5';
 const memoria = {};
 function sGet(k){ try{ const v = localStorage.getItem(k); return v === null ? (memoria[k] ?? null) : v; }catch(e){ return memoria[k] ?? null; } }
 function sSet(k,v){ memoria[k] = v; try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
@@ -480,6 +520,8 @@ const I = {
   carta:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>',
   pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
   reloj:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  user:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  estrella:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   ig:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
   wa:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.2 1.3z"/></svg>'
 };
@@ -629,7 +671,7 @@ function seed(){
     pedidoEj(1002, ahora-5*3600000, 'Martín Gómez', [['p9',1]], 'pais', 'transfer', 'Pendiente de pago', productos, config),
     pedidoEj(1003, ahora-2*3600000, 'Sofía Ríos', [['p19',1],['p20',4]], 'sma', 'mp', 'Pagado', productos, config)
   ];
-  return {config, productos, singles:[], eventos, clases, posts, pedidos, mensajes:[], proximo:1004};
+  return {config, productos, singles:[], eventos, clases, posts, pedidos, mensajes:[], proximo:1004, ...seedClub()};
 }
 function descPorTipo(tipo, pre){
   const base = {
@@ -654,7 +696,7 @@ function pedidoEj(num, t, nombre, items, entrega, pago, estado, productos, confi
 let db, cart;
 function cargar(){
   try{ db = JSON.parse(sGet(KEY)) || null; }catch(e){ db = null; }
-  if(!db || !db.productos) db = seed();
+  if(!db || !db.productos || !db.usuarios) db = seed();
   try{ cart = JSON.parse(sGet(KEY+'_cart')) || []; }catch(e){ cart = []; }
 }
 function guardar(){
@@ -724,7 +766,13 @@ function calc(){
   let envio = 0;
   if(st.co.entrega === 'sma') envio = gratis ? 0 : db.config.costoSMA;
   if(st.co.entrega === 'pais'){ const z = zonaDe(st.co.provincia); envio = gratis ? 0 : (z ? z.costo : null); }
-  return {items, sub, desc, envio, gratis, total: sub - desc + (envio || 0)};
+  // Club del Ático: descuento por nivel + cupón canjeado
+  const u = usuarioActual(), nivel = u ? nivelDe(u) : null;
+  const descNivel = nivel && nivel.desc ? Math.round(sub*nivel.desc/100) : 0;
+  const cup = u && st.co.cupon ? cuponesUsables(u).find(c => c.codigo === st.co.cupon) : null;
+  const descCupon = cup ? (cup.tipo === 'pct' ? Math.round(sub*cup.valor/100) : Math.min(cup.valor, sub)) : 0;
+  const total = Math.max(0, sub - desc - descNivel - descCupon) + (envio || 0);
+  return {items, sub, desc, envio, gratis, total, nivel, descNivel, cup, descCupon, puntos:puntosPorMonto(total)};
 }
 const zonaDe = prov => db.config.zonas.find(z => z.prov.includes(prov));
 const PROVINCIAS = ['Buenos Aires','CABA','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
@@ -751,7 +799,7 @@ function track(evento, params){ if(st.modo !== 'tienda') return; try{ if(window.
 /* =========================================================
    RUTEO por hash (#inicio, #productos-pokemon, #producto-p3, #panel…)
    ========================================================= */
-const VISTAS = ['inicio','productos','producto','singles','torneos','clases','comunidad','post','nosotros','checkout','gracias','panel'];
+const VISTAS = ['inicio','productos','producto','singles','torneos','clases','comunidad','post','nosotros','checkout','gracias','club','cuenta','panel'];
 function leerHash(){
   const h = (location.hash || '#inicio').slice(1);
   const i = h.indexOf('-');
@@ -785,7 +833,7 @@ function render(){
   document.title = tituloVista();
 }
 function tituloVista(){
-  const t = {inicio:'Tienda TCG en San Martín de los Andes', productos:'Productos', singles:'Singles', torneos:'Torneos de la semana', clases:'Clases de TCG', comunidad:'Comunidad', nosotros:'Nosotros y contacto', checkout:'Finalizar compra', gracias:'¡Gracias por tu compra!'}[st.vista];
+  const t = {inicio:'Tienda TCG en San Martín de los Andes', productos:'Productos', singles:'Singles', torneos:'Torneos de la semana', clases:'Clases de TCG', comunidad:'Comunidad', nosotros:'Nosotros y contacto', checkout:'Finalizar compra', club:'Club del Ático', cuenta:'Mi cuenta', gracias:'¡Gracias por tu compra!'}[st.vista];
   if(st.vista === 'producto'){ const p = buscarItem(st.param); return (p ? p.nombre : 'Producto') + ' — El Ático de Hisui SMA'; }
   return 'El Ático de Hisui SMA — ' + (t || 'Tienda');
 }
@@ -801,6 +849,8 @@ function vista(){
     case 'nosotros': return vNosotros();
     case 'checkout': return vCheckout();
     case 'gracias': return vGracias();
+    case 'club': return vClub();
+    case 'cuenta': return vCuenta();
     default: return vInicio();
   }
 }
@@ -809,7 +859,7 @@ function barraDemo(){
   <div class="seg" role="tablist" aria-label="Cambiar vista"><button class="${st.modo==='tienda'?'on':''}" data-a="modo" data-m="tienda"><span class="solo-desk">Vista cliente</span><span class="solo-movil">Tienda</span></button><button class="${st.modo==='panel'?'on':''}" data-a="modo" data-m="panel"><span class="solo-desk">Panel del local</span><span class="solo-movil">Panel</span></button></div>
   <button class="reset" data-a="reset">Restablecer<span class="solo-desk"> datos de ejemplo</span></button></div></div>`;
 }
-const NAV = [['inicio','Inicio'],['productos','Productos'],['singles','Singles'],['torneos','Torneos'],['clases','Clases'],['comunidad','Comunidad'],['nosotros','Nosotros']];
+const NAV = [['inicio','Inicio'],['productos','Productos'],['singles','Singles'],['torneos','Torneos'],['clases','Clases'],['comunidad','Comunidad'],['club','Club ⭐'],['nosotros','Nosotros']];
 function header(){
   const e = estadoLocal(), n = cantCarrito();
   const act = v => (st.vista === v || (v === 'productos' && st.vista === 'producto') || (v === 'comunidad' && st.vista === 'post')) ? 'act' : '';
@@ -819,6 +869,7 @@ function header(){
     <a class="logo" href="#inicio" aria-label="El Ático de Hisui SMA, ir al inicio">${logoSvg()}<span><b>El Ático</b><small>de Hisui <span class="sma">SMA</span></small></span></a>
     <form class="buscador" data-form="buscar" role="search"><input name="q" type="search" placeholder="Buscar cartas, sobres, mazos…" aria-label="Buscar productos" value="${esc(st.f.q)}"><button aria-label="Buscar">${I.bus}</button></form>
     <span class="estado ${e.abierto?'on':'off'}" title="${e.texto}">${e.texto.replace(/ · (.*)$/, '<span class="est-det"> · $1</span>')}</span>
+    ${(() => { const u = usuarioActual(); return `<a class="cuenta-btn ${st.vista==='cuenta'?'act':''}" href="#cuenta" aria-label="${u ? 'Mi cuenta' : 'Ingresar'}">${I.user}<span class="solo-desk">${u ? esc(nombreCorto(u.nombre)) + ' · ' + ptsDisponibles(u) + ' pts' : 'Ingresar'}</span></a>`; })()}
     <button class="carrito-btn" data-a="carrito" aria-label="Abrir carrito">${I.cart}<span class="solo-desk">Carrito</span><span class="badge">${n}</span></button>
   </div>
   <nav class="nav" aria-label="Principal"><div class="wrap">
@@ -841,6 +892,7 @@ function bottomNav(){
     <a class="${a('inicio')}" href="#inicio">${I.home}Inicio</a>
     <a class="${a('productos')}" href="#productos">${I.grid}Productos</a>
     <a class="${a('torneos')}" href="#torneos">${I.trofeo}Torneos</a>
+    <a class="${a('club')||a('cuenta')}" href="#${usuarioActual()?'cuenta':'club'}">${I.estrella}${usuarioActual()?'Mi cuenta':'Club'}</a>
     <button data-a="carrito" aria-label="Carrito">${I.cart}Carrito${n?`<span class="badge">${n}</span>`:''}</button>
   </nav>`;
 }
@@ -939,6 +991,7 @@ function vInicio(){
   <section class="sec sec-alt"><div class="wrap"><div class="sec-hdr"><div><h2>Destacados</h2><p>Lo más buscado del Ático</p></div><a class="link" href="#productos">Ver todos los productos</a></div>
     <div class="grilla">${dest.map(card).join('')}</div></div></section>
   ${bienvenida()}
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="banda banda-club"><div><h2>⭐ Club del Ático</h2><p>Sumá puntos con tus compras y torneos, subí de nivel y canjealos por descuentos, sobres o inscripciones gratis.</p></div><a class="btn" href="#club">Ver ranking y premios</a></div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><div class="banda"><div><h2>Clases de Pokémon TCG</h2><p>Para chicos, adolescentes y adultos. Aprendé a jugar desde cero con mazos del local.</p></div><a class="btn" href="#clases">Ver horarios</a></div></div></section>
   <section class="sec sec-alt"><div class="wrap"><div class="sec-hdr"><div><h2>El Ático Comunidad</h2><p>Resultados, guías y novedades</p></div><a class="link" href="#comunidad">Ver todo</a></div>
     <div class="g3">${[...db.posts].sort((a,b) => b.fecha.localeCompare(a.fecha)).slice(0,3).map(postCard).join('')}</div></div></section>
@@ -1070,7 +1123,7 @@ function vProducto(){
   <div class="ficha"><div class="ficha-img"><img src="${imgP(p)}" alt="${esc(p.nombre)}"><div class="badges">${o?`<span class="b b-off">${o}% OFF</span>`:''}${p.nuevo?'<span class="b b-new">Nuevo</span>':''}${p.preventa?'<span class="b b-pre">Preventa</span>':''}${envioGratisP(p)?'<span class="b b-env">Envío gratis</span>':''}</div></div>
     <div><span class="card-cat">${esc(c.n)} · ${esc(p.tipo)}</span><h1 style="margin-top:6px">${esc(p.nombre)}</h1>
       <div class="precios">${o?`<s>${$$(p.antes)}</s>`:''}<strong>${$$(p.precio)}</strong></div>
-      <div class="transf">${$$(precioTransf(p.precio))} pagando con transferencia (${db.config.descTransfer}% OFF)</div>
+      <div class="transf">${$$(precioTransf(p.precio))} pagando con transferencia (${db.config.descTransfer}% OFF)</div><div class="pts-line">⭐ Sumás ${puntosPorMonto(p.precio)} puntos del Club del Ático</div>
       <p class="stock-txt" style="color:${ag?'var(--rojo-btn)':p.stock<=3?'var(--ambar)':'var(--verde)'}">${ag?'Sin stock por ahora':p.preventa?`Preventa · quedan ${p.stock} reservas`:p.stock<=3?`¡Últimas ${p.stock} unidades!`:'En stock'}</p>
       ${p.llegada?`<p class="aviso">${esc(p.llegada)}</p>`:''}
       ${p.limite?`<p class="limite">Máximo ${p.limite} por cliente</p>`:''}
@@ -1219,7 +1272,9 @@ function vCheckout(){
   <div class="co"><div>
     <section class="paso"><h2><span class="num">1</span>Tus datos</h2><div class="campos">
       ${campo('nombre','Nombre y apellido','text',true,'autocomplete="name"')}${campo('email','Email','email',false,'autocomplete="email"')}${campo('tel','Teléfono (con código de área)','tel',false,'autocomplete="tel" inputmode="tel"')}
-    </div><p style="font-size:.8rem;color:var(--gris);margin:10px 0 0">Te enviamos la confirmación del pedido por email. No hace falta crear una cuenta.</p></section>
+    </div>${usuarioActual() ? `<div class="club-mini">⭐ Comprando como <b>${esc(usuarioActual().nombre)}</b> · ${badgeNivel(k.nivel)} · ${ptsDisponibles(usuarioActual())} pts</div>`
+      : `<div class="club-mini">⭐ ¿Sos del <b>Club del Ático</b>? <button class="link" data-a="irCuenta">Ingresá o creá tu cuenta</button> y sumá <b>${k.puntos} puntos</b> con esta compra.</div>`}
+    <p style="font-size:.8rem;color:var(--gris);margin:10px 0 0">Te enviamos la confirmación del pedido por email. No hace falta crear una cuenta para comprar.</p></section>
     <section class="paso"><h2><span class="num">2</span>Entrega</h2>
       ${opc('entrega','retiro','Retiro en el local',`${esc(c.direccion)} · en horario de atención`,'Gratis')}
       ${opc('entrega','sma','Envío a domicilio en San Martín de los Andes','Lo llevamos en 24 a 48 h hábiles', k.gratis?'Gratis':$$(c.costoSMA))}
@@ -1234,14 +1289,18 @@ function vCheckout(){
       ${opc('pago','mp','Mercado Pago','Tarjeta de crédito, débito, dinero en cuenta o cuotas')}
       ${opc('pago','transfer',`Transferencia bancaria · ${c.descTransfer}% OFF`,'Te mostramos el alias y CBU al confirmar. Subís el comprobante y listo.', '−'+$$(Math.round(k.sub*c.descTransfer/100)))}
       ${co.entrega==='retiro'?opc('pago','local','Pagar al retirar','Efectivo, débito o crédito en el local. Te guardamos el pedido 72 h.'):''}
+      ${cuponesUsables(usuarioActual()).length ? `<div class="campo" style="margin-top:10px"><label for="co-cupon">🎟️ Usar un cupón del Club</label><select id="co-cupon" class="sel" data-ch="co-cupon"><option value="">No usar cupón</option>${cuponesUsables(usuarioActual()).map(c => `<option value="${esc(c.codigo)}" ${st.co.cupon===c.codigo?'selected':''}>${esc(c.nombre)} (${esc(c.codigo)})</option>`).join('')}</select></div>` : ''}
       <div class="campo" style="margin-top:10px"><label for="co-nota">Notas para el local (opcional)</label><textarea id="co-nota" class="inp" rows="2" data-in="co" data-k="nota" data-clarity-mask="true">${esc(co.nota)}</textarea></div>
     </section></div>
     <aside class="paso resumen"><h2>Resumen</h2>
       ${k.items.map(i => `<div class="r-item"><img src="${i.id[0]==='s'?imgS(i.item):imgP(i.item)}" alt=""><div style="flex:1">${esc(i.item.nombre)}<br><small style="color:var(--gris)">x${i.qty}</small></div><b>${$$(i.item.precio*i.qty)}</b></div>`).join('')}
       <div style="margin-top:10px"><div class="r-fila"><span>Subtotal</span><span>${$$(k.sub)}</span></div>
       ${k.desc?`<div class="r-fila transf"><span>Descuento transferencia</span><span>−${$$(k.desc)}</span></div>`:''}
+      ${k.descNivel?`<div class="r-fila transf"><span>Nivel ${esc(k.nivel.n)} (${k.nivel.desc}% OFF)</span><span>−${$$(k.descNivel)}</span></div>`:''}
+      ${k.descCupon?`<div class="r-fila transf"><span>Cupón ${esc(k.cup.codigo)}</span><span>−${$$(k.descCupon)}</span></div>`:''}
       <div class="r-fila"><span>Envío</span><span>${co.entrega==='retiro'?'Gratis':k.envio===null?'Elegí provincia':k.envio===0?'Gratis':$$(k.envio)}</span></div>
-      <div class="r-fila r-total"><span>Total</span><span>${$$(k.total)}</span></div></div>
+      <div class="r-fila r-total"><span>Total</span><span>${$$(k.total)}</span></div>
+      <div class="pts-line" style="text-align:center;margin-top:8px">⭐ ${usuarioActual() ? 'Con esta compra sumás' : 'Con cuenta del Club sumarías'} <b>${k.puntos} puntos</b></div></div>
       <button class="btn btn-rojo btn-block" style="margin-top:14px" data-a="confirmar">${co.pago==='mp'?'Pagar con Mercado Pago':'Confirmar pedido'}</button>
       <p style="font-size:.78rem;color:var(--gris);margin:10px 0 0;text-align:center">Al confirmar aceptás los <button class="link" data-a="info" data-i="terminos">términos y condiciones</button>.</p>
     </aside></div></div>`;
@@ -1278,9 +1337,11 @@ function crearPedido(estado){
   const ped = {num, fecha:new Date().toISOString(), cliente:{nombre:co.nombre.trim(), email:co.email.trim(), tel:co.tel.trim()},
     items:k.items.map(i => ({id:i.id, nombre:i.item.nombre, precio:i.item.precio, qty:i.qty})),
     entrega:{tipo:co.entrega, direccion:co.direccion, ciudad:co.entrega==='sma'?'San Martín de los Andes':co.ciudad, provincia:co.entrega==='pais'?co.provincia:'Neuquén', cp:co.cp},
-    pago:co.pago, subtotal:k.sub, descuento:k.desc, envio:k.envio||0, total:k.total, estado, nota:co.nota, comprobante:'', stockDevuelto:false};
+    pago:co.pago, subtotal:k.sub, descuento:k.desc, envio:k.envio||0, total:k.total, estado, nota:co.nota, comprobante:'', stockDevuelto:false,
+    uid:st.uid || '', descNivel:k.descNivel, descCupon:k.descCupon, cupon:k.cup ? k.cup.codigo : ''};
+  if(k.cup){ k.cup.usado = true; k.cup.usadoFecha = ped.fecha; st.co.cupon = ''; }
   k.items.forEach(i => { i.item.stock -= i.qty; i.item.ventas = (i.item.ventas||0) + i.qty; });
-  db.pedidos.unshift(ped); guardar();
+  db.pedidos.unshift(ped); puntosPedido(ped); guardar();
   track('purchase', {transaction_id:String(num), currency:'ARS', value:k.total, shipping:k.envio||0, items:ped.items.map(i => ({item_id:i.id, item_name:i.nombre, price:i.precio, quantity:i.qty}))});
   cart = []; guardarCarrito(); st.ultimo = num; st.errores = {}; cerrarModal(); ir('gracias');
 }
@@ -1300,8 +1361,9 @@ function vGracias(){
   return `<div class="wrap" style="max-width:720px;padding:30px 16px 50px"><div style="text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:#C6F6D5;color:var(--verde);display:grid;place-items:center;margin:0 auto 12px;font-size:2rem">✔</div>
     <h1>¡Gracias, ${esc(p.cliente.nombre.split(' ')[0])}!</h1><p style="color:var(--gris)">Tu pedido <b>#${p.num}</b> quedó registrado. Te mandamos el detalle a <b>${esc(p.cliente.email)}</b> <span class="sim">Simulado</span></p></div>
     ${extra}
+    ${p.uid ? `<div class="club-mini" style="margin-top:16px">⭐ ${p.puntosOk ? `¡Sumaste <b>${p.puntosOk} puntos</b> en el Club del Ático!` : `Vas a sumar <b>${puntosPorMonto(p.total)} puntos</b> cuando se confirme el pago.`} <a href="#cuenta">Ver mi cuenta</a></div>` : ''}
     <div class="caja" style="margin-top:16px"><h3>Detalle</h3>${p.items.map(i => `<div class="r-fila"><span>${esc(i.nombre)} x${i.qty}</span><span>${$$(i.precio*i.qty)}</span></div>`).join('')}
-      ${p.descuento?`<div class="r-fila transf"><span>Descuento transferencia</span><span>−${$$(p.descuento)}</span></div>`:''}<div class="r-fila"><span>Envío (${{retiro:'retiro en el local',sma:'a domicilio en SMA',pais:'a '+esc(p.entrega.provincia)}[p.entrega.tipo]})</span><span>${p.envio?$$(p.envio):'Gratis'}</span></div>
+      ${p.descuento?`<div class="r-fila transf"><span>Descuento transferencia</span><span>−${$$(p.descuento)}</span></div>`:''}${p.descNivel?`<div class="r-fila transf"><span>Descuento por nivel</span><span>−${$$(p.descNivel)}</span></div>`:''}${p.descCupon?`<div class="r-fila transf"><span>Cupón ${esc(p.cupon)}</span><span>−${$$(p.descCupon)}</span></div>`:''}<div class="r-fila"><span>Envío (${{retiro:'retiro en el local',sma:'a domicilio en SMA',pais:'a '+esc(p.entrega.provincia)}[p.entrega.tipo]})</span><span>${p.envio?$$(p.envio):'Gratis'}</span></div>
       <div class="r-fila r-total"><span>Total</span><span>${$$(p.total)}</span></div></div>
     <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a class="btn btn-rojo" href="#productos">Seguir comprando</a><button class="btn" data-a="modo" data-m="panel" data-t="pedidos">Ver cómo le llega al local →</button></div></div>`;
 }
@@ -1313,11 +1375,11 @@ const ESTADOS = ['Pendiente de pago','Pagado','En preparación','Listo para reti
 const clsEst = e => ({'Pendiente de pago':'est-pend','Pagado':'est-pag','En preparación':'est-prep','Listo para retirar':'est-listo','Enviado':'est-env','Entregado':'est-ent','Cancelado':'est-can'}[e]);
 const PAGO_TXT = {mp:'Mercado Pago', transfer:'Transferencia', local:'En el local'};
 const ENT_TXT = {retiro:'Retiro', sma:'Envío SMA', pais:'Envío país'};
-const TABS = [['resumen','Resumen'],['pedidos','Pedidos'],['productos','Productos'],['singles','Singles'],['torneos','Torneos'],['clases','Clases'],['comunidad','Comunidad'],['config','Configuración']];
+const TABS = [['resumen','Resumen'],['pedidos','Pedidos'],['club','Clientes y puntos'],['productos','Productos'],['singles','Singles'],['torneos','Torneos'],['clases','Clases'],['comunidad','Comunidad'],['config','Configuración']];
 function vPanel(){
   const pend = db.pedidos.filter(p => ['Pendiente de pago','Pagado','En preparación'].includes(p.estado)).length;
-  const cnt = {pedidos:pend, productos:db.productos.length, singles:db.singles.length};
-  const cont = {resumen:pResumen, pedidos:pPedidos, productos:pProductos, singles:pSingles, torneos:pTorneos, clases:pClases, comunidad:pComunidad, config:pConfig}[st.ptab] || pResumen;
+  const cnt = {club:db.usuarios.length, pedidos:pend, productos:db.productos.length, singles:db.singles.length};
+  const cont = {resumen:pResumen, pedidos:pPedidos, club:pClub, productos:pProductos, singles:pSingles, torneos:pTorneos, clases:pClases, comunidad:pComunidad, config:pConfig}[st.ptab] || pResumen;
   return `<div class="panel"><nav class="p-side" aria-label="Secciones del panel"><div class="logo">${logoSvg(34)}<span><b style="font-size:1.05rem">Panel del local</b><small>El Ático de Hisui <span class="sma">SMA</span></small></span></div>
     ${TABS.map(([k,t]) => `<button class="p-tab ${st.ptab===k?'on':''}" data-a="ptab" data-t="${k}">${t}${cnt[k]!==undefined?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('')}</nav>
     <section class="p-main">${cont()}<div class="dev" style="margin-top:30px;border-radius:12px"><span>Propiedad de Cordobes Fausto</span><a class="wa" href="https://wa.me/${CONFIG.DEV_WHATSAPP}?text=${encodeURIComponent('Hola Fausto, vi el sistema de El Ático de Hisui SMA y quiero consultar')}" target="_blank" rel="noopener">${I.wa} Soporte</a></div></section></div>`;
@@ -1344,7 +1406,7 @@ function pPedidos(){
   <div class="p-tools"><input class="inp" type="search" placeholder="Buscar por N.º, nombre o email" aria-label="Buscar pedidos" data-in="pfq" value="${esc(f.q)}">
     <select class="sel" data-ch="pfestado" aria-label="Filtrar por estado"><option value="">Todos los estados</option>${ESTADOS.map(e => `<option ${f.estado===e?'selected':''}>${e}</option>`).join('')}</select></div>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Entrega</th><th>Pago</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody>
-  ${r.map(p => `<tr><td><b>#${p.num}</b></td><td>${fmtFecha(p.fecha)}</td><td>${esc(p.cliente.nombre)}</td><td>${ENT_TXT[p.entrega.tipo]}</td><td>${PAGO_TXT[p.pago]}${p.comprobante?' <span class="est est-pag">Comprobante</span>':''}</td><td><b>${$$(p.total)}</b></td>
+  ${r.map(p => `<tr><td><b>#${p.num}</b></td><td>${fmtFecha(p.fecha)}</td><td>${esc(p.cliente.nombre)}${p.uid?' <span class="est est-pend">⭐ Club</span>':''}</td><td>${ENT_TXT[p.entrega.tipo]}</td><td>${PAGO_TXT[p.pago]}${p.comprobante?' <span class="est est-pag">Comprobante</span>':''}</td><td><b>${$$(p.total)}</b></td>
     <td><select class="sel" data-ch="estPedido" data-num="${p.num}" aria-label="Estado del pedido ${p.num}">${ESTADOS.map(e => `<option ${p.estado===e?'selected':''}>${e}</option>`).join('')}</select></td>
     <td><button class="btn btn-sm" data-a="verPedido" data-num="${p.num}">Ver</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--gris)">No hay pedidos con ese filtro</td></tr>'}
   </tbody></table></div><p style="font-size:.8rem;color:var(--gris)">Al pasar un pedido a “Cancelado” el stock vuelve automáticamente. <span class="sim">Demo</span> En la versión real, el cliente recibe un email con cada cambio de estado.</p>`;
@@ -1365,7 +1427,7 @@ function cambiarEstado(num, est){
   const p = db.pedidos.find(x => x.num === +num); if(!p) return;
   if(est === 'Cancelado' && !p.stockDevuelto){ p.items.forEach(i => { const it = buscarItem(i.id); if(it) it.stock += i.qty; }); p.stockDevuelto = true; }
   if(est !== 'Cancelado' && p.stockDevuelto){ p.items.forEach(i => { const it = buscarItem(i.id); if(it) it.stock = Math.max(0, it.stock - i.qty); }); p.stockDevuelto = false; }
-  p.estado = est; guardar(); toast(`Pedido #${num}: ${est}`);
+  p.estado = est; puntosPedido(p); guardar(); toast(`Pedido #${num}: ${est}`);
 }
 function pProductos(){
   const f = st.pf, q = f.q.trim().toLowerCase();
@@ -1763,6 +1825,309 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if($('#modal').classList.contains('on')) cerrarModal(); else if(st.carrito || st.menu || st.filtrosAb){ st.carrito = st.menu = st.filtrosAb = false; render(); } } });
 window.addEventListener('hashchange', aplicarRuta);
+
+/* =========================================================
+   CLUB DEL ÁTICO — usuarios, puntos, niveles y premios
+   En la demo el login es simulado y todo queda en este navegador.
+   En producción: Supabase Auth (usuarios) + tablas usuarios, movimientos_puntos, cupones y premios.
+   ========================================================= */
+function seedClub(){
+  const reglas = {pesosPorPunto:1000, puntosJugar:20, puesto:{'1':200,'2':120,'3':80,'top8':40}, bonusCada:5, bonusPuntos:150,
+    niveles:[{n:'Bronce',desde:0,desc:0,c:'#B7791F'},{n:'Plata',desde:1000,desc:5,c:'#718096'},{n:'Oro',desde:2500,desc:10,c:'#D69E2E'}]};
+  const premios = [
+    {id:'r1',nombre:'5% OFF en tu próxima compra',tipo:'pct',valor:5,costo:300},
+    {id:'r2',nombre:'10% OFF en tu próxima compra',tipo:'pct',valor:10,costo:550},
+    {id:'r3',nombre:'15% OFF en tu próxima compra',tipo:'pct',valor:15,costo:800},
+    {id:'r4',nombre:'$5.000 de descuento',tipo:'monto',valor:5000,costo:400},
+    {id:'r5',nombre:'Inscripción gratis a un torneo',tipo:'inscripcion',valor:0,costo:250},
+    {id:'r6',nombre:'Un sobre de regalo (a elección)',tipo:'producto',valor:0,costo:350},
+    {id:'r7',nombre:'Fundas x100 de regalo',tipo:'producto',valor:0,costo:450}
+  ];
+  // Usuarios de ejemplo (ficticios): [nombre, juego favorito, resultados de torneos ('x' = jugó sin podio), compras en $]
+  const U = [
+    ['Lucía Fernández','pokemon',['1','2','1','top8','1','x','2'],[45000,79700,21900]],
+    ['Martín Gómez','yugioh',['1','1','3','x','2'],[208910,27900]],
+    ['Sofía Ríos','onepiece',['2','top8','1','x'],[75000,32000]],
+    ['Tomás Aguirre','pokemon',['3','2','x','top8','x','x'],[19000]],
+    ['Valentina Paz','digimon',['1','x','2'],[25900,8900,8900]],
+    ['Juan Cruz Medina','lairen',['x','top8','1','2'],[]],
+    ['Camila Sosa','swu',['2','x','x'],[69900]],
+    ['Agustín Ledesma','myl',['x','x','3'],[18900,4900,4900,4900,4900,9800]]
+  ];
+  const ahora = Date.now(), hace = n => new Date(ahora - n*86400000).toISOString();
+  const etiqueta = p => ({'1':'1.º puesto','2':'2.º puesto','3':'3.º puesto','top8':'Top 8','x':'Participó'}[p]);
+  const usuarios = U.map(([nombre, juego, res, compras], i) => {
+    const movs = [], slug = nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(' ')[0];
+    res.forEach((p, k) => { const pts = reglas.puntosJugar + (p === 'x' ? 0 : reglas.puesto[p]);
+      movs.push({fecha:hace(7*(res.length - k) + i), tipo:'torneo', detalle:`Torneo de ${catBy(juego).n} · ${etiqueta(p)}`, puntos:pts, juego, puesto:p}); });
+    compras.forEach((m, k) => { movs.push({fecha:hace(9*(compras.length - k) + 2), tipo:'compra', detalle:`Compra en el local`, puntos:Math.floor(m/reglas.pesosPorPunto)});
+      if((k+1) % reglas.bonusCada === 0) movs.push({fecha:hace(9*(compras.length - k) + 1), tipo:'bonus', detalle:`Bonus por ${k+1} compras`, puntos:reglas.bonusPuntos}); });
+    movs.sort((a,b) => b.fecha.localeCompare(a.fecha));
+    return {id:'u'+(i+1), nombre, email:slug + '.demo@ejemplo.com', tel:'2944 000000', juego, ranking:true, alta:hace(120 - i*7), movs, cupones:[], compras:compras.length};
+  });
+  // Un canje de ejemplo activo y uno ya usado
+  usuarios[0].movs.unshift({fecha:hace(1), tipo:'canje', detalle:'5% OFF en tu próxima compra', puntos:-300});
+  usuarios[0].cupones.push({codigo:'ATICO-L5PCT', premioId:'r1', nombre:'5% OFF en tu próxima compra', tipo:'pct', valor:5, fecha:hace(1), usado:false});
+  usuarios[1].movs.unshift({fecha:hace(10), tipo:'canje', detalle:'Inscripción gratis a un torneo', puntos:-250});
+  usuarios[1].cupones.push({codigo:'ATICO-M1INS', premioId:'r5', nombre:'Inscripción gratis a un torneo', tipo:'inscripcion', valor:0, fecha:hace(10), usado:true, usadoFecha:hace(4)});
+  return {usuarios, reglas, premios};
+}
+
+/* ---------- Ayudas ---------- */
+const ptsDisponibles = u => u.movs.reduce((a,m) => a + m.puntos, 0);
+const ptsAcumulados = u => u.movs.filter(m => m.puntos > 0).reduce((a,m) => a + m.puntos, 0);
+const ptsTorneo = (u, juego) => u.movs.filter(m => m.tipo === 'torneo' && (!juego || m.juego === juego)).reduce((a,m) => a + m.puntos, 0);
+function nivelDe(u){ let n = db.reglas.niveles[0]; db.reglas.niveles.forEach(x => { if(ptsAcumulados(u) >= x.desde) n = x; }); return n; }
+const proxNivel = u => db.reglas.niveles.find(x => x.desde > ptsAcumulados(u));
+const usuarioActual = () => (db.usuarios || []).find(u => u.id === st.uid);
+const nombreCorto = n => { const p = n.trim().split(/\s+/); return p[0] + (p.length > 1 ? ' ' + p[p.length-1][0] + '.' : ''); };
+const iniciales = n => n.trim().split(/\s+/).map(x => x[0]).slice(0,2).join('').toUpperCase();
+const codigoCupon = () => 'ATICO-' + Math.random().toString(36).slice(2,7).toUpperCase();
+const TIPO_PREMIO = {pct:'% de descuento', monto:'Descuento en pesos', producto:'Producto de regalo', inscripcion:'Inscripción gratis'};
+const MOV_IC = {compra:'🛒', torneo:'🏆', bonus:'🎁', canje:'🎟️', ajuste:'✏️', registro:'👋'};
+function badgeNivel(n){ return `<span class="nivel" style="--nc:${n.c}">${n.n === 'Oro' ? '🥇' : n.n === 'Plata' ? '🥈' : '🥉'} ${esc(n.n)}</span>`; }
+function sumarMov(u, tipo, detalle, puntos, extra){ u.movs.unshift({fecha:new Date().toISOString(), tipo, detalle, puntos, ...(extra||{})}); }
+const puntosPorMonto = m => Math.floor(Math.max(0, m) / db.reglas.pesosPorPunto);
+const cuponesUsables = u => u ? u.cupones.filter(c => !c.usado && (c.tipo === 'pct' || c.tipo === 'monto')) : [];
+
+/* Puntos de un pedido: se otorgan cuando el pago está confirmado, y se descuentan si se cancela */
+const ESTADOS_PAGOS = ['Pagado','En preparación','Listo para retirar','Enviado','Entregado'];
+function puntosPedido(p){
+  if(!p.uid) return; const u = db.usuarios.find(x => x.id === p.uid); if(!u) return;
+  if(ESTADOS_PAGOS.includes(p.estado) && !p.puntosOk){
+    const pts = puntosPorMonto(p.total); p.puntosOk = pts; u.compras = (u.compras||0) + 1;
+    sumarMov(u, 'compra', `Compra online #${p.num}`, pts);
+    if(db.reglas.bonusCada && u.compras % db.reglas.bonusCada === 0) sumarMov(u, 'bonus', `Bonus por ${u.compras} compras`, db.reglas.bonusPuntos);
+  } else if(p.estado === 'Cancelado' && p.puntosOk){
+    sumarMov(u, 'ajuste', `Pedido #${p.num} cancelado`, -p.puntosOk); u.compras = Math.max(0, (u.compras||1) - 1); p.puntosOk = 0;
+  }
+}
+
+/* ---------- Página pública del Club + ranking ---------- */
+function vClub(){
+  const R = db.reglas, u = usuarioActual(), f = st.rankJuego || '';
+  const juegos = CATS.filter(c => c.tcg && db.usuarios.some(x => x.movs.some(m => m.tipo === 'torneo' && m.juego === c.k)));
+  const ranking = db.usuarios.filter(x => x.ranking).map(x => ({u:x, pts:ptsTorneo(x, f), jug:x.movs.filter(m => m.tipo === 'torneo' && (!f || m.juego === f)).length, gan:x.movs.filter(m => m.tipo === 'torneo' && m.puesto === '1' && (!f || m.juego === f)).length}))
+    .filter(r => r.jug > 0).sort((a,b) => b.pts - a.pts || b.gan - a.gan).slice(0, 20);
+  const medalla = i => ['🥇','🥈','🥉'][i] || (i + 1);
+  return `<section class="club-hero"><div class="wrap">
+      <div><span class="b b-pre" style="display:inline-block;margin-bottom:12px">Programa de puntos</span><h1>Club del Ático ⭐</h1>
+        <p>Jugá torneos, comprá en la tienda y sumá puntos. Canjealos por descuentos, sobres de regalo o inscripciones gratis.</p>
+        <div class="ctas">${u ? `<a class="btn btn-rojo" href="#cuenta">Ver mi cuenta · ${ptsDisponibles(u)} pts</a>` : `<button class="btn btn-rojo" data-a="irCuenta">Crear mi cuenta gratis</button><button class="btn btn-out" data-a="irCuenta">Ya tengo cuenta</button>`}</div></div>
+      <div class="club-card" aria-hidden="true"><small>CLUB DEL ÁTICO</small><b>${u ? esc(u.nombre) : 'Tu nombre acá'}</b><span>${u ? ptsDisponibles(u) : '0'} puntos</span>${u ? badgeNivel(nivelDe(u)) : badgeNivel(R.niveles[0])}</div>
+    </div></section>
+  <section class="sec"><div class="wrap"><div class="sec-hdr"><div><h2>Cómo sumar puntos</h2><p>Los puntos de torneos los carga el local después de cada fecha</p></div></div>
+    <div class="g4">
+      <div class="caja"><div class="club-ic">🛒</div><h3>Comprando</h3><p>1 punto cada ${$$(R.pesosPorPunto)}, online o en el local.</p></div>
+      <div class="caja"><div class="club-ic">🎲</div><h3>Jugando torneos</h3><p>+${R.puntosJugar} puntos por cada torneo que jugás, aunque no ganes.</p></div>
+      <div class="caja"><div class="club-ic">🏆</div><h3>Ganando torneos</h3><p>1.º +${R.puesto['1']} · 2.º +${R.puesto['2']} · 3.º +${R.puesto['3']} · Top 8 +${R.puesto['top8']}</p></div>
+      <div class="caja"><div class="club-ic">🎁</div><h3>Comprando seguido</h3><p>Cada ${R.bonusCada} compras te regalamos +${R.bonusPuntos} puntos extra.</p></div>
+    </div></div></section>
+  <section class="sec sec-alt"><div class="wrap"><div class="sec-hdr"><div><h2>Niveles</h2><p>Según los puntos que juntaste en total. El descuento se aplica solo en cada compra online.</p></div></div>
+    <div class="g3">${R.niveles.map(n => `<div class="caja nivel-card" style="--nc:${n.c}">${badgeNivel(n)}<h3 style="margin:10px 0 4px">Desde ${n.desde} puntos</h3><p style="margin:0;color:var(--gris)">${n.desc ? `<b style="color:var(--tinta)">${n.desc}% OFF</b> en todas tus compras online` : 'Empezás acá apenas te registrás'}</p></div>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap"><div class="sec-hdr"><div><h2>Premios para canjear</h2><p>Canjealos desde “Mi cuenta”</p></div></div>
+    <div class="g4">${db.premios.map(p => `<div class="premio"><span class="premio-pts">${p.costo} pts</span><b>${esc(p.nombre)}</b><small>${TIPO_PREMIO[p.tipo]}</small></div>`).join('')}</div></div></section>
+  <section class="sec sec-alt" id="ranking"><div class="wrap"><div class="sec-hdr"><div><h2>Ranking de jugadores</h2><p>Puntos ganados en torneos del Ático</p></div></div>
+    <div class="chips" style="margin-bottom:14px"><button class="chip ${!f?'on':''}" data-a="rankJuego" data-k="">General</button>${juegos.map(c => `<button class="chip ${f===c.k?'on':''}" data-a="rankJuego" data-k="${c.k}"><span class="dot" style="background:${c.c}"></span>${c.n}</button>`).join('')}</div>
+    <div class="tbl-wrap"><table class="tbl rank" style="min-width:0"><thead><tr><th>#</th><th>Jugador</th><th>Nivel</th><th style="text-align:right">Puntos</th><th style="text-align:right">Torneos</th><th style="text-align:right">1.º puestos</th></tr></thead><tbody>
+      ${ranking.map((r,i) => `<tr class="${u && r.u.id===u.id?'yo':''}"><td class="pos">${medalla(i)}</td><td><b>${esc(nombreCorto(r.u.nombre))}</b>${u && r.u.id===u.id?' <span class="est est-pend">Vos</span>':''}</td><td>${badgeNivel(nivelDe(r.u))}</td><td style="text-align:right"><b>${r.pts}</b></td><td style="text-align:right">${r.jug}</td><td style="text-align:right">${r.gan}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--gris)">Todavía no hay resultados cargados para este juego</td></tr>'}
+    </tbody></table></div>
+    <p style="font-size:.8rem;color:var(--gris)">Por privacidad mostramos solo el nombre y la inicial del apellido. Podés salir del ranking desde “Mi cuenta”.</p></div></section>`;
+}
+
+/* ---------- Mi cuenta (login simulado) ---------- */
+function vCuenta(){
+  const u = usuarioActual();
+  if(!u) return `<div class="wrap"><nav class="migas"><a href="#inicio">Inicio</a> / Mi cuenta</nav><h1>Club del Ático</h1>
+    <p style="color:var(--gris);max-width:620px;margin-top:-4px">Creá tu cuenta gratis para sumar puntos con tus compras y torneos, ver tu historial y canjear premios. <a href="#club">¿Cómo funciona?</a></p>
+    <div class="g2" style="margin:18px 0 40px;align-items:start">
+      <form class="caja" data-form="login" novalidate><h2 style="font-size:1.2rem">Ingresar</h2>
+        <div class="campo" style="margin-bottom:10px"><label for="lg-e">Email</label><input id="lg-e" class="inp" name="email" type="email" autocomplete="email" data-clarity-mask="true"></div>
+        <div class="campo" style="margin-bottom:10px"><label for="lg-p">Contraseña</label><input id="lg-p" class="inp" name="pass" type="password" autocomplete="current-password" data-clarity-mask="true"></div>
+        <div class="err" id="lg-err"></div><button class="btn btn-rojo btn-block">Ingresar</button>
+        <div class="aviso" style="margin-top:14px"><span class="sim">Demo</span> Para probar, entrá con una cuenta de ejemplo:
+          <select class="sel" style="margin-top:8px" data-ch="loginDemo" aria-label="Elegir cuenta de ejemplo"><option value="">Elegir cuenta de ejemplo…</option>${db.usuarios.map(x => `<option value="${x.id}">${esc(x.nombre)} · ${ptsDisponibles(x)} pts</option>`).join('')}</select></div></form>
+      <form class="caja" data-form="registro" novalidate><h2 style="font-size:1.2rem">Crear cuenta</h2><div class="form-g">
+        <div class="campo full"><label for="rg-n">Nombre y apellido</label><input id="rg-n" class="inp" name="nombre" autocomplete="name" data-clarity-mask="true"></div>
+        <div class="campo"><label for="rg-e">Email</label><input id="rg-e" class="inp" name="email" type="email" autocomplete="email" data-clarity-mask="true"></div>
+        <div class="campo"><label for="rg-t">Teléfono</label><input id="rg-t" class="inp" name="tel" type="tel" inputmode="tel" data-clarity-mask="true"></div>
+        <div class="campo"><label for="rg-j">Juego favorito</label><select id="rg-j" class="sel" name="juego">${CATS.filter(c => c.tcg).map(c => `<option value="${c.k}">${c.n}</option>`).join('')}</select></div>
+        <div class="campo"><label for="rg-p">Contraseña</label><input id="rg-p" class="inp" name="pass" type="password" autocomplete="new-password" data-clarity-mask="true"></div></div>
+        <label class="chk"><input type="checkbox" name="ranking" checked>Quiero aparecer en el ranking público (nombre e inicial)</label>
+        <label class="chk"><input type="checkbox" name="acepto">Acepto la <button type="button" class="link" data-a="info" data-i="privacidad">política de privacidad</button></label>
+        <div class="err" id="rg-err"></div><button class="btn btn-osc btn-block">Crear cuenta y ganar +50 puntos</button></form>
+    </div></div>`;
+  const n = nivelDe(u), prox = proxNivel(u), acum = ptsAcumulados(u), disp = ptsDisponibles(u);
+  const pct = prox ? Math.min(100, Math.round((acum - n.desde) / (prox.desde - n.desde) * 100)) : 100;
+  const misPedidos = db.pedidos.filter(p => p.uid === u.id || p.cliente.email.toLowerCase() === u.email.toLowerCase()).sort((a,b) => b.fecha.localeCompare(a.fecha));
+  const activos = u.cupones.filter(c => !c.usado), usados = u.cupones.filter(c => c.usado);
+  return `<div class="wrap"><nav class="migas"><a href="#inicio">Inicio</a> / Mi cuenta</nav>
+    <div class="cuenta-top"><div class="avatar" style="background:${catBy(u.juego).c}">${esc(iniciales(u.nombre))}</div>
+      <div style="flex:1;min-width:200px"><h1 style="margin:0">Hola, ${esc(u.nombre.split(' ')[0])}</h1><p style="margin:4px 0 0;color:var(--gris)">${badgeNivel(n)} ${n.desc ? `· Tenés <b>${n.desc}% OFF</b> en tus compras online` : ''}</p></div>
+      <div class="pts-box"><small>Puntos disponibles</small><b>${disp}</b><small>${acum} acumulados en total</small></div></div>
+    <div class="caja" style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:.88rem;font-weight:600"><span>${esc(n.n)}</span><span>${prox ? `Te faltan <b>${prox.desde - acum}</b> puntos para ${esc(prox.n)} (${prox.desc}% OFF)` : '¡Llegaste al nivel máximo! 🎉'}</span></div><div class="barra"><span style="width:${pct}%"></span></div></div>
+    <div class="g2" style="align-items:start">
+      <div>
+        <section class="caja"><h2 style="font-size:1.15rem">🎟️ Mis cupones</h2>
+          ${activos.length ? activos.map(c => `<div class="cupon"><div><b>${esc(c.nombre)}</b><small>${c.tipo==='pct'||c.tipo==='monto' ? 'Elegilo al finalizar tu compra online' : 'Mostrá este código en el local'}</small></div><code>${esc(c.codigo)}</code></div>`).join('') : '<p style="color:var(--gris);margin:0">No tenés cupones activos. ¡Canjeá tus puntos!</p>'}
+          ${usados.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:.88rem;color:var(--gris)">Cupones usados (${usados.length})</summary>${usados.map(c => `<div class="cupon usado"><div><b>${esc(c.nombre)}</b><small>Usado el ${fmtDia(c.usadoFecha || c.fecha)}</small></div><code>${esc(c.codigo)}</code></div>`).join('')}</details>` : ''}</section>
+        <section class="caja" style="margin-top:14px"><h2 style="font-size:1.15rem">🎁 Canjear puntos</h2><div class="premios-l">
+          ${db.premios.map(p => `<div class="premio-row"><div><b>${esc(p.nombre)}</b><small>${p.costo} puntos</small></div><button class="btn btn-sm ${disp>=p.costo?'btn-rojo':''}" data-a="canjear" data-id="${p.id}" ${disp<p.costo?'disabled':''}>${disp>=p.costo?'Canjear':'Te faltan '+(p.costo-disp)}</button></div>`).join('')}</div></section>
+      </div>
+      <div>
+        <section class="caja"><h2 style="font-size:1.15rem">📜 Historial de puntos</h2><ul class="mini-l">
+          ${u.movs.slice(0, 15).map(m => `<li><span>${MOV_IC[m.tipo] || '•'} ${esc(m.detalle)}<br><small style="color:var(--gris)">${fmtDia(m.fecha)}</small></span><b style="color:${m.puntos<0?'var(--rojo-btn)':'var(--verde)'}">${m.puntos>0?'+':''}${m.puntos}</b></li>`).join('')}</ul></section>
+        <section class="caja" style="margin-top:14px"><h2 style="font-size:1.15rem">🛒 Mis compras online</h2><ul class="mini-l">
+          ${misPedidos.map(p => `<li><span><b>#${p.num}</b> · ${fmtDia(p.fecha)}<br><small style="color:var(--gris)">${p.items.map(i => esc(i.nombre) + ' x' + i.qty).join(', ')}</small></span><span style="text-align:right"><b>${$$(p.total)}</b><br><span class="est ${clsEst(p.estado)}">${p.estado}</span></span></li>`).join('') || '<li style="color:var(--gris)">Todavía no compraste online. Las compras en el local las suma el Ático a tus puntos.</li>'}</ul></section>
+        <section class="caja" style="margin-top:14px"><h2 style="font-size:1.15rem">⚙️ Mis datos</h2>
+          <ul class="mini-l"><li><span>Email</span><b>${esc(u.email)}</b></li><li><span>Juego favorito</span><b>${esc(catBy(u.juego).n)}</b></li><li><span>Socio desde</span><b>${fmtDia(u.alta)}</b></li></ul>
+          <label class="chk"><input type="checkbox" data-ch="rankingYo" ${u.ranking?'checked':''}>Aparecer en el ranking público</label>
+          <button class="btn btn-block" style="margin-top:10px" data-a="logout">Cerrar sesión</button></section>
+      </div></div><div style="height:40px"></div></div>`;
+}
+
+/* ---------- Panel: Clientes y puntos ---------- */
+function pClub(){
+  const q = (st.pf.cq || '').trim().toLowerCase(), R = db.reglas;
+  const users = db.usuarios.filter(u => !q || (u.nombre + ' ' + u.email).toLowerCase().includes(q)).sort((a,b) => ptsDisponibles(b) - ptsDisponibles(a));
+  const enCirc = db.usuarios.reduce((a,u) => a + Math.max(0, ptsDisponibles(u)), 0);
+  const cupAct = db.usuarios.reduce((a,u) => a + u.cupones.filter(c => !c.usado).length, 0);
+  const hace30 = new Date(Date.now() - 30*86400000).toISOString();
+  const canjes = db.usuarios.reduce((a,u) => a + u.movs.filter(m => m.tipo === 'canje' && m.fecha >= hace30).length, 0);
+  return `<div class="p-hdr"><h1>Clientes y puntos <span class="sim">Para el futuro</span></h1><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-a="validarCupon">Validar cupón</button><button class="btn btn-sm btn-rojo" data-a="cargarResultados">🏆 Cargar resultados de torneo</button></div></div>
+  <div class="kpis"><div class="kpi"><small>Clientes registrados</small><b>${db.usuarios.length}</b></div><div class="kpi"><small>Puntos sin canjear</small><b>${enCirc}</b></div><div class="kpi"><small>Cupones activos</small><b>${cupAct}</b></div><div class="kpi"><small>Canjes (30 días)</small><b>${canjes}</b></div></div>
+  <div class="p-tools"><input class="inp" type="search" placeholder="Buscar cliente por nombre o email" aria-label="Buscar cliente" data-in="pfcq" value="${esc(st.pf.cq||'')}"><button class="btn btn-sm" data-a="exportarClub">Exportar CSV</button></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Cliente</th><th>Nivel</th><th style="text-align:right">Disponibles</th><th style="text-align:right">Acumulados</th><th style="text-align:right">Compras</th><th style="text-align:right">Torneos</th><th>Cupones</th><th></th></tr></thead><tbody>
+    ${users.map(u => `<tr><td><b>${esc(u.nombre)}</b><br><small style="color:var(--gris)">${esc(u.email)}</small></td><td>${badgeNivel(nivelDe(u))}</td><td style="text-align:right"><b>${ptsDisponibles(u)}</b></td><td style="text-align:right">${ptsAcumulados(u)}</td><td style="text-align:right">${u.compras||0}</td><td style="text-align:right">${u.movs.filter(m => m.tipo==='torneo').length}</td><td>${u.cupones.filter(c => !c.usado).length || '—'}</td>
+      <td style="white-space:nowrap"><button class="btn btn-sm" data-a="verCliente" data-id="${u.id}">Ver</button> <button class="btn btn-sm" data-a="ajustarPts" data-id="${u.id}">± Puntos</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--gris)">Sin clientes con ese filtro</td></tr>'}
+  </tbody></table></div>
+  <div class="g2" style="margin-top:18px;align-items:start">
+    <form class="caja" data-form="reglas" novalidate><h3>Reglas del programa</h3><div class="form-g">
+      <div class="campo"><label for="rq-pp">$ por cada punto</label><input id="rq-pp" class="inp" type="number" min="1" name="pesosPorPunto" value="${R.pesosPorPunto}"></div>
+      <div class="campo"><label for="rq-pj">Puntos por jugar un torneo</label><input id="rq-pj" class="inp" type="number" min="0" name="puntosJugar" value="${R.puntosJugar}"></div>
+      ${[['1','1.º puesto'],['2','2.º puesto'],['3','3.º puesto'],['top8','Top 8']].map(([k,l]) => `<div class="campo"><label for="rq-${k}">Extra por ${l}</label><input id="rq-${k}" class="inp" type="number" min="0" name="p${k}" value="${R.puesto[k]}"></div>`).join('')}
+      <div class="campo"><label for="rq-bc">Bonus cada N compras</label><input id="rq-bc" class="inp" type="number" min="0" name="bonusCada" value="${R.bonusCada}"></div>
+      <div class="campo"><label for="rq-bp">Puntos del bonus</label><input id="rq-bp" class="inp" type="number" min="0" name="bonusPuntos" value="${R.bonusPuntos}"></div></div>
+      <h3 style="margin-top:14px">Niveles</h3>
+      ${R.niveles.map((n,i) => `<div class="horario-row" style="grid-template-columns:90px 1fr 1fr"><b>${esc(n.n)}</b><label style="font-size:.8rem">Desde (pts)<input class="inp" type="number" min="0" name="nd${i}" value="${n.desde}" ${i===0?'readonly':''}></label><label style="font-size:.8rem">Descuento %<input class="inp" type="number" min="0" max="50" name="np${i}" value="${n.desc}"></label></div>`).join('')}
+      <div class="m-acc"><button class="btn btn-rojo">Guardar reglas</button></div></form>
+    <div class="caja"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Premios</h3><button class="btn btn-sm btn-rojo" data-a="editGen" data-col="premios" data-id="">+ Nuevo premio</button></div>
+      <ul class="mini-l" style="margin-top:8px">${db.premios.map(p => `<li><span><b>${esc(p.nombre)}</b><br><small style="color:var(--gris)">${TIPO_PREMIO[p.tipo]} · ${p.costo} puntos</small></span><span style="white-space:nowrap"><button class="btn btn-sm" data-a="editGen" data-col="premios" data-id="${p.id}">Editar</button> <button class="btn btn-sm" data-a="borrar" data-col="premios" data-id="${p.id}">Borrar</button></span></li>`).join('')}</ul></div>
+  </div>
+  <p style="font-size:.8rem;color:var(--gris);margin-top:14px"><span class="sim">Demo</span> En la versión real, cada cliente entra con su email y contraseña (Supabase Auth) y los puntos quedan guardados en la base de datos del local.</p>`;
+}
+function verCliente(id){
+  const u = db.usuarios.find(x => x.id === id); if(!u) return;
+  abrirModal(`<button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>${esc(u.nombre)}</h2><p style="margin-top:-6px">${badgeNivel(nivelDe(u))} · <b>${ptsDisponibles(u)}</b> disponibles · ${ptsAcumulados(u)} acumulados</p>
+    <ul class="mini-l"><li><span>Email</span><b>${esc(u.email)}</b></li><li><span>Teléfono</span><b>${esc(u.tel||'—')}</b></li><li><span>Juego favorito</span><b>${esc(catBy(u.juego).n)}</b></li><li><span>Socio desde</span><b>${fmtDia(u.alta)}</b></li><li><span>En el ranking</span><b>${u.ranking?'Sí':'No'}</b></li></ul>
+    <h3 style="margin-top:14px">Cupones</h3>${u.cupones.length ? u.cupones.map(c => `<div class="cupon ${c.usado?'usado':''}"><div><b>${esc(c.nombre)}</b><small>${c.usado ? 'Usado el ' + fmtDia(c.usadoFecha||c.fecha) : 'Activo desde ' + fmtDia(c.fecha)}</small></div><code>${esc(c.codigo)}</code>${c.usado?'':`<button class="btn btn-sm" data-a="usarCupon" data-u="${u.id}" data-c="${esc(c.codigo)}">Marcar usado</button>`}</div>`).join('') : '<p style="color:var(--gris)">Sin cupones.</p>'}
+    <h3 style="margin-top:14px">Historial</h3><ul class="mini-l">${u.movs.slice(0,20).map(m => `<li><span>${MOV_IC[m.tipo]||'•'} ${esc(m.detalle)} <small style="color:var(--gris)">· ${fmtDia(m.fecha)}</small></span><b style="color:${m.puntos<0?'var(--rojo-btn)':'var(--verde)'}">${m.puntos>0?'+':''}${m.puntos}</b></li>`).join('')}</ul>
+    <div class="m-acc"><button class="btn" data-a="ajustarPts" data-id="${u.id}">± Ajustar puntos</button><button class="btn btn-osc" data-a="mclose">Cerrar</button></div>`, true);
+}
+function modalResultados(){
+  const opts = db.eventos.map(e => `<option value="${e.id}">${DIAS[e.dia]} · ${esc(e.nombre)}</option>`).join('');
+  abrirModal(`<button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>🏆 Cargar resultados de torneo</h2>
+    <p style="color:var(--gris);font-size:.9rem;margin-top:-4px">Marcá quién jugó y el puesto de cada uno. Todos suman +${db.reglas.puntosJugar} por jugar, más el extra del puesto.</p>
+    <form data-form="resultados" novalidate><div class="form-g"><div class="campo"><label for="rs-t">Torneo</label><select id="rs-t" class="sel" name="torneo">${opts}</select></div><div class="campo"><label for="rs-f">Fecha</label><input id="rs-f" class="inp" type="date" name="fecha" value="${new Date().toLocaleDateString('en-CA',{timeZone:TZ})}"></div></div>
+    <div class="tbl-wrap" style="margin-top:12px"><table class="tbl" style="min-width:0"><thead><tr><th>Jugó</th><th>Jugador</th><th>Puesto</th></tr></thead><tbody>
+      ${db.usuarios.map(u => `<tr><td><input type="checkbox" name="j_${u.id}" style="width:20px;height:20px;accent-color:var(--rojo-btn)" aria-label="Jugó ${esc(u.nombre)}"></td><td>${esc(u.nombre)}<br><small style="color:var(--gris)">${esc(catBy(u.juego).n)}</small></td>
+        <td><select class="sel" name="p_${u.id}" aria-label="Puesto de ${esc(u.nombre)}"><option value="">Participó</option><option value="1">1.º puesto</option><option value="2">2.º puesto</option><option value="3">3.º puesto</option><option value="top8">Top 8</option></select></td></tr>`).join('')}
+    </tbody></table></div><p style="font-size:.8rem;color:var(--gris)">Si elegís un puesto, se marca “Jugó” solo. Los jugadores sin cuenta no suman puntos.</p>
+    <div class="m-acc"><button type="button" class="btn" data-a="mclose">Cancelar</button><button class="btn btn-rojo">Guardar resultados</button></div></form>`, true);
+}
+
+/* ---------- Acciones del Club ---------- */
+Object.assign(A, {
+  irCuenta:() => ir('cuenta'),
+  rankJuego:(el) => { st.rankJuego = el.dataset.k; render(); setTimeout(() => { const r = document.getElementById('ranking'); if(r) r.scrollIntoView({block:'start'}); }, 0); },
+  logout:() => { st.uid = ''; sSet(KEY+'_uid', ''); st.co.cupon = ''; toast('Sesión cerrada'); ir('inicio'); },
+  canjear:(el) => { const u = usuarioActual(), p = db.premios.find(x => x.id === el.dataset.id); if(!u || !p) return;
+    if(ptsDisponibles(u) < p.costo){ toast('No te alcanzan los puntos'); return; }
+    confirmar(`Vas a canjear <b>${p.costo} puntos</b> por <b>${esc(p.nombre)}</b>.`, () => {
+      const c = {codigo:codigoCupon(), premioId:p.id, nombre:p.nombre, tipo:p.tipo, valor:p.valor, fecha:new Date().toISOString(), usado:false};
+      sumarMov(u, 'canje', p.nombre, -p.costo); u.cupones.unshift(c); guardar(); render();
+      abrirModal(`<h2>¡Canje listo! 🎉</h2><div class="cupon" style="margin:10px 0"><div><b>${esc(c.nombre)}</b><small>${c.tipo==='pct'||c.tipo==='monto' ? 'Elegilo en “Finalizar compra”' : 'Mostrá este código en el local'}</small></div><code>${c.codigo}</code></div><div class="m-acc"><button class="btn btn-osc" data-a="mclose">Listo</button></div>`);
+    }, 'Sí, canjear'); },
+  validarCupon:() => abrirModal(`<button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>Validar cupón</h2><p style="color:var(--gris);font-size:.9rem">Escribí el código que muestra el cliente (ej.: ATICO-L5PCT).</p>
+    <form data-form="validarCupon" novalidate><input class="inp" name="codigo" placeholder="ATICO-XXXXX" style="text-transform:uppercase" aria-label="Código del cupón"><div id="vc-res" style="margin-top:12px"></div><div class="m-acc"><button type="button" class="btn" data-a="mclose">Cerrar</button><button class="btn btn-rojo">Buscar</button></div></form>`),
+  usarCupon:(el) => { const u = db.usuarios.find(x => x.id === el.dataset.u), c = u && u.cupones.find(x => x.codigo === el.dataset.c); if(!c) return;
+    c.usado = true; c.usadoFecha = new Date().toISOString(); guardar(); cerrarModal(); render(); toast('Cupón marcado como usado ✔'); },
+  cargarResultados:() => modalResultados(),
+  verCliente:(el) => verCliente(el.dataset.id),
+  ajustarPts:(el) => { const u = db.usuarios.find(x => x.id === el.dataset.id); if(!u) return;
+    abrirModal(`<button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>Ajustar puntos</h2><p style="margin-top:-6px">${esc(u.nombre)} · ${ptsDisponibles(u)} disponibles</p>
+      <form data-form="ajuste" data-u="${u.id}" novalidate><div class="form-g"><div class="campo"><label for="aj-p">Puntos (usá − para restar)</label><input id="aj-p" class="inp" type="number" name="puntos" placeholder="Ej.: 50 o -50"></div>
+      <div class="campo"><label for="aj-m">Motivo</label><input id="aj-m" class="inp" name="motivo" placeholder="Ej.: compra en el local $45.000"></div></div>
+      <p style="font-size:.8rem;color:var(--gris)">Tip: para una compra en el local, ${$$(db.reglas.pesosPorPunto)} = 1 punto.</p><div class="err" id="aj-err"></div>
+      <div class="m-acc"><button type="button" class="btn" data-a="mclose">Cancelar</button><button class="btn btn-rojo">Guardar</button></div></form>`); },
+  exportarClub:() => mostrarExport('clientes-club', aCSV([['Cliente','Email','Teléfono','Nivel','Puntos disponibles','Puntos acumulados','Compras','Torneos','Cupones activos','Socio desde'], ...db.usuarios.map(u => [u.nombre, u.email, u.tel, nivelDe(u).n, ptsDisponibles(u), ptsAcumulados(u), u.compras||0, u.movs.filter(m => m.tipo==='torneo').length, u.cupones.filter(c => !c.usado).length, fmtDia(u.alta)])]))
+});
+ESQUEMAS.premios = {titulo:'premio', pre:'r', campos:[{k:'nombre',l:'Nombre del premio',t:'text',req:1,full:1},{k:'tipo',l:'Tipo',t:'select',ops:Object.entries(TIPO_PREMIO)},{k:'valor',l:'Valor (% o $; 0 si es producto o inscripción)',t:'number'},{k:'costo',l:'Cuesta (puntos)',t:'number',req:1}]};
+
+function entrar(u, msg){ st.uid = u.id; sSet(KEY+'_uid', u.id);
+  Object.assign(st.co, {nombre:st.co.nombre || u.nombre, email:st.co.email || u.email, tel:st.co.tel || u.tel});
+  toast(msg || `¡Hola, ${u.nombre.split(' ')[0]}! Tenés ${ptsDisponibles(u)} puntos`); render(); }
+
+document.addEventListener('submit', e => {
+  const f = e.target, k = f.dataset.form; e.preventDefault();
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  if(k === 'login'){
+    const em = f.email.value.trim().toLowerCase(), u = db.usuarios.find(x => x.email.toLowerCase() === em);
+    if(!emailOk(em) || !f.pass.value){ $('#lg-err').textContent = 'Completá email y contraseña'; return; }
+    if(!u){ $('#lg-err').textContent = 'No encontramos una cuenta con ese email. Creá una nueva al lado.'; return; }
+    entrar(u);
+  }
+  if(k === 'registro'){
+    const n = f.nombre.value.trim(), em = f.email.value.trim(), err = $('#rg-err');
+    if(n.length < 3) return err.textContent = 'Escribí tu nombre y apellido';
+    if(!emailOk(em)) return err.textContent = 'Revisá el email';
+    if(db.usuarios.some(x => x.email.toLowerCase() === em.toLowerCase())) return err.textContent = 'Ya hay una cuenta con ese email: ingresá desde la izquierda';
+    if(f.pass.value.length < 6) return err.textContent = 'La contraseña tiene que tener al menos 6 caracteres';
+    if(!f.acepto.checked) return err.textContent = 'Tenés que aceptar la política de privacidad';
+    const u = {id:uid('u'), nombre:n, email:em, tel:f.tel.value.trim(), juego:f.juego.value, ranking:f.ranking.checked, alta:new Date().toISOString(), movs:[], cupones:[], compras:0};
+    sumarMov(u, 'registro', 'Bienvenida al Club del Ático', 50); db.usuarios.push(u); guardar(); entrar(u, '¡Bienvenido/a al Club! Sumaste 50 puntos 🎉');
+  }
+  if(k === 'validarCupon'){
+    const cod = f.codigo.value.trim().toUpperCase(), box = $('#vc-res'); let found = null;
+    db.usuarios.forEach(u => u.cupones.forEach(c => { if(c.codigo === cod) found = {u, c}; }));
+    box.innerHTML = !found ? '<div class="aviso">No existe ningún cupón con ese código.</div>'
+      : `<div class="cupon ${found.c.usado?'usado':''}"><div><b>${esc(found.c.nombre)}</b><small>${esc(found.u.nombre)} · ${found.c.usado ? 'YA USADO el ' + fmtDia(found.c.usadoFecha||found.c.fecha) : 'Válido'}</small></div><code>${esc(found.c.codigo)}</code>${found.c.usado?'':`<button type="button" class="btn btn-sm btn-rojo" data-a="usarCupon" data-u="${found.u.id}" data-c="${esc(found.c.codigo)}">Marcar usado</button>`}</div>`;
+  }
+  if(k === 'ajuste'){
+    const u = db.usuarios.find(x => x.id === f.dataset.u), pts = Math.round(+f.puntos.value || 0), mot = f.motivo.value.trim();
+    if(!pts || !mot){ $('#aj-err').textContent = 'Escribí los puntos y el motivo'; return; }
+    sumarMov(u, 'ajuste', mot, pts); guardar(); cerrarModal(); render(); toast(`${pts > 0 ? '+' : ''}${pts} puntos para ${u.nombre.split(' ')[0]} ✔`);
+  }
+  if(k === 'resultados'){
+    const ev = db.eventos.find(x => x.id === f.torneo.value), fecha = new Date(f.fecha.value + 'T22:00:00-03:00').toISOString(); let n = 0;
+    const etiqueta = {'1':'1.º puesto','2':'2.º puesto','3':'3.º puesto','top8':'Top 8'};
+    db.usuarios.forEach(u => { const p = f['p_'+u.id].value, jugo = f['j_'+u.id].checked || !!p; if(!jugo) return;
+      const pts = db.reglas.puntosJugar + (p ? db.reglas.puesto[p] : 0);
+      u.movs.unshift({fecha, tipo:'torneo', detalle:`${ev.nombre} · ${p ? etiqueta[p] : 'Participó'}`, puntos:pts, juego:ev.juego, puesto:p || 'x'}); n++; });
+    if(!n){ toast('Marcá al menos un jugador'); return; }
+    db.usuarios.forEach(u => u.movs.sort((a,b) => b.fecha.localeCompare(a.fecha)));
+    guardar(); cerrarModal(); render(); toast(`Resultados guardados: ${n} jugadores sumaron puntos 🏆`);
+  }
+  if(k === 'reglas'){
+    const R = db.reglas, el = f.elements, num = x => Math.max(0, Math.round(+el[x].value || 0));
+    R.pesosPorPunto = Math.max(1, num('pesosPorPunto')); R.puntosJugar = num('puntosJugar'); R.bonusCada = num('bonusCada'); R.bonusPuntos = num('bonusPuntos');
+    ['1','2','3','top8'].forEach(k => R.puesto[k] = num('p'+k));
+    R.niveles.forEach((n,i) => { n.desde = i === 0 ? 0 : num('nd'+i); n.desc = Math.min(50, num('np'+i)); });
+    guardar(); render(); toast('Reglas del Club guardadas ✔');
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target, k = el.dataset.ch; if(!k) return;
+  if(k === 'loginDemo' && el.value){ const u = db.usuarios.find(x => x.id === el.value); if(u) entrar(u); }
+  if(k === 'rankingYo'){ const u = usuarioActual(); if(u){ u.ranking = el.checked; guardar(); toast(el.checked ? 'Aparecés en el ranking' : 'Ya no aparecés en el ranking'); } }
+  if(k === 'co-cupon'){ st.co.cupon = el.value; render(); }
+});
+document.addEventListener('input', e => {
+  if(e.target.dataset.in !== 'pfcq') return; const el = e.target; clearTimeout(window._tq);
+  window._tq = setTimeout(() => { st.pf.cq = el.value; render(); const n = document.querySelector('[data-in="pfcq"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250);
+});
+st.uid = sGet(KEY+'_uid') || '';
+st.co.cupon = '';
 
 /* ---------- Inicio ---------- */
 cargar();
