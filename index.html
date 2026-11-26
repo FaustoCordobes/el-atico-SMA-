@@ -1834,7 +1834,17 @@ function phCarta(x){
     <text x="228" y="322" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="10" fill="#A0AEC0">Foto de ejemplo</text></svg>`;
   return phC[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
-const imgS = s => s.img || phCarta(s);
+/* Fotos oficiales en español (galería de tcg.pokemon.com). Se enlazan, no se copian: si Pokémon cambia
+   el enlace, se muestra el marco de ejemplo. La foto que suba el local siempre tiene prioridad. */
+const IMG_30C = 'https://dz3we2x72f7ol.cloudfront.net/expansions/30th-celebration/es-es/2M6P_';
+const CLASICA_30C = ['4/102','5/109','11/113','11/101','18/132','19/109','25/111','33/181','41/122','43/146','47/127','050/185','57/111','58/102','61/132','85/124','89/149','94/102','99/102','100/102','101/101','106/106','106/160','106/105','108/115','114/264','123/172','138/202','149','203/193'];
+function imgOficial(x){
+  if(x.exp !== '30c') return '';
+  if(x.rareza === 'Colección Clásica'){ const k = CLASICA_30C.indexOf(x.codigo); return k >= 0 ? IMG_30C + 'Classic_ES_' + (k + 1) + '.png' : ''; }
+  const m = /^(\d{3})\/128$/.exec(x.codigo || ''); return m && +m[1] <= 158 ? IMG_30C + 'ES_' + (+m[1]) + '.png' : '';
+}
+const imgS = s => s.img || imgOficial(s) || phCarta(s);
+window.imgFalla = (el, id) => { const x = db.singles.find(s => s.id === id); el.onerror = null; if(x) el.src = phCarta(x); };
 
 /* Precios que ve el cliente (como la foto de referencia): efectivo, transferencia y lista */
 const precioEfectivo = p => Math.round(p * (1 - (db.config.descEfectivo || 0)/100));
@@ -1887,7 +1897,7 @@ function cardSingle(x){
        <div class="sc-p sm"><span>Transferencia bancaria</span><b>${$$(precioTransf(x.precio))}</b></div>
        <div class="sc-p sm"><span>Precio de lista</span><b>${$$(x.precio)}</b></div>`;
   return `<article class="sc ${ag?'agotado':''}">
-    <div class="sc-img"><img src="${imgS(x)}" alt="${esc(x.nombre)} ${esc(x.codigo)}" loading="lazy">${badgeStock(x.stock, 's')}</div>
+    <div class="sc-img"><img src="${imgS(x)}" alt="${esc(x.nombre)} ${esc(x.codigo)}" loading="lazy" onerror="imgFalla(this,'${x.id}')">${badgeStock(x.stock, 's')}</div>
     <div class="sc-info"><small class="sc-exp">${esc(expNombre(x))}</small>
       <h3 class="sc-nom">${esc(x.nombre)} – ${esc(x.codigo)}</h3>${x.nombreEn && x.nombreEn !== x.nombre ? `<small class="sc-en">${esc(x.nombreEn)}</small>` : ''}
       <div class="sc-tags"><span style="--rc:${rarCol(x.rareza)}">${esc(x.rareza)}</span><span>${esc(x.condicion)}</span><span>${esc(x.idioma)}</span></div>
@@ -1929,7 +1939,7 @@ function pSingles(){
   <div class="tbl-wrap"><table class="tbl ps-tbl"><thead><tr><th><input type="checkbox" aria-label="Seleccionar todas" data-ch="psSelAll" ${r.length && r.every(x => sel.has(x.id))?'checked':''}></th><th>Imagen</th><th>Nombre</th><th>Printing</th><th>Condición</th><th>Rareza</th><th>Número</th><th>Precio de lista</th><th>Cantidad en la web</th><th></th></tr></thead><tbody>
     ${r.map(x => `<tr class="${x.stock===1?'ultima':''}">
       <td><input type="checkbox" aria-label="Seleccionar ${esc(x.nombre)}" data-ch="psSel" data-id="${x.id}" ${sel.has(x.id)?'checked':''}></td>
-      <td><img src="${imgS(x)}" alt="" style="width:40px;height:56px;border-radius:4px"></td>
+      <td><img src="${imgS(x)}" alt="" loading="lazy" onerror="imgFalla(this,'${x.id}')" style="width:40px;height:56px;border-radius:4px;object-fit:cover"></td>
       <td style="min-width:190px"><b>${esc(x.nombre)} – ${esc(x.codigo)}</b>${x.nombreEn && x.nombreEn !== x.nombre ? `<br><small style="color:var(--gris)">${esc(x.nombreEn)}</small>` : ''}</td>
       <td>${esc(x.printing || '')}</td>
       <td><select class="sel" data-ch="sCond" data-id="${x.id}" aria-label="Condición">${CONDS.map(([v,t]) => `<option value="${v}" ${x.condicion===v?'selected':''}>${t}</option>`).join('')}</select></td>
@@ -1939,7 +1949,7 @@ function pSingles(){
       <td><div class="qty step"><button data-a="sStep" data-id="${x.id}" data-d="-1" aria-label="Quitar una">−</button><input type="number" min="0" value="${x.stock}" data-ch="sRapido" data-id="${x.id}" data-k="stock" aria-label="Cantidad de ${esc(x.nombre)}"><button data-a="sStep" data-id="${x.id}" data-d="1" aria-label="Sumar una">+</button></div>${x.stock===1?'<small class="ultima-txt">Última copia</small>':''}</td>
       <td style="white-space:nowrap"><button class="btn btn-sm" data-a="editSingle" data-id="${x.id}">Editar</button> <button class="btn btn-sm" data-a="sDup" data-id="${x.id}" title="Agregar la misma carta en otra condición">+ Condición</button> <button class="btn btn-sm" data-a="borrar" data-col="singles" data-id="${x.id}" aria-label="Borrar">✕</button></td></tr>`).join('') || `<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--gris)">${enExp.length ? 'No hay cartas con ese filtro' : 'Esta expansión todavía no tiene cartas. Agregalas con “+ Agregar carta” o “Importar CSV”.'}</td></tr>`}
   </tbody></table></div>
-  <p style="font-size:.8rem;color:var(--gris)">Las cartas con cantidad 0 se ven en la tienda como “Sin stock”. Las cartas sin precio se ven como “Precio a confirmar”. Si queda 1 sola copia, se marca “¡Última copia!” en naranja.</p>`;
+  <p style="font-size:.8rem;color:var(--gris)">Las fotos de 30th Celebration son las oficiales en español de Pokémon (las Mew RGB y las energías no tienen foto oficial: subila con “Editar”). Las cartas con cantidad 0 se ven en la tienda como “Sin stock”. Las cartas sin precio se ven como “Precio a confirmar”. Si queda 1 sola copia, se marca “¡Última copia!” en naranja.</p>`;
 }
 const ESQ_SINGLE = [
   {k:'nombre',l:'Nombre en español',t:'text',req:1},{k:'nombreEn',l:'Nombre en inglés',t:'text'},
