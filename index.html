@@ -134,6 +134,50 @@ main{min-height:60vh}
 .juego small{opacity:.9;font-size:.78rem;position:relative}
 .juego::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:96px;border-radius:10px;border:3px solid #ffffff55;transform:rotate(18deg)}
 
+/* ---------- Singles ---------- */
+.s-filtros{display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:10px;align-items:center;margin-bottom:16px}
+.grilla-sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.sc{display:grid;grid-template-columns:140px 1fr;gap:14px;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:14px;box-shadow:4px 4px 0 #1A202C14;transition:box-shadow .15s,transform .15s}
+.sc:hover{box-shadow:6px 6px 0 #1A202C26;transform:translate(-1px,-1px)}
+.sc-img{position:relative;align-self:start}
+.sc-img img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.sc.agotado .sc-img img{filter:grayscale(.9);opacity:.6}
+.sc-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sc-exp{color:var(--gris);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.sc-nom{font-size:.98rem;text-transform:uppercase;margin:0;line-height:1.25;color:var(--tinta)}
+.sc-en{color:var(--gris);font-size:.78rem;font-style:italic}
+.sc-tags{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+.sc-tags span{font-size:.68rem;font-weight:700;border:1px solid var(--borde);border-radius:999px;padding:1px 8px;color:var(--texto)}
+.sc-tags span[style]{border-color:var(--rc);color:var(--rc)}
+.sc-p{display:flex;flex-direction:column;line-height:1.2;margin-top:4px}
+.sc-p span{color:var(--rojo-btn);font-weight:700;font-size:.92rem}
+.sc-p b{font-family:var(--f-tit);font-size:1.2rem;color:var(--tinta);font-weight:600}
+.sc-p.sm span{font-size:.78rem} .sc-p.sm b{font-size:.92rem;font-family:var(--f-txt)}
+.sc-buy{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.sc-buy .inp{width:62px;min-height:42px;text-align:center;padding:6px}
+.sc-buy .btn{flex:1;min-height:42px;padding:8px 10px;font-size:.85rem;white-space:normal}
+.sello-ultima,.sello-sin{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:800;font-size:.78rem;padding:5px 6px;border-radius:7px;color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.sello-ultima{background:linear-gradient(90deg,#FF6A00,#FF2D55);box-shadow:0 0 0 2px #fff,0 4px 14px rgba(255,80,0,.55);animation:latir 1.6s ease-in-out infinite}
+.sello-sin{background:#E53E3E}
+.card-img .sello-ultima{left:auto;right:8px;bottom:8px}
+@keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.sello-ultima{animation:none}}
+.ultima-txt{display:inline-block;color:#fff;background:linear-gradient(90deg,#FF6A00,#FF2D55);font-weight:800;font-size:.7rem;border-radius:6px;padding:1px 7px;margin-top:4px}
+.ultima-txt.grande{font-size:.95rem;padding:4px 12px}
+.ps-ver{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ps-ver label{display:flex;gap:6px;align-items:center;font-size:.85rem;font-weight:600}
+.ps-ver .sel{min-width:220px}
+.ps-tabs{display:flex;gap:4px;border-bottom:1px solid var(--borde);margin-bottom:12px}
+.ps-tabs button{border:0;background:none;padding:10px 14px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;color:var(--gris)}
+.ps-tabs button.on{color:var(--tinta);border-bottom-color:var(--rojo)}
+.ps-bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#FFFAF0;border:1px solid #FBD38D;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.ps-tbl{min-width:1050px}
+.ps-tbl tr.ultima td{background:#FFF5EB}
+.ps-tbl td input[type=checkbox],.ps-tbl th input[type=checkbox]{width:18px;height:18px;accent-color:var(--rojo-btn)}
+.rar{font-size:.78rem;font-weight:700;color:var(--rc)}
+.qty.step button{width:34px;height:36px} .qty.step input{width:52px;border:0;text-align:center;font-weight:700;min-height:36px;-moz-appearance:textfield}
+.qty.step input::-webkit-inner-spin-button{display:none}
+
 /* ---------- Club del Ático ---------- */
 .cuenta-btn{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--borde);text-decoration:none;font-weight:700;color:var(--tinta);white-space:nowrap}
 .cuenta-btn:hover,.cuenta-btn.act{border-color:var(--rojo);color:var(--rojo-btn)}
@@ -426,6 +470,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:720px}
   .hero-art{display:none}
   .beneficios{grid-template-columns:1fr 1fr}
   .promo,.bienv{grid-template-columns:1fr}
+  .s-filtros{grid-template-columns:1fr 1fr} .s-filtros .inp[type=search]{grid-column:1/-1}
+  .grilla-sc{grid-template-columns:1fr}
+  .sc{grid-template-columns:110px 1fr;gap:10px;padding:12px}
+  .sc .sello-ultima,.sc .sello-sin{font-size:.62rem;white-space:nowrap;left:3px;right:3px;padding:4px 2px}
   .club-hero .wrap{grid-template-columns:1fr} .club-card{width:100%;max-width:320px}
   .g4{grid-template-columns:1fr 1fr}
   .cuenta-btn{display:none}
@@ -487,7 +535,7 @@ const CONFIG = {
 };
 
 /* ---------- Almacenamiento seguro (funciona aunque localStorage falle) ---------- */
-const KEY = 'aticoHisui_beta_v5';
+const KEY = 'aticoHisui_beta_v6';
 const memoria = {};
 function sGet(k){ try{ const v = localStorage.getItem(k); return v === null ? (memoria[k] ?? null) : v; }catch(e){ return memoria[k] ?? null; } }
 function sSet(k,v){ memoria[k] = v; try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
@@ -562,7 +610,6 @@ function ph(cat, tipo){
   return phCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 const imgP = p => p.img || ph(p.cat, p.tipo);
-const imgS = s => s.img || ph(s.juego, 'Single');
 
 /* =========================================================
    DATOS DE EJEMPLO (ficticios)
@@ -657,7 +704,7 @@ function seed(){
     ],
     banner:{activo:true, etiqueta:'Nueva expansión', titulo:'Llegó la nueva expansión de Pokémon TCG', texto:'Sobres, Elite Trainer Box y más. Reservá la tuya online y retirala en el local.', boton:'Explorá la expansión', url:'#productos-pokemon', img:''},
     horarios:{0:{a:'16:00',c:'21:00'},1:null,2:{a:'14:00',c:'21:00'},3:{a:'14:00',c:'21:00'},4:{a:'14:00',c:'21:00'},5:{a:'14:00',c:'21:00'},6:{a:'14:00',c:'21:00'}},
-    descTransfer:10, envioGratisDesde:0, costoSMA:3500,
+    descTransfer:10, descEfectivo:20, envioGratisDesde:0, costoSMA:3500,
     zonas:[
       {n:'Neuquén y Río Negro',costo:7500,prov:['Neuquén','Río Negro']},
       {n:'Resto de la Patagonia',costo:9500,prov:['Chubut','Santa Cruz','Tierra del Fuego','La Pampa']},
@@ -671,7 +718,7 @@ function seed(){
     pedidoEj(1002, ahora-5*3600000, 'Martín Gómez', [['p9',1]], 'pais', 'transfer', 'Pendiente de pago', productos, config),
     pedidoEj(1003, ahora-2*3600000, 'Sofía Ríos', [['p19',1],['p20',4]], 'sma', 'mp', 'Pagado', productos, config)
   ];
-  return {config, productos, singles:[], eventos, clases, posts, pedidos, mensajes:[], proximo:1004, ...seedClub()};
+  return {config, productos, ...seedSingles(), eventos, clases, posts, pedidos, mensajes:[], proximo:1004, ...seedClub()};
 }
 function descPorTipo(tipo, pre){
   const base = {
@@ -696,7 +743,7 @@ function pedidoEj(num, t, nombre, items, entrega, pago, estado, productos, confi
 let db, cart;
 function cargar(){
   try{ db = JSON.parse(sGet(KEY)) || null; }catch(e){ db = null; }
-  if(!db || !db.productos || !db.usuarios) db = seed();
+  if(!db || !db.productos || !db.usuarios || !db.expansiones) db = seed();
   try{ cart = JSON.parse(sGet(KEY+'_cart')) || []; }catch(e){ cart = []; }
 }
 function guardar(){
@@ -710,7 +757,7 @@ const st = {
   modo:'tienda', vista:'inicio', param:'', menu:false, carrito:false, filtrosAb:false,
   f:{cat:'', q:'', tipos:[], min:'', max:'', stock:false, oferta:false, preventa:false, nuevos:false, orden:'destacado'},
   pagina:1, qty:1,
-  sf:{juego:'', q:'', exp:'', idioma:'', rareza:'', cond:'', orden:'nombre'},
+  sf:{juego:'', q:'', exp:'', idioma:'', rareza:'', cond:'', orden:'numero', soloStock:true}, spag:1,
   tf:'', blogCat:'',
   co:{nombre:'',email:'',tel:'',entrega:'retiro',pago:'mp',direccion:'',ciudad:'',provincia:'',cp:'',nota:''}, errores:{},
   ultimo:null, ptab:'resumen', pf:{q:'',cat:'',estado:''}
@@ -761,7 +808,7 @@ function agregar(id, q = 1){
 function calc(){
   const items = itemsCarrito();
   const sub = items.reduce((a,c) => a + c.item.precio*c.qty, 0);
-  const desc = st.co.pago === 'transfer' ? Math.round(sub*db.config.descTransfer/100) : 0;
+  const desc = st.co.pago === 'transfer' ? Math.round(sub*db.config.descTransfer/100) : st.co.pago === 'local' ? Math.round(sub*(db.config.descEfectivo||0)/100) : 0;
   const gratis = (db.config.envioGratisDesde > 0 && sub >= db.config.envioGratisDesde) || (items.length > 0 && items.every(c => c.item.envioGratis));
   let envio = 0;
   if(st.co.entrega === 'sma') envio = gratis ? 0 : db.config.costoSMA;
@@ -948,7 +995,7 @@ function card(p){
   return `<article class="card ${ag?'agotado':''}">
     <a class="card-img" href="#producto-${p.id}"><img src="${imgP(p)}" alt="${esc(p.nombre)}" loading="lazy">
       <div class="badges">${o?`<span class="b b-off">${o}% OFF</span>`:''}${p.nuevo?'<span class="b b-new">Nuevo</span>':''}${p.preventa?'<span class="b b-pre">Preventa</span>':''}${envioGratisP(p)?'<span class="b b-env">Envío gratis</span>':''}</div>
-      ${ag?'<span class="sello-agotado">Agotado</span>':''}</a>
+      ${ag?'<span class="sello-agotado">Agotado</span>':''}${p.stock===1?'<span class="sello-ultima">¡Última unidad!</span>':''}</a>
     <div class="card-body"><span class="card-cat">${esc(catBy(p.cat).n)}</span>
       <a class="card-nombre" href="#producto-${p.id}">${esc(p.nombre)}</a>
       <div class="precios">${o?`<s>${$$(p.antes)}</s>`:''}<strong>${$$(p.precio)}</strong></div>
@@ -1124,7 +1171,7 @@ function vProducto(){
     <div><span class="card-cat">${esc(c.n)} · ${esc(p.tipo)}</span><h1 style="margin-top:6px">${esc(p.nombre)}</h1>
       <div class="precios">${o?`<s>${$$(p.antes)}</s>`:''}<strong>${$$(p.precio)}</strong></div>
       <div class="transf">${$$(precioTransf(p.precio))} pagando con transferencia (${db.config.descTransfer}% OFF)</div><div class="pts-line">⭐ Sumás ${puntosPorMonto(p.precio)} puntos del Club del Ático</div>
-      <p class="stock-txt" style="color:${ag?'var(--rojo-btn)':p.stock<=3?'var(--ambar)':'var(--verde)'}">${ag?'Sin stock por ahora':p.preventa?`Preventa · quedan ${p.stock} reservas`:p.stock<=3?`¡Últimas ${p.stock} unidades!`:'En stock'}</p>
+      <p class="stock-txt" style="color:${ag?'var(--rojo-btn)':p.stock<=3?'var(--ambar)':'var(--verde)'}">${ag?'Sin stock por ahora':p.preventa?`Preventa · quedan ${p.stock} reservas`:p.stock===1?'<span class="ultima-txt grande">🔥 ¡Última unidad!</span>':p.stock<=3?`¡Últimas ${p.stock} unidades!`:'En stock'}</p>
       ${p.llegada?`<p class="aviso">${esc(p.llegada)}</p>`:''}
       ${p.limite?`<p class="limite">Máximo ${p.limite} por cliente</p>`:''}
       ${ag?`<button class="btn btn-block" disabled>Agotado</button>`:`<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><div class="qty"><button data-a="pq" data-d="-1" aria-label="Restar">−</button><span>${st.qty}</span><button data-a="pq" data-d="1" data-max="${max}" aria-label="Sumar">+</button></div>
@@ -1137,45 +1184,6 @@ function vProducto(){
 }
 
 /* ---------- Singles ---------- */
-const IDIOMAS = ['Español','Inglés','Japonés','Portugués','Otro'];
-const RAREZAS = ['Común','Infrecuente','Rara','Rara holo','Ultra rara','Secreta','Promo'];
-const CONDS = [['NM','Near Mint (como nueva)'],['LP','Lightly Played'],['MP','Moderately Played'],['HP','Heavily Played'],['DMG','Dañada']];
-function vSingles(){
-  const s = st.sf, tcgs = CATS.filter(c => c.tcg);
-  if(!db.singles.length){
-    return `<div class="wrap"><nav class="migas"><a href="#inicio">Inicio</a> / Singles</nav><h1>Singles (cartas sueltas)</h1>
-      <div class="vacio" style="margin:16px 0 50px"><div class="ic">${I.carta}</div><h3>Muy pronto: cartas sueltas</h3>
-      <p>Estamos cargando nuestro stock de singles de Pokémon, Yu-Gi-Oh!, Magic, One Piece, Digimon y más. Vas a poder buscar por juego, expansión, idioma, rareza y estado.</p>
-      <a class="btn btn-rojo" href="#productos">Mientras tanto, ver productos sellados</a>
-      <p style="font-size:.82rem;margin-top:18px"><span class="sim">Demo</span> En el <button class="link" data-a="modo" data-m="panel" data-t="singles">Panel del local → Singles</button> se cargan con foto o importando un archivo CSV.</p></div></div>`;
-  }
-  const base = db.singles.filter(x => !s.juego || x.juego === s.juego);
-  const exps = [...new Set(base.map(x => x.expansion).filter(Boolean))].sort();
-  const q = s.q.trim().toLowerCase();
-  let r = base.filter(x => (!q || (x.nombre+' '+x.codigo+' '+x.expansion).toLowerCase().includes(q)) && (!s.exp || x.expansion === s.exp) && (!s.idioma || x.idioma === s.idioma) && (!s.rareza || x.rareza === s.rareza) && (!s.cond || x.condicion === s.cond));
-  r.sort({nombre:(a,b)=>a.nombre.localeCompare(b.nombre,'es'), 'precio-asc':(a,b)=>a.precio-b.precio, 'precio-desc':(a,b)=>b.precio-a.precio}[s.orden]);
-  const sel = (k, ops, ph) => `<select class="sel" data-ch="sf" data-k="${k}" aria-label="${ph}"><option value="">${ph}</option>${ops.map(o => { const [v,t] = Array.isArray(o)?o:[o,o]; return `<option value="${esc(v)}" ${s[k]===v?'selected':''}>${esc(t)}</option>`; }).join('')}</select>`;
-  return `<div class="wrap"><nav class="migas"><a href="#inicio">Inicio</a> / Singles</nav>
-    <div class="toolbar"><h1>Singles (cartas sueltas)</h1><span class="conteo" style="margin:0">${r.length} carta${r.length===1?'':'s'}</span></div>
-    <div class="chips" style="margin-bottom:12px"><button class="chip ${!s.juego?'on':''}" data-a="sjuego" data-k="">Todos</button>${tcgs.map(c => `<button class="chip ${s.juego===c.k?'on':''}" data-a="sjuego" data-k="${c.k}"><span class="dot" style="background:${c.c}"></span>${c.n}</button>`).join('')}</div>
-    <div class="g3" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px">
-      <input class="inp" type="search" placeholder="Nombre o código de la carta" aria-label="Buscar carta" data-in="sq" value="${esc(s.q)}">
-      ${sel('exp', exps, 'Expansión')}${sel('idioma', IDIOMAS, 'Idioma')}${sel('rareza', RAREZAS, 'Rareza')}${sel('cond', CONDS, 'Estado')}
-      ${sel('orden', [['nombre','Ordenar: A - Z'],['precio-asc','Precio: menor a mayor'],['precio-desc','Precio: mayor a menor']], 'Ordenar')}
-    </div>
-    <div id="res-singles">${r.length ? `<div class="grilla grilla-s">${r.map(cardSingle).join('')}</div>` : `<div class="vacio"><h3>No hay cartas con esos filtros</h3><button class="btn btn-rojo" data-a="slimpiar">Limpiar filtros</button></div>`}</div>
-    <div style="height:40px"></div></div>`;
-}
-function cardSingle(x){
-  const ag = x.stock <= 0;
-  return `<article class="card ${ag?'agotado':''}"><div class="card-img" style="aspect-ratio:5/7"><img src="${imgS(x)}" alt="${esc(x.nombre)}" loading="lazy"><div class="badges"><span class="b b-new">${esc(x.condicion)}</span>${x.ejemplo?'<span class="b b-pre">Ejemplo</span>':''}</div>${ag?'<span class="sello-agotado">Agotado</span>':''}</div>
-    <div class="card-body"><span class="card-cat">${esc(catBy(x.juego).n)}</span><b class="card-nombre" style="min-height:0">${esc(x.nombre)}</b>
-      <small style="color:var(--gris)">${esc(x.expansion)}${x.codigo?' · '+esc(x.codigo):''}</small><small style="color:var(--gris)">${esc(x.idioma)} · ${esc(x.rareza)}</small>
-      <div class="precios"><strong>${$$(x.precio)}</strong></div><div class="transf">${$$(precioTransf(x.precio))} con transferencia</div>
-      <small class="limite">${ag?'':'Quedan '+x.stock}</small><div class="sp"></div>
-      <button class="btn ${ag?'':'btn-rojo'} btn-block" data-a="add" data-id="${x.id}" ${ag?'disabled':''}>${ag?'Agotado':'Agregar al carrito'}</button></div></article>`;
-}
-
 /* ---------- Torneos ---------- */
 // Grilla del calendario semanal (se usa arriba de todo en el Inicio y en la página Torneos)
 function calendarioSemanal(){
@@ -1288,14 +1296,14 @@ function vCheckout(){
     <section class="paso"><h2><span class="num">3</span>Pago</h2>
       ${opc('pago','mp','Mercado Pago','Tarjeta de crédito, débito, dinero en cuenta o cuotas')}
       ${opc('pago','transfer',`Transferencia bancaria · ${c.descTransfer}% OFF`,'Te mostramos el alias y CBU al confirmar. Subís el comprobante y listo.', '−'+$$(Math.round(k.sub*c.descTransfer/100)))}
-      ${co.entrega==='retiro'?opc('pago','local','Pagar al retirar','Efectivo, débito o crédito en el local. Te guardamos el pedido 72 h.'):''}
+      ${co.entrega==='retiro'?opc('pago','local',`Efectivo al retirar · ${c.descEfectivo||0}% OFF`,'Pagás en efectivo cuando lo retirás en el local. Te guardamos el pedido 72 h.', (c.descEfectivo ? '−'+$$(Math.round(k.sub*c.descEfectivo/100)) : undefined)):''}
       ${cuponesUsables(usuarioActual()).length ? `<div class="campo" style="margin-top:10px"><label for="co-cupon">🎟️ Usar un cupón del Club</label><select id="co-cupon" class="sel" data-ch="co-cupon"><option value="">No usar cupón</option>${cuponesUsables(usuarioActual()).map(c => `<option value="${esc(c.codigo)}" ${st.co.cupon===c.codigo?'selected':''}>${esc(c.nombre)} (${esc(c.codigo)})</option>`).join('')}</select></div>` : ''}
       <div class="campo" style="margin-top:10px"><label for="co-nota">Notas para el local (opcional)</label><textarea id="co-nota" class="inp" rows="2" data-in="co" data-k="nota" data-clarity-mask="true">${esc(co.nota)}</textarea></div>
     </section></div>
     <aside class="paso resumen"><h2>Resumen</h2>
       ${k.items.map(i => `<div class="r-item"><img src="${i.id[0]==='s'?imgS(i.item):imgP(i.item)}" alt=""><div style="flex:1">${esc(i.item.nombre)}<br><small style="color:var(--gris)">x${i.qty}</small></div><b>${$$(i.item.precio*i.qty)}</b></div>`).join('')}
       <div style="margin-top:10px"><div class="r-fila"><span>Subtotal</span><span>${$$(k.sub)}</span></div>
-      ${k.desc?`<div class="r-fila transf"><span>Descuento transferencia</span><span>−${$$(k.desc)}</span></div>`:''}
+      ${k.desc?`<div class="r-fila transf"><span>Descuento ${co.pago==='local'?'efectivo':'transferencia'}</span><span>−${$$(k.desc)}</span></div>`:''}
       ${k.descNivel?`<div class="r-fila transf"><span>Nivel ${esc(k.nivel.n)} (${k.nivel.desc}% OFF)</span><span>−${$$(k.descNivel)}</span></div>`:''}
       ${k.descCupon?`<div class="r-fila transf"><span>Cupón ${esc(k.cup.codigo)}</span><span>−${$$(k.descCupon)}</span></div>`:''}
       <div class="r-fila"><span>Envío</span><span>${co.entrega==='retiro'?'Gratis':k.envio===null?'Elegí provincia':k.envio===0?'Gratis':$$(k.envio)}</span></div>
@@ -1363,7 +1371,7 @@ function vGracias(){
     ${extra}
     ${p.uid ? `<div class="club-mini" style="margin-top:16px">⭐ ${p.puntosOk ? `¡Sumaste <b>${p.puntosOk} puntos</b> en el Club del Ático!` : `Vas a sumar <b>${puntosPorMonto(p.total)} puntos</b> cuando se confirme el pago.`} <a href="#cuenta">Ver mi cuenta</a></div>` : ''}
     <div class="caja" style="margin-top:16px"><h3>Detalle</h3>${p.items.map(i => `<div class="r-fila"><span>${esc(i.nombre)} x${i.qty}</span><span>${$$(i.precio*i.qty)}</span></div>`).join('')}
-      ${p.descuento?`<div class="r-fila transf"><span>Descuento transferencia</span><span>−${$$(p.descuento)}</span></div>`:''}${p.descNivel?`<div class="r-fila transf"><span>Descuento por nivel</span><span>−${$$(p.descNivel)}</span></div>`:''}${p.descCupon?`<div class="r-fila transf"><span>Cupón ${esc(p.cupon)}</span><span>−${$$(p.descCupon)}</span></div>`:''}<div class="r-fila"><span>Envío (${{retiro:'retiro en el local',sma:'a domicilio en SMA',pais:'a '+esc(p.entrega.provincia)}[p.entrega.tipo]})</span><span>${p.envio?$$(p.envio):'Gratis'}</span></div>
+      ${p.descuento?`<div class="r-fila transf"><span>Descuento ${p.pago==='local'?'efectivo':'transferencia'}</span><span>−${$$(p.descuento)}</span></div>`:''}${p.descNivel?`<div class="r-fila transf"><span>Descuento por nivel</span><span>−${$$(p.descNivel)}</span></div>`:''}${p.descCupon?`<div class="r-fila transf"><span>Cupón ${esc(p.cupon)}</span><span>−${$$(p.descCupon)}</span></div>`:''}<div class="r-fila"><span>Envío (${{retiro:'retiro en el local',sma:'a domicilio en SMA',pais:'a '+esc(p.entrega.provincia)}[p.entrega.tipo]})</span><span>${p.envio?$$(p.envio):'Gratis'}</span></div>
       <div class="r-fila r-total"><span>Total</span><span>${$$(p.total)}</span></div></div>
     <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a class="btn btn-rojo" href="#productos">Seguir comprando</a><button class="btn" data-a="modo" data-m="panel" data-t="pedidos">Ver cómo le llega al local →</button></div></div>`;
 }
@@ -1373,12 +1381,12 @@ function vGracias(){
    ========================================================= */
 const ESTADOS = ['Pendiente de pago','Pagado','En preparación','Listo para retirar','Enviado','Entregado','Cancelado'];
 const clsEst = e => ({'Pendiente de pago':'est-pend','Pagado':'est-pag','En preparación':'est-prep','Listo para retirar':'est-listo','Enviado':'est-env','Entregado':'est-ent','Cancelado':'est-can'}[e]);
-const PAGO_TXT = {mp:'Mercado Pago', transfer:'Transferencia', local:'En el local'};
+const PAGO_TXT = {mp:'Mercado Pago', transfer:'Transferencia', local:'Efectivo en el local'};
 const ENT_TXT = {retiro:'Retiro', sma:'Envío SMA', pais:'Envío país'};
 const TABS = [['resumen','Resumen'],['pedidos','Pedidos'],['club','Clientes y puntos'],['productos','Productos'],['singles','Singles'],['torneos','Torneos'],['clases','Clases'],['comunidad','Comunidad'],['config','Configuración']];
 function vPanel(){
   const pend = db.pedidos.filter(p => ['Pendiente de pago','Pagado','En preparación'].includes(p.estado)).length;
-  const cnt = {club:db.usuarios.length, pedidos:pend, productos:db.productos.length, singles:db.singles.length};
+  const cnt = {club:db.usuarios.length, pedidos:pend, productos:db.productos.length, singles:db.singles.filter(x => x.stock > 0).length};
   const cont = {resumen:pResumen, pedidos:pPedidos, club:pClub, productos:pProductos, singles:pSingles, torneos:pTorneos, clases:pClases, comunidad:pComunidad, config:pConfig}[st.ptab] || pResumen;
   return `<div class="panel"><nav class="p-side" aria-label="Secciones del panel"><div class="logo">${logoSvg(34)}<span><b style="font-size:1.05rem">Panel del local</b><small>El Ático de Hisui <span class="sma">SMA</span></small></span></div>
     ${TABS.map(([k,t]) => `<button class="p-tab ${st.ptab===k?'on':''}" data-a="ptab" data-t="${k}">${t}${cnt[k]!==undefined?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('')}</nav>
@@ -1418,7 +1426,7 @@ function verPedido(num){
     <div class="g2"><div><h3>Cliente</h3><p style="margin:0">${esc(p.cliente.nombre)}<br>${esc(p.cliente.email)}<br>${esc(p.cliente.tel)}</p></div>
       <div><h3>Entrega</h3><p style="margin:0">${ENT_TXT[e.tipo]}${e.tipo!=='retiro'?`<br>${esc(e.direccion)}<br>${esc(e.ciudad)}, ${esc(e.provincia)} ${esc(e.cp)}`:''}</p></div></div>
     <h3 style="margin-top:14px">Productos</h3>${p.items.map(i => `<div class="r-fila"><span>${esc(i.nombre)} x${i.qty}</span><span>${$$(i.precio*i.qty)}</span></div>`).join('')}
-    ${p.descuento?`<div class="r-fila transf"><span>Descuento transferencia</span><span>−${$$(p.descuento)}</span></div>`:''}<div class="r-fila"><span>Envío</span><span>${p.envio?$$(p.envio):'Gratis'}</span></div><div class="r-fila r-total"><span>Total · ${PAGO_TXT[p.pago]}</span><span>${$$(p.total)}</span></div>
+    ${p.descuento?`<div class="r-fila transf"><span>Descuento ${p.pago==='local'?'efectivo':'transferencia'}</span><span>−${$$(p.descuento)}</span></div>`:''}<div class="r-fila"><span>Envío</span><span>${p.envio?$$(p.envio):'Gratis'}</span></div><div class="r-fila r-total"><span>Total · ${PAGO_TXT[p.pago]}</span><span>${$$(p.total)}</span></div>
     ${p.nota?`<p class="aviso" style="margin-top:12px"><b>Nota del cliente:</b> ${esc(p.nota)}</p>`:''}
     ${p.comprobante?`<h3 style="margin-top:14px">Comprobante de transferencia</h3>${p.comprobante.startsWith('data:image')?`<img src="${p.comprobante}" alt="Comprobante" style="max-height:260px;border-radius:10px;border:1px solid var(--borde)">`:`<p>${esc(p.comprobante)}</p>`}`:''}
     <div class="m-acc">${p.estado==='Pendiente de pago'?`<button class="btn btn-rojo" data-a="marcarPagado" data-num="${p.num}">Marcar como pagado</button>`:''}<button class="btn" data-a="mclose">Cerrar</button></div>`, true);
@@ -1455,38 +1463,6 @@ const ESQ_PROD = [
   {k:'llegada',l:'Texto de preventa (ej.: llega el 15/12)',t:'text',full:1},
   {k:'desc',l:'Descripción',t:'textarea',full:1},{k:'img',l:'Foto del producto',t:'image',full:1}
 ];
-function pSingles(){
-  const r = db.singles;
-  return `<div class="p-hdr"><h1>Singles</h1><div style="display:flex;gap:8px;flex-wrap:wrap">
-      ${r.some(x => x.ejemplo)?'<button class="btn btn-sm" data-a="quitarEj">Quitar ejemplos</button>':'<button class="btn btn-sm" data-a="cargarEj">Cargar ejemplos para ver cómo queda</button>'}
-      <button class="btn btn-sm" data-a="importar">Importar desde archivo (CSV)</button><button class="btn btn-sm btn-rojo" data-a="editSingle" data-id="">+ Agregar carta</button></div></div>
-  ${!r.length?`<div class="vacio"><div class="ic">${I.carta}</div><h3>Todavía no cargaste singles</h3><p>Agregá cartas una por una con su foto, o subí un archivo de Excel guardado como CSV con muchas cartas a la vez. Mientras no haya cartas, la tienda muestra “Muy pronto”.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-rojo" data-a="editSingle" data-id="">Agregar la primera carta</button><button class="btn" data-a="importar">Importar CSV</button></div></div>`
-  :`<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Carta</th><th>Juego</th><th>Expansión</th><th>Idioma · Rareza</th><th>Estado</th><th>Precio</th><th>Stock</th><th></th></tr></thead><tbody>
-    ${r.map(x => `<tr><td><img src="${imgS(x)}" alt=""></td><td><b>${esc(x.nombre)}</b>${x.codigo?`<br><small>${esc(x.codigo)}</small>`:''}${x.ejemplo?' <span class="est est-listo">Ejemplo</span>':''}</td><td>${esc(catBy(x.juego).n)}</td><td>${esc(x.expansion)}</td><td>${esc(x.idioma)} · ${esc(x.rareza)}</td><td>${esc(x.condicion)}</td>
-      <td><input class="inp" type="number" min="0" step="100" value="${x.precio}" data-ch="sRapido" data-id="${x.id}" data-k="precio" aria-label="Precio"></td>
-      <td><input class="inp" type="number" min="0" style="width:70px" value="${x.stock}" data-ch="sRapido" data-id="${x.id}" data-k="stock" aria-label="Stock"></td>
-      <td style="white-space:nowrap"><button class="btn btn-sm" data-a="editSingle" data-id="${x.id}">Editar</button> <button class="btn btn-sm" data-a="borrar" data-col="singles" data-id="${x.id}">Borrar</button></td></tr>`).join('')}
-  </tbody></table></div>`}`;
-}
-const ESQ_SINGLE = [
-  {k:'nombre',l:'Nombre de la carta',t:'text',req:1,full:1},
-  {k:'juego',l:'Juego',t:'select',ops:CATS.filter(c => c.tcg).map(c => [c.k,c.n])},{k:'expansion',l:'Expansión / set',t:'text'},
-  {k:'codigo',l:'Código o número (ej.: 025/198)',t:'text'},{k:'idioma',l:'Idioma',t:'select',ops:IDIOMAS.map(x => [x,x])},
-  {k:'rareza',l:'Rareza',t:'select',ops:RAREZAS.map(x => [x,x])},{k:'condicion',l:'Estado',t:'select',ops:CONDS},
-  {k:'precio',l:'Precio ($)',t:'number',req:1},{k:'stock',l:'Stock',t:'number',req:1},
-  {k:'img',l:'Foto de la carta (podés sacarla con el celular)',t:'image',full:1}
-];
-function singlesEjemplo(){
-  const J = [['pokemon','Carta de ejemplo — Rara holo','Expansión de ejemplo A','012/165','Español','Rara holo','NM',14500,2],
-    ['pokemon','Carta de ejemplo — Ultra rara','Expansión de ejemplo B','201/198','Inglés','Ultra rara','NM',48000,1],
-    ['yugioh','Carta de ejemplo — Secreta','Set de ejemplo 1','EJ01-SP001','Español','Secreta','LP',22000,1],
-    ['yugioh','Carta de ejemplo — Común','Set de ejemplo 2','EJ02-SP045','Inglés','Común','NM',1500,8],
-    ['magic','Carta de ejemplo — Mítica','Colección de ejemplo','123','Inglés','Rara','MP',35000,1],
-    ['onepiece','Carta de ejemplo — Líder','Booster de ejemplo','OP-EJ-001','Japonés','Rara','NM',9800,3],
-    ['digimon','Carta de ejemplo — Super rara','Booster de ejemplo','BT-EJ-072','Inglés','Ultra rara','NM',12500,2],
-    ['myl','Carta de ejemplo — Oro','Edición de ejemplo','045','Español','Rara','NM',6500,4]];
-  return J.map((r,i) => ({id:'s_ej'+i, juego:r[0], nombre:r[1], expansion:r[2], codigo:r[3], idioma:r[4], rareza:r[5], condicion:r[6], precio:r[7], stock:r[8], img:'', ejemplo:true}));
-}
 function pTorneos(){
   return `<div class="p-hdr"><h1>Torneos y eventos</h1><span style="font-size:.85rem;color:var(--gris)">Las clases se cargan en “Clases” y también aparecen en el calendario.</span><button class="btn btn-sm btn-rojo" data-a="editGen" data-col="eventos" data-id="">+ Nuevo torneo</button></div>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Día</th><th>Horario</th><th>Torneo</th><th>Juego</th><th>Inscripción</th><th>Cupo</th><th></th></tr></thead><tbody>
@@ -1539,6 +1515,7 @@ function pConfig(){
     ${ord.map(d => `<div class="horario-row"><b>${DIAS[d]}</b><input class="inp" type="time" name="ha${d}" value="${c.horarios[d]?.a||'14:00'}" aria-label="Abre ${DIAS[d]}"><input class="inp" type="time" name="hc${d}" value="${c.horarios[d]?.c||'21:00'}" aria-label="Cierra ${DIAS[d]}"><label class="chk"><input type="checkbox" name="hx${d}" ${c.horarios[d]?'':'checked'}>Cerrado</label></div>`).join('')}
     <h3 style="margin-top:20px">Cobros y envíos</h3><div class="form-g">
       <div class="campo"><label for="cf-dt">Descuento por transferencia (%)</label><input id="cf-dt" class="inp" type="number" min="0" max="50" name="descTransfer" value="${c.descTransfer}"></div>
+      <div class="campo"><label for="cf-de">Descuento pagando en efectivo en el local (%)</label><input id="cf-de" class="inp" type="number" min="0" max="50" name="descEfectivo" value="${c.descEfectivo||0}"></div>
       <div class="campo"><label for="cf-eg">Envío gratis desde ($, 0 = desactivado)</label><input id="cf-eg" class="inp" type="number" min="0" step="1000" name="envioGratisDesde" value="${c.envioGratisDesde}"></div>
       <div class="campo"><label for="cf-sma">Costo de envío dentro de SMA ($)</label><input id="cf-sma" class="inp" type="number" min="0" step="100" name="costoSMA" value="${c.costoSMA}"></div>
       <div class="campo"><label for="cf-al">Alias para transferencias</label><input id="cf-al" class="inp" name="alias" value="${esc(c.alias)}"></div>
@@ -1619,7 +1596,6 @@ function leerCSV(txt){
   if(cel || fila.length){ fila.push(cel); filas.push(fila); }
   return filas.filter(f => f.some(c => c.trim()));
 }
-const CSV_SINGLES = ['juego','nombre','expansion','codigo','idioma','rareza','condicion','precio','stock'];
 function mostrarExport(nombre, csv){
   abrirModal(`<button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>Exportar ${esc(nombre)}</h2>
     <p style="color:var(--gris);font-size:.9rem">Se abre con Excel o Google Sheets. Si la descarga no arranca en esta vista previa, copiá el contenido y pegalo en una planilla.</p>
@@ -1766,8 +1742,8 @@ document.addEventListener('submit', e => {
     ['direccion','ciudad','email','instagram','instagramUrl','resenaUrl','alias','cbu','titular'].forEach(x => c[x] = el[x].value.trim());
     c.grupos.forEach((g,i) => g.url = el['g'+i].value.trim());
     Object.assign(c.banner, {activo:el.bActivo.checked, etiqueta:el.bEtiqueta.value.trim(), titulo:el.bTitulo.value.trim(), texto:el.bTexto.value.trim(), boton:el.bBoton.value.trim(), url:el.bUrl.value});
-    ['descTransfer','envioGratisDesde','costoSMA'].forEach(x => c[x] = Math.max(0, +el[x].value || 0));
-    c.descTransfer = Math.min(50, c.descTransfer);
+    ['descTransfer','descEfectivo','envioGratisDesde','costoSMA'].forEach(x => c[x] = Math.max(0, +el[x].value || 0));
+    c.descTransfer = Math.min(50, c.descTransfer); c.descEfectivo = Math.min(50, c.descEfectivo);
     for(let d = 0; d < 7; d++) c.horarios[d] = el['hx'+d].checked ? null : {a:el['ha'+d].value || '14:00', c:el['hc'+d].value || '21:00'};
     c.zonas.forEach((z,i) => z.costo = Math.max(0, +el['z'+i].value || 0));
     if(guardar()) toast('Configuración guardada ✔'); render();
@@ -1778,7 +1754,7 @@ document.addEventListener('change', async e => {
   if(k === 'orden'){ st.f.orden = el.value; st.pagina = 1; refrescarResultados(); }
   if(k === 'ftipo'){ st.f.tipos = el.checked ? [...st.f.tipos, el.value] : st.f.tipos.filter(t => t !== el.value); st.pagina = 1; refrescarResultados(); }
   if(k === 'fbool'){ st.f[el.value] = el.checked; st.pagina = 1; refrescarResultados(); }
-  if(k === 'sf'){ st.sf[el.dataset.k] = el.value; render(); }
+  if(k === 'sf'){ st.sf[el.dataset.k] = el.value; st.spag = 1; render(); }
   if(k === 'co-radio'){ st.co[el.name] = el.value; if(el.name === 'entrega' && el.value !== 'retiro' && st.co.pago === 'local') st.co.pago = 'mp'; render(); }
   if(k === 'co-prov'){ st.co.provincia = el.value; render(); }
   if(k === 'pfestado'){ st.pf.estado = el.value; render(); }
@@ -1802,15 +1778,6 @@ document.addEventListener('change', async e => {
     try{ p.comprobante = file.type.startsWith('image/') ? await achicarImg(file, 900) : 'Archivo: ' + file.name; }catch(err){ p.comprobante = 'Archivo: ' + file.name; }
     guardar(); render(); toast('Comprobante enviado ✔');
   }
-  if(k === 'csvSingles'){
-    const file = el.files[0]; if(!file) return;
-    const txt = await file.text(), filas = leerCSV(txt);
-    if(filas.length && filas[0][0].toLowerCase().includes('juego')) filas.shift();
-    const juegos = CATS.filter(c => c.tcg).map(c => c.k);
-    const nuevos = filas.filter(f => f[1]).map(f => ({id:uid('s'), juego: juegos.includes((f[0]||'').trim().toLowerCase()) ? f[0].trim().toLowerCase() : 'pokemon', nombre:f[1].trim(), expansion:(f[2]||'').trim(), codigo:(f[3]||'').trim(), idioma:(f[4]||'Español').trim(), rareza:(f[5]||'Común').trim(), condicion:((f[6]||'NM').trim().toUpperCase()), precio:Math.round(+(String(f[7]||'0').replace(/[^\d,.]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.')) || 0), stock:Math.round(+(f[8]||1)) || 0, img:''}));
-    if(!nuevos.length){ toast('No encontramos cartas en el archivo. Revisá las columnas.'); return; }
-    db.singles = [...nuevos, ...db.singles]; guardar(); cerrarModal(); render(); toast(`Se importaron ${nuevos.length} cartas ✔`);
-  }
 });
 let tDeb;
 document.addEventListener('input', e => {
@@ -1819,12 +1786,247 @@ document.addEventListener('input', e => {
   clearTimeout(tDeb);
   tDeb = setTimeout(() => {
     if(k === 'fmin' || k === 'fmax'){ st.f[k === 'fmin' ? 'min' : 'max'] = el.value; st.pagina = 1; refrescarResultados(); }
-    if(k === 'sq'){ st.sf.q = el.value; render(); const n = document.querySelector('[data-in="sq"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
+    if(k === 'sq'){ st.sf.q = el.value; st.spag = 1; render(); const n = document.querySelector('[data-in="sq"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
     if(k === 'pfq'){ st.pf.q = el.value; render(); const n = document.querySelector('[data-in="pfq"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }
   }, 250);
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if($('#modal').classList.contains('on')) cerrarModal(); else if(st.carrito || st.menu || st.filtrosAb){ st.carrito = st.menu = st.filtrosAb = false; render(); } } });
 window.addEventListener('hashchange', aplicarRuta);
+
+/* =========================================================
+   SINGLES — expansiones completas, vista cliente y panel estilo TCGplayer
+   Expansión de ejemplo: Celebración 30.º Aniversario (30th Celebration) — 199 cartas.
+   Fuentes del listado: lista oficial en español (tcg.pokemon.com), TCGplayer (rarezas/nombres en inglés)
+   y Pokecottage (Colección Clásica). Las imágenes NO se toman de esos sitios: el local sube sus fotos.
+   ========================================================= */
+const IDIOMAS = ['Español','Inglés','Japonés','Portugués','Otro'];
+const CONDS = [['NM','Near Mint (como nueva)'],['LP','Lightly Played'],['MP','Moderately Played'],['HP','Heavily Played'],['DMG','Dañada']];
+const PRINTINGS = ['Holofoil','Normal','Reverse Holo','1.ª Edición'];
+const RAREZA_COL = {'Común':'#A0AEC0','Rara':'#4299E1','Rara Doble':'#805AD5','Rara Pikachu':'#D69E2E','Rara Ilustración':'#319795','Rara Ilustración Especial':'#D53F8C','Rara Futurista':'#00A3C4','Rara RGB':'#E53E3E','Colección Clásica':'#C05621','Energía básica':'#38A169'};
+const RAREZAS = Object.keys(RAREZA_COL);
+const rarCol = r => RAREZA_COL[r] || '#718096';
+const SET_30C = [["001/128","Exeggcute","Exeggcute","Común"],["002/128","Exeggutor de Alola","Alolan Exeggutor","Común"],["003/128","Volbeat","Volbeat","Común"],["004/128","Illumise","Illumise","Común"],["005/128","Tropius","Tropius","Común"],["006/128","Cherubi","Cherubi","Común"],["007/128","Cherrim","Cherrim","Común"],["008/128","Vivillon","Vivillon","Común"],["009/128","Vulpix","Vulpix","Común"],["010/128","Ninetales","Ninetales","Común"],["011/128","Moltres","Moltres","Común"],["012/128","Ho-Oh","Ho-Oh","Rara"],["013/128","Victini","Victini","Común"],["014/128","Reshiram","Reshiram","Rara"],["015/128","Fuecoco ex","Fuecoco ex","Rara Doble"],["016/128","Slowpoke","Slowpoke","Común"],["017/128","Lapras","Lapras","Común"],["018/128","Articuno","Articuno","Común"],["019/128","Kyogre","Kyogre","Rara"],["020/128","Palkia","Palkia","Rara"],["021/128","Greninja ex","Greninja ex","Rara Doble"],["022/128","Wishiwashi","Wishiwashi","Común"],["023/128","Pikachu","Pikachu","Rara Pikachu"],["024/128","Pikachu","Pikachu","Rara Pikachu"],["025/128","Pikachu","Pikachu","Rara Pikachu"],["026/128","Pikachu","Pikachu","Rara Pikachu"],["027/128","Pikachu","Pikachu","Rara Pikachu"],["028/128","Pikachu","Pikachu","Rara Pikachu"],["029/128","Pikachu","Pikachu","Rara Pikachu"],["030/128","Pikachu","Pikachu","Rara Pikachu"],["031/128","Pikachu","Pikachu","Rara Pikachu"],["032/128","Pikachu","Pikachu","Rara Pikachu"],["033/128","Pikachu","Pikachu","Rara Pikachu"],["034/128","Pikachu","Pikachu","Rara Pikachu"],["035/128","Pikachu","Pikachu","Rara Pikachu"],["036/128","Pikachu","Pikachu","Rara Pikachu"],["037/128","Pikachu","Pikachu","Rara Pikachu"],["038/128","Pikachu","Pikachu","Rara Pikachu"],["039/128","Pikachu","Pikachu","Rara Pikachu"],["040/128","Pikachu","Pikachu","Rara Pikachu"],["041/128","Pikachu","Pikachu","Rara Pikachu"],["042/128","Pikachu","Pikachu","Rara Pikachu"],["043/128","Pikachu","Pikachu","Rara Pikachu"],["044/128","Pikachu","Pikachu","Rara Pikachu"],["045/128","Pikachu","Pikachu","Rara Pikachu"],["046/128","Pikachu","Pikachu","Rara Pikachu"],["047/128","Pikachu","Pikachu","Rara Pikachu"],["048/128","Pikachu","Pikachu","Rara Pikachu"],["049/128","Pikachu","Pikachu","Rara Pikachu"],["050/128","Pikachu","Pikachu","Rara Pikachu"],["051/128","Pikachu","Pikachu","Rara Pikachu"],["052/128","Pikachu","Pikachu","Rara Pikachu"],["053/128","Pikachu ex","Pikachu ex","Rara Doble"],["054/128","Pikachu ex","Pikachu ex","Rara Doble"],["055/128","Zapdos","Zapdos","Común"],["056/128","Zekrom","Zekrom","Rara"],["057/128","Zeraora","Zeraora","Común"],["058/128","Toxel","Toxel","Común"],["059/128","Toxtricity","Toxtricity","Común"],["060/128","Toxtricity","Toxtricity","Común"],["061/128","Morpeko","Morpeko","Común"],["062/128","Miraidon","Miraidon","Rara"],["063/128","Mewtwo","Mewtwo","Rara"],["064/128","Mewtwo ex","Mewtwo ex","Rara Doble"],["065/128","Mew","Mew","Rara"],["066/128","Mew ex","Mew ex","Rara Doble"],["067/128","Marill","Marill","Común"],["068/128","Azumarill","Azumarill","Común"],["069/128","Espeon","Espeon","Común"],["070/128","Espeon ex","Espeon ex","Rara Doble"],["071/128","Sylveon ex","Sylveon ex","Rara Doble"],["072/128","Unown","Unown","Común"],["073/128","Drifloon","Drifloon","Común"],["074/128","Cresselia","Cresselia","Común"],["075/128","Chandelure","Chandelure","Común"],["076/128","Xerneas","Xerneas","Rara"],["077/128","Comfey","Comfey","Común"],["078/128","Cosmog","Cosmog","Común"],["079/128","Cosmoem","Cosmoem","Común"],["080/128","Lunala","Lunala","Rara"],["081/128","Gimmighoul","Gimmighoul","Común"],["082/128","Groudon","Groudon","Rara"],["083/128","Lucario","Lucario","Común"],["084/128","Seismitoad","Seismitoad","Común"],["085/128","Lycanroc","Lycanroc","Común"],["086/128","Koraidon","Koraidon","Rara"],["087/128","Nidoran♀","Nidoran F","Común"],["088/128","Nidorina","Nidorina","Común"],["089/128","Meowth de Alola","Alolan Meowth","Común"],["090/128","Gengar ex","Gengar ex","Rara Doble"],["091/128","Umbreon","Umbreon","Común"],["092/128","Umbreon ex","Umbreon ex","Rara Doble"],["093/128","Murkrow","Murkrow","Común"],["094/128","Scraggy","Scraggy","Común"],["095/128","Zorua","Zorua","Común"],["096/128","Zoroark","Zoroark","Común"],["097/128","Deino","Deino","Común"],["098/128","Zweilous","Zweilous","Común"],["099/128","Hydreigon","Hydreigon","Común"],["100/128","Yveltal","Yveltal","Rara"],["101/128","Meowth de Galar","Galarian Meowth","Común"],["102/128","Jirachi ex","Jirachi ex","Rara Doble"],["103/128","Dialga","Dialga","Rara"],["104/128","Ferrothorn","Ferrothorn","Común"],["105/128","Solgaleo","Solgaleo","Rara"],["106/128","Zacian","Zacian","Rara"],["107/128","Zamazenta","Zamazenta","Rara"],["108/128","Gholdengo","Gholdengo","Común"],["109/128","Salamence ex","Salamence ex","Rara Doble"],["110/128","Jangmo-o","Jangmo-o","Común"],["111/128","Hakamo-o","Hakamo-o","Común"],["112/128","Kommo-o","Kommo-o","Común"],["113/128","Meowth","Meowth","Común"],["114/128","Kangaskhan","Kangaskhan","Común"],["115/128","Ditto","Ditto","Común"],["116/128","Eevee","Eevee","Común"],["117/128","Eevee","Eevee","Común"],["118/128","Eevee","Eevee","Común"],["119/128","Snorlax","Snorlax","Común"],["120/128","Igglybuff","Igglybuff","Común"],["121/128","Lugia","Lugia","Rara"],["122/128","Zorua de Hisui","Hisuian Zorua","Común"],["123/128","Zoroark de Hisui","Hisuian Zoroark","Común"],["124/128","Minior","Minior","Común"],["125/128","Maushold","Maushold","Común"],["126/128","Pokétableta","Poke Pad","Común"],["127/128","Cambio","Switch","Común"],["128/128","Ultra Ball","Ultra Ball","Común"],["129/128","Exeggutor de Alola","Alolan Exeggutor","Rara Ilustración"],["130/128","Moltres","Moltres","Rara Ilustración"],["131/128","Lapras","Lapras","Rara Ilustración"],["132/128","Articuno","Articuno","Rara Ilustración"],["133/128","Zapdos","Zapdos","Rara Ilustración"],["134/128","Toxtricity","Toxtricity","Rara Ilustración"],["135/128","Morpeko","Morpeko","Rara Ilustración"],["136/128","Drifloon","Drifloon","Rara Ilustración"],["137/128","Chandelure","Chandelure","Rara Ilustración"],["138/128","Lycanroc","Lycanroc","Rara Ilustración"],["139/128","Meowth de Alola","Alolan Meowth","Rara Ilustración"],["140/128","Scraggy","Scraggy","Rara Ilustración"],["141/128","Meowth de Galar","Galarian Meowth","Rara Ilustración"],["142/128","Gholdengo","Gholdengo","Rara Ilustración"],["143/128","Kommo-o","Kommo-o","Rara Ilustración"],["144/128","Meowth","Meowth","Rara Ilustración"],["145/128","Zorua de Hisui","Hisuian Zorua","Rara Ilustración"],["146/128","Maushold","Maushold","Rara Ilustración"],["147/128","Fuecoco ex","Fuecoco ex","Rara Ilustración Especial"],["148/128","Greninja ex","Greninja ex","Rara Ilustración Especial"],["149/128","Pikachu ex","Pikachu ex","Rara Ilustración Especial"],["150/128","Pikachu ex","Pikachu ex","Rara Ilustración Especial"],["151/128","Mewtwo ex","Mewtwo ex","Rara Ilustración Especial"],["152/128","Mew ex","Mew ex","Rara Ilustración Especial"],["153/128","Sylveon ex","Sylveon ex","Rara Ilustración Especial"],["154/128","Gengar ex","Gengar ex","Rara Ilustración Especial"],["155/128","Jirachi ex","Jirachi ex","Rara Ilustración Especial"],["156/128","Salamence ex","Salamence ex","Rara Ilustración Especial"],["157/128","Mewtwo ex","Mewtwo ex","Rara Futurista"],["158/128","Mew ex","Mew ex","Rara Futurista"],["R/RGB","Mew","Mew","Rara RGB"],["G/RGB","Mew","Mew","Rara RGB"],["B/RGB","Mew","Mew","Rara RGB"],["58/102","Pikachu","Pikachu","Colección Clásica"],["4/102","Charizard","Charizard","Colección Clásica"],["18/132","Misty","Misty","Colección Clásica"],["61/132","Jigglypuff de Erika","Erika's Jigglypuff","Colección Clásica"],["25/111","Sneasel","Sneasel","Colección Clásica"],["106/105","Celebi Luminoso","Shining Celebi","Colección Clásica"],["149","Lugia","Lugia","Colección Clásica"],["5/109","Delcatty","Delcatty","Colección Clásica"],["19/109","Tyranitar Oscuro","Dark Tyranitar","Colección Clásica"],["108/115","Scizor ex","Scizor ex","Colección Clásica"],["11/113","Metagross δ","Metagross δ (Delta Species)","Colección Clásica"],["106/106","Palkia Nv. X","Palkia LV.X","Colección Clásica"],["43/146","Uxie","Uxie","Colección Clásica"],["47/127","Crobat G","Crobat G","Colección Clásica"],["94/102","Gengar","Gengar","Colección Clásica"],["99/102","Darkrai y Cresselia LEYENDA (parte superior)","Darkrai & Cresselia LEGEND (Top)","Colección Clásica"],["100/102","Darkrai y Cresselia LEYENDA (parte inferior)","Darkrai & Cresselia LEGEND (Bottom)","Colección Clásica"],["101/101","N","N","Colección Clásica"],["85/124","Rayquaza-EX","Rayquaza-EX","Colección Clásica"],["11/101","Genesect-EX","Genesect-EX","Colección Clásica"],["106/160","M-Gardevoir-EX","M Gardevoir-EX","Colección Clásica"],["41/122","Greninja TURBO","Greninja BREAK","Colección Clásica"],["89/149","Solgaleo-GX","Solgaleo-GX","Colección Clásica"],["57/111","Buzzwole-GX","Buzzwole-GX","Colección Clásica"],["33/181","Pikachu y Zekrom-GX","Pikachu & Zekrom-GX","Colección Clásica"],["138/202","Zacian V","Zacian V","Colección Clásica"],["050/185","Raikou","Raikou","Colección Clásica"],["114/264","Mew VMAX","Mew VMAX","Colección Clásica"],["123/172","Arceus V-ASTRO","Arceus VSTAR","Colección Clásica"],["203/193","Magikarp","Magikarp","Colección Clásica"],["009/E","Energía Planta básica","Basic Grass Energy","Energía básica"],["010/E","Energía Fuego básica","Basic Fire Energy","Energía básica"],["011/E","Energía Agua básica","Basic Water Energy","Energía básica"],["012/E","Energía Rayo básica","Basic Lightning Energy","Energía básica"],["013/E","Energía Psíquica básica","Basic Psychic Energy","Energía básica"],["014/E","Energía Lucha básica","Basic Fighting Energy","Energía básica"],["015/E","Energía Oscura básica","Basic Darkness Energy","Energía básica"],["016/E","Energía Metálica básica","Basic Metal Energy","Energía básica"]];
+
+function seedSingles(){
+  const expansiones = [{id:'30c', juego:'pokemon', nombre:'Celebración 30.º Aniversario', nombreEn:'30th Celebration', codigo:'30C'}];
+  const singles = SET_30C.map(([codigo, nombre, nombreEn, rareza], i) => ({
+    id:'s30c' + String(i+1).padStart(3,'0'), n:i, juego:'pokemon', exp:'30c', codigo, nombre, nombreEn, rareza,
+    printing:'Holofoil', idioma:'Español', condicion:'NM', precio:0, stock:0, img:''}));
+  return {expansiones, singles};
+}
+const expDe = x => (db.expansiones || []).find(e => e.id === x.exp);
+const expNombre = x => { const e = expDe(x); return e ? e.nombre : (x.expansion || ''); };
+
+/* Imagen de ejemplo de cada carta: marco con nombre, número y rareza (hasta que el local suba su foto) */
+const phC = {};
+function phCarta(x){
+  const key = x.id + '|' + x.nombre + '|' + x.rareza; if(phC[key]) return phC[key];
+  const col = rarCol(x.rareza), juego = catBy(x.juego);
+  const nom = x.nombre.length > 22 ? x.nombre.slice(0, 21) + '…' : x.nombre;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="#1A202C"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>
+    <rect width="250" height="350" rx="16" fill="url(#f)"/><rect x="10" y="10" width="230" height="330" rx="10" fill="#FFFDF5"/>
+    <text x="22" y="38" font-family="Outfit,Arial,sans-serif" font-size="17" font-weight="700" fill="#1A202C">${esc(nom)}</text>
+    <rect x="22" y="50" width="206" height="150" rx="6" fill="${col}" opacity=".85"/><rect x="22" y="50" width="206" height="150" rx="6" fill="url(#h)"/>
+    <text x="125" y="135" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="40" font-weight="800" fill="#fff" opacity=".9">${esc(juego.n.slice(0,1))}</text>
+    <rect x="22" y="214" width="206" height="10" rx="4" fill="${col}" opacity=".25"/><rect x="22" y="232" width="160" height="10" rx="4" fill="${col}" opacity=".18"/><rect x="22" y="250" width="185" height="10" rx="4" fill="${col}" opacity=".18"/>
+    <text x="22" y="300" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="${col}">${esc(x.rareza)}</text>
+    <text x="22" y="322" font-family="Inter,Arial,sans-serif" font-size="12" fill="#4A5568">${esc(x.codigo)}</text>
+    <text x="228" y="322" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="10" fill="#A0AEC0">Foto de ejemplo</text></svg>`;
+  return phC[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const imgS = s => s.img || phCarta(s);
+
+/* Precios que ve el cliente (como la foto de referencia): efectivo, transferencia y lista */
+const precioEfectivo = p => Math.round(p * (1 - (db.config.descEfectivo || 0)/100));
+function badgeStock(stock, tipo){
+  if(stock <= 0) return `<span class="sello-sin">Sin stock</span>`;
+  if(stock === 1) return `<span class="sello-ultima">¡Última ${tipo === 'p' ? 'unidad' : 'copia'}!</span>`;
+  return '';
+}
+
+/* ---------- Vista cliente ---------- */
+const POR_PAG_S = 24;
+function filtrarSingles(){
+  const s = st.sf, q = s.q.trim().toLowerCase();
+  let r = db.singles.filter(x => (!s.juego || x.juego === s.juego) && (!s.exp || x.exp === s.exp) &&
+    (!q || (x.nombre + ' ' + (x.nombreEn||'') + ' ' + x.codigo).toLowerCase().includes(q)) &&
+    (!s.idioma || x.idioma === s.idioma) && (!s.rareza || x.rareza === s.rareza) && (!s.cond || x.condicion === s.cond) &&
+    (!s.soloStock || x.stock > 0));
+  const num = x => x.n ?? 9999;
+  return r.sort({numero:(a,b) => (a.exp||'').localeCompare(b.exp||'') || num(a) - num(b), nombre:(a,b) => a.nombre.localeCompare(b.nombre,'es'),
+    'precio-asc':(a,b) => (a.precio||9e9) - (b.precio||9e9), 'precio-desc':(a,b) => b.precio - a.precio}[s.orden] || ((a,b) => num(a) - num(b)));
+}
+function vSingles(){
+  const s = st.sf, tcgs = CATS.filter(c => c.tcg);
+  const exps = (db.expansiones || []).filter(e => !s.juego || e.juego === s.juego);
+  const base = db.singles.filter(x => (!s.juego || x.juego === s.juego) && (!s.exp || x.exp === s.exp));
+  const rarezas = [...new Set(base.map(x => x.rareza))];
+  const conStock = db.singles.filter(x => x.stock > 0).length;
+  const r = filtrarSingles(), vis = r.slice(0, (st.spag || 1) * POR_PAG_S);
+  const sel = (k, ops, ph) => `<select class="sel" data-ch="sf" data-k="${k}" aria-label="${ph}"><option value="">${ph}</option>${ops.map(o => { const [v,t] = Array.isArray(o)?o:[o,o]; return `<option value="${esc(v)}" ${s[k]===v?'selected':''}>${esc(t)}</option>`; }).join('')}</select>`;
+  const vacio = !r.length ? (s.soloStock && !conStock
+      ? `<div class="vacio"><div class="ic">${I.carta}</div><h3>Estamos cargando el stock de singles</h3><p>Muy pronto vas a poder comprar cartas sueltas acá. Mientras tanto, mirá la lista completa de la expansión.</p><button class="btn btn-rojo" data-a="sVerTodas">Ver la lista completa (${base.length} cartas)</button></div>`
+      : `<div class="vacio"><h3>No hay cartas con esos filtros</h3><p>${s.soloStock ? 'Probá mostrando también las cartas sin stock.' : ''}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${s.soloStock ? '<button class="btn" data-a="sVerTodas">Mostrar también sin stock</button>' : ''}<button class="btn btn-rojo" data-a="slimpiar">Limpiar filtros</button></div></div>`) : '';
+  return `<div class="wrap"><nav class="migas"><a href="#inicio">Inicio</a> / Singles</nav>
+    <div class="toolbar"><div><h1>Singles (cartas sueltas)</h1><p style="color:var(--gris);margin:4px 0 0">${conStock} cartas con stock · Precios en efectivo, transferencia y lista</p></div></div>
+    <div class="chips" style="margin-bottom:12px"><button class="chip ${!s.juego?'on':''}" data-a="sjuego" data-k="">Todos</button>${tcgs.map(c => `<button class="chip ${s.juego===c.k?'on':''}" data-a="sjuego" data-k="${c.k}"><span class="dot" style="background:${c.c}"></span>${c.n}</button>`).join('')}</div>
+    <div class="s-filtros">
+      <input class="inp" type="search" placeholder="Nombre (español o inglés) o número" aria-label="Buscar carta" data-in="sq" value="${esc(s.q)}">
+      ${sel('exp', exps.map(e => [e.id, e.nombre]), 'Todas las expansiones')}${sel('rareza', rarezas, 'Rareza')}${sel('cond', CONDS, 'Estado')}${sel('idioma', IDIOMAS, 'Idioma')}
+      ${sel('orden', [['numero','Ordenar: número'],['nombre','Ordenar: A - Z'],['precio-asc','Precio: menor a mayor'],['precio-desc','Precio: mayor a menor']], 'Ordenar')}
+      <label class="chk"><input type="checkbox" data-ch="sSolo" ${s.soloStock?'checked':''}>Solo con stock</label>
+    </div>
+    ${r.length ? `<p class="conteo">${r.length} carta${r.length===1?'':'s'}</p><div class="grilla-sc">${vis.map(cardSingle).join('')}</div>
+      <div class="mas"><p>Mostrando ${vis.length} de ${r.length}</p>${vis.length < r.length ? '<button class="btn btn-osc" data-a="sMas">Mostrar más cartas</button>' : ''}</div>` : vacio}
+    <div style="height:40px"></div></div>`;
+}
+function cardSingle(x){
+  const ag = x.stock <= 0, sinPrecio = !x.precio, max = Math.max(1, x.stock);
+  const pr = sinPrecio ? `<div class="sc-p"><span>Precio</span><b>A confirmar</b></div>`
+    : `<div class="sc-p"><span>En efectivo</span><b>${$$(precioEfectivo(x.precio))}</b></div>
+       <div class="sc-p sm"><span>Transferencia bancaria</span><b>${$$(precioTransf(x.precio))}</b></div>
+       <div class="sc-p sm"><span>Precio de lista</span><b>${$$(x.precio)}</b></div>`;
+  return `<article class="sc ${ag?'agotado':''}">
+    <div class="sc-img"><img src="${imgS(x)}" alt="${esc(x.nombre)} ${esc(x.codigo)}" loading="lazy">${badgeStock(x.stock, 's')}</div>
+    <div class="sc-info"><small class="sc-exp">${esc(expNombre(x))}</small>
+      <h3 class="sc-nom">${esc(x.nombre)} – ${esc(x.codigo)}</h3>${x.nombreEn && x.nombreEn !== x.nombre ? `<small class="sc-en">${esc(x.nombreEn)}</small>` : ''}
+      <div class="sc-tags"><span style="--rc:${rarCol(x.rareza)}">${esc(x.rareza)}</span><span>${esc(x.condicion)}</span><span>${esc(x.idioma)}</span></div>
+      ${pr}
+      ${!ag && x.stock > 1 && x.stock <= 3 ? `<small class="limite">Quedan ${x.stock}</small>` : ''}
+      <div class="sc-buy"><input class="inp" type="number" min="1" max="${max}" value="1" aria-label="Cantidad" id="q-${x.id}" ${ag||sinPrecio?'disabled':''}>
+        <button class="btn ${ag||sinPrecio?'':'btn-rojo'}" data-a="addS" data-id="${x.id}" ${ag||sinPrecio?'disabled':''}>${ag ? 'Sin stock' : sinPrecio ? 'Consultar' : 'Agregar al carrito'}</button></div>
+    </div></article>`;
+}
+
+/* ---------- Panel del local (estilo TCGplayer) ---------- */
+function pSingles(){
+  const ps = st.ps || (st.ps = {juego:'pokemon', exp:'30c', q:'', rareza:'', solo:false, sel:[]});
+  const exps = (db.expansiones || []).filter(e => e.juego === ps.juego);
+  if(ps.exp && !exps.some(e => e.id === ps.exp)) ps.exp = exps[0] ? exps[0].id : '';
+  const exp = exps.find(e => e.id === ps.exp);
+  const q = ps.q.trim().toLowerCase();
+  const enExp = db.singles.filter(x => x.juego === ps.juego && (ps.exp ? x.exp === ps.exp : !x.exp));
+  const r = enExp.filter(x => (!q || [x.nombre, x.nombreEn, x.codigo, x.rareza, x.condicion, x.printing].join(' ').toLowerCase().includes(q)) && (!ps.rareza || x.rareza === ps.rareza) && (!ps.solo || x.stock > 0))
+    .sort((a,b) => (a.n ?? 9999) - (b.n ?? 9999));
+  const rarezas = [...new Set(enExp.map(x => x.rareza))];
+  const copias = enExp.reduce((a,x) => a + x.stock, 0), conStock = enExp.filter(x => x.stock > 0).length;
+  const valor = enExp.reduce((a,x) => a + x.stock * x.precio, 0);
+  const sel = new Set(ps.sel.filter(id => r.some(x => x.id === id)));
+  return `<div class="p-hdr"><h1>Singles</h1><div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${db.singles.some(x => x.ejStock) ? '<button class="btn btn-sm" data-a="quitarEj">Quitar stock de ejemplo</button>' : '<button class="btn btn-sm" data-a="cargarEj">Simular stock de ejemplo</button>'}
+      <button class="btn btn-sm" data-a="importar">Importar CSV</button><button class="btn btn-sm" data-a="nuevaExp">+ Nueva expansión</button><button class="btn btn-sm btn-rojo" data-a="editSingle" data-id="">+ Agregar carta</button></div></div>
+  <div class="caja" style="margin-bottom:14px"><div class="ps-ver"><b>Ver otra expansión:</b>
+    <label>Juego <select class="sel" data-ch="psJuego">${CATS.filter(c => c.tcg).map(c => `<option value="${c.k}" ${ps.juego===c.k?'selected':''}>${c.n}</option>`).join('')}</select></label>
+    <label>Expansión <select class="sel" data-ch="psExp">${exps.map(e => `<option value="${e.id}" ${ps.exp===e.id?'selected':''}>${esc(e.nombre)}${e.nombreEn?' ('+esc(e.nombreEn)+')':''}</option>`).join('') || '<option value="">Sin expansiones cargadas</option>'}</select></label></div>
+    ${exp ? `<p style="margin:10px 0 0;color:var(--gris);font-size:.88rem"><b style="color:var(--tinta)">${esc(exp.nombre)}</b> · ${enExp.length} cartas · ${conStock} con stock · ${copias} copias en la web${valor ? ' · valor en stock ' + $$(valor) : ''}</p>` : ''}</div>
+  <div class="ps-tabs"><button class="on">Singles</button><button data-a="ptab" data-t="productos">Productos sellados</button></div>
+  <div class="p-tools"><input class="inp" style="flex:1;min-width:220px" type="search" placeholder="Buscar en cualquier columna" aria-label="Buscar carta" data-in="psq" value="${esc(ps.q)}">
+    <select class="sel" data-ch="psRar" aria-label="Rareza"><option value="">Todas las rarezas</option>${rarezas.map(x => `<option ${ps.rareza===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    <label class="chk"><input type="checkbox" data-ch="psSolo" ${ps.solo?'checked':''}>Solo con stock</label></div>
+  ${sel.size ? `<div class="ps-bulk"><b>${sel.size} seleccionada${sel.size===1?'':'s'}</b>
+    <form data-form="psBulk" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap" novalidate><input class="inp" name="precio" type="number" min="0" step="100" placeholder="Precio $" style="width:120px"><button class="btn btn-sm btn-rojo">Poner precio</button></form>
+    <button class="btn btn-sm" data-a="psBulkStock" data-d="1">+1 stock</button><button class="btn btn-sm" data-a="psBulkStock" data-d="0">Stock en 0</button><button class="btn btn-sm" data-a="psSelNone">Deseleccionar</button></div>` : ''}
+  <div class="tbl-wrap"><table class="tbl ps-tbl"><thead><tr><th><input type="checkbox" aria-label="Seleccionar todas" data-ch="psSelAll" ${r.length && r.every(x => sel.has(x.id))?'checked':''}></th><th>Imagen</th><th>Nombre</th><th>Printing</th><th>Condición</th><th>Rareza</th><th>Número</th><th>Precio de lista</th><th>Cantidad en la web</th><th></th></tr></thead><tbody>
+    ${r.map(x => `<tr class="${x.stock===1?'ultima':''}">
+      <td><input type="checkbox" aria-label="Seleccionar ${esc(x.nombre)}" data-ch="psSel" data-id="${x.id}" ${sel.has(x.id)?'checked':''}></td>
+      <td><img src="${imgS(x)}" alt="" style="width:40px;height:56px;border-radius:4px"></td>
+      <td style="min-width:190px"><b>${esc(x.nombre)} – ${esc(x.codigo)}</b>${x.nombreEn && x.nombreEn !== x.nombre ? `<br><small style="color:var(--gris)">${esc(x.nombreEn)}</small>` : ''}</td>
+      <td>${esc(x.printing || '')}</td>
+      <td><select class="sel" data-ch="sCond" data-id="${x.id}" aria-label="Condición">${CONDS.map(([v,t]) => `<option value="${v}" ${x.condicion===v?'selected':''}>${t}</option>`).join('')}</select></td>
+      <td><span class="rar" style="--rc:${rarCol(x.rareza)}">${esc(x.rareza)}</span></td>
+      <td>${esc(x.codigo)}</td>
+      <td><input class="inp" type="number" min="0" step="100" value="${x.precio||''}" placeholder="Sin precio" data-ch="sRapido" data-id="${x.id}" data-k="precio" aria-label="Precio de ${esc(x.nombre)}"></td>
+      <td><div class="qty step"><button data-a="sStep" data-id="${x.id}" data-d="-1" aria-label="Quitar una">−</button><input type="number" min="0" value="${x.stock}" data-ch="sRapido" data-id="${x.id}" data-k="stock" aria-label="Cantidad de ${esc(x.nombre)}"><button data-a="sStep" data-id="${x.id}" data-d="1" aria-label="Sumar una">+</button></div>${x.stock===1?'<small class="ultima-txt">Última copia</small>':''}</td>
+      <td style="white-space:nowrap"><button class="btn btn-sm" data-a="editSingle" data-id="${x.id}">Editar</button> <button class="btn btn-sm" data-a="sDup" data-id="${x.id}" title="Agregar la misma carta en otra condición">+ Condición</button> <button class="btn btn-sm" data-a="borrar" data-col="singles" data-id="${x.id}" aria-label="Borrar">✕</button></td></tr>`).join('') || `<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--gris)">${enExp.length ? 'No hay cartas con ese filtro' : 'Esta expansión todavía no tiene cartas. Agregalas con “+ Agregar carta” o “Importar CSV”.'}</td></tr>`}
+  </tbody></table></div>
+  <p style="font-size:.8rem;color:var(--gris)">Las cartas con cantidad 0 se ven en la tienda como “Sin stock”. Las cartas sin precio se ven como “Precio a confirmar”. Si queda 1 sola copia, se marca “¡Última copia!” en naranja.</p>`;
+}
+const ESQ_SINGLE = [
+  {k:'nombre',l:'Nombre en español',t:'text',req:1},{k:'nombreEn',l:'Nombre en inglés',t:'text'},
+  {k:'juego',l:'Juego',t:'select',ops:CATS.filter(c => c.tcg).map(c => [c.k,c.n])},{k:'exp',l:'Expansión',t:'select',ops:[]},
+  {k:'codigo',l:'Número (ej.: 025/128)',t:'text'},{k:'rareza',l:'Rareza',t:'select',ops:RAREZAS.map(x => [x,x]).concat([['Otra','Otra']])},
+  {k:'printing',l:'Printing',t:'select',ops:PRINTINGS.map(x => [x,x])},{k:'idioma',l:'Idioma',t:'select',ops:IDIOMAS.map(x => [x,x])},
+  {k:'condicion',l:'Condición',t:'select',ops:CONDS},{k:'precio',l:'Precio de lista ($)',t:'number'},{k:'stock',l:'Cantidad en la web',t:'number',req:1},
+  {k:'img',l:'Foto de la carta (podés sacarla con el celular)',t:'image',full:1}
+];
+function precioEjemplo(rz){ return {'Común':1500,'Rara':2500,'Rara Doble':6500,'Rara Pikachu':3500,'Rara Ilustración':9000,'Rara Ilustración Especial':45000,'Rara Futurista':38000,'Colección Clásica':18000,'Energía básica':1200}[rz] || 0; }
+
+/* ---------- Acciones ---------- */
+Object.assign(A, {
+  addS:(el) => { const inp = document.getElementById('q-' + el.dataset.id); agregar(el.dataset.id, Math.max(1, Math.round(+(inp && inp.value) || 1))); },
+  sVerTodas:() => { st.sf.soloStock = false; st.spag = 1; render(); },
+  sMas:() => { st.spag = (st.spag || 1) + 1; render(); },
+  sjuego:(el) => { st.sf.juego = el.dataset.k; st.sf.exp = ''; st.sf.rareza = ''; st.spag = 1; render(); },
+  slimpiar:() => { st.sf = {juego:'', q:'', exp:'', idioma:'', rareza:'', cond:'', orden:'numero', soloStock:false}; st.spag = 1; render(); },
+  sStep:(el) => { const x = db.singles.find(s => s.id === el.dataset.id); if(!x) return; x.stock = Math.max(0, x.stock + (+el.dataset.d)); guardar(); render();
+    toast(x.stock === 0 ? `${x.nombre}: sin stock` : x.stock === 1 ? `${x.nombre}: ¡última copia!` : `${x.nombre}: ${x.stock} copias`); },
+  sDup:(el) => { const x = db.singles.find(s => s.id === el.dataset.id); if(!x) return; const orden = CONDS.map(c => c[0]);
+    const usadas = db.singles.filter(s => s.exp === x.exp && s.codigo === x.codigo && s.nombre === x.nombre).map(s => s.condicion);
+    const cond = orden.find(c => !usadas.includes(c)); if(!cond){ toast('Ya existe en todas las condiciones'); return; }
+    const i = db.singles.indexOf(x); db.singles.splice(i + 1, 0, {...x, id:uid('s'), condicion:cond, stock:0, img:'', ejStock:false}); guardar(); render(); toast(`Agregada en condición ${cond}`); },
+  psBulkStock:(el) => { const ids = new Set(st.ps.sel), d = +el.dataset.d; let n = 0;
+    db.singles.forEach(x => { if(ids.has(x.id)){ x.stock = d ? x.stock + 1 : 0; n++; } }); guardar(); render(); toast(`${n} cartas actualizadas`); },
+  psSelNone:() => { st.ps.sel = []; render(); },
+  nuevaExp:() => abrirForm('Nueva expansión', [{k:'nombre',l:'Nombre (español)',t:'text',req:1,full:1},{k:'nombreEn',l:'Nombre (inglés)',t:'text'},{k:'codigo',l:'Código (ej.: 30C)',t:'text'},{k:'juego',l:'Juego',t:'select',ops:CATS.filter(c => c.tcg).map(c => [c.k,c.n])}],
+    {juego:(st.ps && st.ps.juego) || 'pokemon'}, v => { const e = {id:uid('x'), ...v}; (db.expansiones = db.expansiones || []).push(e); st.ps = {...(st.ps||{}), juego:e.juego, exp:e.id, sel:[]}; guardar(); toast('Expansión creada ✔'); }),
+  editSingle:(el) => { ESQ_SINGLE.find(c => c.k === 'exp').ops = (db.expansiones || []).map(e => [e.id, e.nombre + ' — ' + catBy(e.juego).n]).concat([['','(Sin expansión)']]);
+    const ps = st.ps || {}; editarEn('singles', el.dataset.id, ESQ_SINGLE, 'carta', {juego:ps.juego || 'pokemon', exp:ps.exp || '', idioma:'Español', rareza:'Común', condicion:'NM', printing:'Holofoil', stock:1, precio:0, img:''}); },
+  cargarEj:() => { const elegir = {'Común':6,'Rara':3,'Rara Doble':4,'Rara Pikachu':4,'Rara Ilustración':3,'Rara Ilustración Especial':2,'Rara Futurista':1,'Colección Clásica':3,'Energía básica':2}; let k = 0;
+    Object.entries(elegir).forEach(([rz, cant]) => db.singles.filter(x => x.exp === '30c' && x.rareza === rz).slice(0, cant).forEach(x => { if(x.stock) return;
+      x.stock = [1,2,4,1,3][k % 5]; x.precio = precioEjemplo(rz); x.ejStock = true; k++; }));
+    guardar(); render(); toast(`Se simuló stock en ${k} cartas. Mirá la tienda → Singles`); },
+  quitarEj:() => { db.singles.forEach(x => { if(x.ejStock){ x.stock = 0; x.precio = 0; x.ejStock = false; } }); guardar(); render(); toast('Stock de ejemplo quitado'); },
+  importar:() => {
+    abrirModal(`<button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>Importar singles desde un archivo</h2>
+      <p style="font-size:.9rem">1. Armá una planilla en Excel o Google Sheets con estas columnas, en este orden:</p>
+      <code style="display:block;background:var(--suave);padding:10px;border-radius:8px;font-size:.8rem;word-break:break-all">${CSV_SINGLES.join(';')}</code>
+      <p style="font-size:.85rem;color:var(--gris)">Si la carta ya existe (misma expansión, número y condición) se <b>actualizan</b> su precio y cantidad; si no, se crea. Si la expansión no existe, se crea sola. Juego: pokemon, yugioh, magic, digimon, onepiece, myl, lairen, swu o riftbound. Condición: NM, LP, MP, HP o DMG.</p>
+      <p style="font-size:.9rem">2. Guardala como <b>CSV</b> y subila acá.</p>
+      <div class="m-acc" style="justify-content:flex-start"><button class="btn btn-sm" data-a="plantilla">Ver plantilla de ejemplo</button><label class="btn btn-rojo" style="cursor:pointer">Elegir archivo CSV<input type="file" accept=".csv,text/csv" class="sr" data-ch="csvSingles"></label></div>`, true); },
+  plantilla:() => mostrarExport('plantilla-singles', aCSV([CSV_SINGLES, ['pokemon','Celebración 30.º Aniversario','001/128','Exeggcute','Exeggcute','Común','Holofoil','Español','NM','1500','3'], ['pokemon','Celebración 30.º Aniversario','149/128','Pikachu ex','Pikachu ex','Rara Ilustración Especial','Holofoil','Español','NM','52000','1']]))
+});
+const CSV_SINGLES = ['juego','expansion','numero','nombre','nombre_en','rareza','printing','idioma','condicion','precio','cantidad'];
+
+document.addEventListener('change', async e => {
+  const el = e.target, k = el.dataset.ch; if(!k) return;
+  const ps = st.ps || (st.ps = {juego:'pokemon', exp:'30c', q:'', rareza:'', solo:false, sel:[]});
+  if(k === 'sSolo'){ st.sf.soloStock = el.checked; st.spag = 1; render(); }
+  if(k === 'psJuego'){ ps.juego = el.value; ps.exp = ''; ps.sel = []; ps.rareza = ''; render(); }
+  if(k === 'psExp'){ ps.exp = el.value; ps.sel = []; ps.rareza = ''; render(); }
+  if(k === 'psRar'){ ps.rareza = el.value; render(); }
+  if(k === 'psSolo'){ ps.solo = el.checked; render(); }
+  if(k === 'psSel'){ ps.sel = el.checked ? [...new Set([...ps.sel, el.dataset.id])] : ps.sel.filter(id => id !== el.dataset.id); render(); }
+  if(k === 'psSelAll'){ const ids = [...document.querySelectorAll('[data-ch="psSel"]')].map(i => i.dataset.id); ps.sel = el.checked ? ids : []; render(); }
+  if(k === 'sCond'){ const x = db.singles.find(s => s.id === el.dataset.id); if(x){ x.condicion = el.value; guardar(); toast('Condición actualizada ✔'); } }
+  if(k === 'csvSingles'){
+    const file = el.files[0]; if(!file) return;
+    const filas = leerCSV(await file.text());
+    if(filas.length && filas[0][0].toLowerCase().includes('juego')) filas.shift();
+    const juegos = CATS.filter(c => c.tcg).map(c => c.k), num = v => Math.round(+(String(v||'0').replace(/[^\d,.]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.')) || 0);
+    let nuevos = 0, act = 0; db.expansiones = db.expansiones || [];
+    filas.filter(f => f[3]).forEach(f => {
+      const juego = juegos.includes((f[0]||'').trim().toLowerCase()) ? f[0].trim().toLowerCase() : 'pokemon', expN = (f[1]||'').trim();
+      let ex = expN ? db.expansiones.find(x => x.juego === juego && [x.nombre, x.nombreEn, x.codigo].some(v => (v||'').toLowerCase() === expN.toLowerCase())) : null;
+      if(expN && !ex){ ex = {id:uid('x'), juego, nombre:expN, nombreEn:'', codigo:''}; db.expansiones.push(ex); }
+      const codigo = (f[2]||'').trim(), cond = ((f[8]||'NM').trim().toUpperCase());
+      const exist = db.singles.find(x => x.exp === (ex ? ex.id : '') && x.codigo === codigo && x.condicion === cond && (!codigo ? x.nombre === f[3].trim() : true));
+      if(exist){ if(f[9]) exist.precio = num(f[9]); if(f[10] !== undefined && f[10] !== '') exist.stock = num(f[10]); act++; return; }
+      db.singles.push({id:uid('s'), juego, exp:ex ? ex.id : '', codigo, nombre:f[3].trim(), nombreEn:(f[4]||'').trim(), rareza:(f[5]||'Común').trim(), printing:(f[6]||'Holofoil').trim(), idioma:(f[7]||'Español').trim(), condicion:cond, precio:num(f[9]), stock:num(f[10] ?? 1), img:''}); nuevos++;
+    });
+    if(!nuevos && !act){ toast('No encontramos cartas en el archivo. Revisá las columnas.'); return; }
+    guardar(); cerrarModal(); render(); toast(`Importación lista: ${nuevos} nuevas · ${act} actualizadas ✔`);
+  }
+});
+document.addEventListener('submit', e => {
+  const f = e.target; if(f.dataset.form !== 'psBulk') return; e.preventDefault();
+  const p = Math.max(0, Math.round(+f.precio.value || 0)); if(!p){ toast('Escribí un precio'); return; }
+  const ids = new Set(st.ps.sel); let n = 0; db.singles.forEach(x => { if(ids.has(x.id)){ x.precio = p; n++; } });
+  guardar(); render(); toast(`Precio ${$$(p)} en ${n} cartas ✔`);
+});
+document.addEventListener('input', e => {
+  if(e.target.dataset.in !== 'psq') return; const el = e.target; clearTimeout(window._tps);
+  window._tps = setTimeout(() => { st.ps.q = el.value; render(); const n = document.querySelector('[data-in="psq"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250);
+});
 
 /* =========================================================
    CLUB DEL ÁTICO — usuarios, puntos, niveles y premios
