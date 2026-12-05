@@ -24,6 +24,7 @@
 :root{
   --rojo:#E53E3E; --rojo-btn:#C53030; --rojo-osc:#9B2C2C; --rojo-suave:#FFF1F1;
   --tinta:#1A202C; --texto:#2D3748; --gris:#5F6B7A; --borde:#E2E8F0; --fondo:#FFFFFF; --suave:#F7F7F8;
+  --arco:linear-gradient(90deg,#FF3B3B,#FF9F1C,#F5C400,#2EC27E,#1C9BEF,#7B5CFF,#E040FB,#FF3B3B);
   --verde:#1E7B4A; --violeta:#6B46C1; --ambar:#B7791F;
   --radio:12px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
   --f-tit:'Outfit',system-ui,sans-serif; --f-txt:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -141,7 +142,13 @@ main{min-height:60vh}
 .sc:hover{box-shadow:6px 6px 0 #1A202C26;transform:translate(-1px,-1px)}
 .sc-img{position:relative;align-self:start}
 .sc-img img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.sc.agotado .sc-img img{filter:grayscale(.9);opacity:.6}
+.sc.agotado{background:#F1F2F4;border-color:#E2E8F0;box-shadow:none}
+.sc.agotado .sc-img img{filter:grayscale(1);opacity:.55}
+.sc.agotado .sc-nom,.sc.agotado .sc-p b,.sc.agotado .sc-p span{color:#8A94A6}
+.sc.agotado .sc-tags span[style]{border-color:#CBD5E0;color:#8A94A6}
+.sc.ultima,.card.ultima{border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--arco) border-box;background-size:100% 100%,300% 100%;animation:arcoBorde 4s linear infinite}
+.copias{align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--tinta);background:var(--suave);border-radius:6px;padding:2px 8px;margin-top:4px}
+.copias.una{color:#fff;background:var(--arco);background-size:300% 100%;animation:arco 4s linear infinite;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .sc-info{display:flex;flex-direction:column;gap:3px;min-width:0}
 .sc-exp{color:var(--gris);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .sc-nom{font-size:.98rem;text-transform:uppercase;margin:0;line-height:1.25;color:var(--tinta)}
@@ -157,12 +164,13 @@ main{min-height:60vh}
 .sc-buy .inp{width:62px;min-height:42px;text-align:center;padding:6px}
 .sc-buy .btn{flex:1;min-height:42px;padding:8px 10px;font-size:.85rem;white-space:normal}
 .sello-ultima,.sello-sin{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font-weight:800;font-size:.78rem;padding:5px 6px;border-radius:7px;color:#fff;text-transform:uppercase;letter-spacing:.02em}
-.sello-ultima{background:linear-gradient(90deg,#FF6A00,#FF2D55);box-shadow:0 0 0 2px #fff,0 4px 14px rgba(255,80,0,.55);animation:latir 1.6s ease-in-out infinite}
-.sello-sin{background:#E53E3E}
+.sello-ultima{background:var(--arco);background-size:300% 100%;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 0 0 2px #fff,0 4px 14px rgba(123,92,255,.45);animation:arco 4s linear infinite}
+.sello-sin{background:#718096}
 .card-img .sello-ultima{left:auto;right:8px;bottom:8px}
-@keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@media (prefers-reduced-motion:reduce){.sello-ultima{animation:none}}
-.ultima-txt{display:inline-block;color:#fff;background:linear-gradient(90deg,#FF6A00,#FF2D55);font-weight:800;font-size:.7rem;border-radius:6px;padding:1px 7px;margin-top:4px}
+@keyframes arco{to{background-position:300% 0}}
+@keyframes arcoBorde{to{background-position:0 0,300% 0}}
+@media (prefers-reduced-motion:reduce){.sello-ultima,.ultima-txt,.sc.ultima,.card.ultima,.copias.una,.ps-tbl tr.ultima{animation:none}}
+.ultima-txt{display:inline-block;color:#fff;background:var(--arco);background-size:300% 100%;animation:arco 4s linear infinite;text-shadow:0 1px 2px rgba(0,0,0,.6);font-weight:800;font-size:.7rem;border-radius:6px;padding:1px 7px;margin-top:4px}
 .ultima-txt.grande{font-size:.95rem;padding:4px 12px}
 .ps-ver{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ps-ver label{display:flex;gap:6px;align-items:center;font-size:.85rem;font-weight:600}
@@ -172,9 +180,39 @@ main{min-height:60vh}
 .ps-tabs button.on{color:var(--tinta);border-bottom-color:var(--rojo)}
 .ps-bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#FFFAF0;border:1px solid #FBD38D;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .ps-tbl{min-width:1050px}
-.ps-tbl tr.ultima td{background:#FFF5EB}
+.ps-tbl tr.ultima{background:linear-gradient(90deg,#FFE3E3,#FFF1D6,#FFF9C9,#DFF7E8,#DDF0FF,#EAE3FF,#FBE2FF)}
+.ps-tbl tr.ultima td{background:transparent}
+.ps-tbl tr.sin td{color:#8A94A6}
+.ps-tbl tr.sin img{filter:grayscale(1);opacity:.6}
 .ps-tbl td input[type=checkbox],.ps-tbl th input[type=checkbox]{width:18px;height:18px;accent-color:var(--rojo-btn)}
 .rar{font-size:.78rem;font-weight:700;color:var(--rc)}
+.ss-lista{max-height:46vh;overflow:auto;border:1px solid var(--borde);border-radius:12px}
+.ss-set{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:0;border-bottom:1px solid var(--borde);background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--tinta);min-height:48px}
+.ss-set:last-child{border-bottom:0}
+.ss-set:hover,.ss-set:focus-visible{background:var(--suave)}
+.ss-set span{display:flex;flex-direction:column;min-width:0}
+.ss-set small{color:var(--gris);font-size:.8rem}
+.ss-ya{font-style:normal;font-size:.72rem;font-weight:700;color:#22543D;background:#C6F6D5;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ss-ir{font-size:1.4rem;color:var(--gris)}
+.ss-det-h{display:flex;flex-direction:column;gap:2px;margin:10px 0 6px}
+.ss-det-h > b{font-size:1.1rem}.ss-det-h small{color:var(--gris)}
+.ss-muestras{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.ss-muestras img{width:74px;aspect-ratio:5/7;object-fit:cover;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.18);flex:none}
+.ss-info{font-size:.88rem;padding-left:18px;margin:8px 0}
+.ss-info li{margin-bottom:4px}
+.ss-ya-li{color:#22543D;font-weight:600}
+.ss-bar{height:12px;border-radius:999px;background:var(--suave);overflow:hidden;margin:14px 0 6px}
+.ss-bar span{display:block;height:100%;background:var(--arco);background-size:300% 100%;animation:arco 3s linear infinite;transition:width .2s}
+.ss-cargando{color:var(--gris);font-size:.9rem}
+.ss-aviso{background:#FFFAF0;border:1px solid #FBD38D;border-radius:12px;padding:14px}
+.ss-aviso p{margin:6px 0 10px;font-size:.9rem}
+.ss-ok{background:#F0FFF4;border:1px solid #9AE6B4;border-radius:12px;padding:14px;margin-top:4px}
+.p-user{margin:0 4px 14px;padding:10px 12px;border-radius:10px;background:#ffffff10;display:flex;flex-direction:column;gap:2px}
+.p-user small{color:#A0AEC0;font-size:.72rem}
+.p-user b{color:#fff;font-size:.9rem}
+.p-user-sel{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.p-user .sel{min-height:36px;font-size:.82rem;padding:4px 8px;color:var(--tinta);background-color:#fff}
+.tag-idioma{display:inline-block;font-size:.68rem;font-weight:700;color:var(--gris);border:1px solid var(--borde);border-radius:999px;padding:0 7px;margin-top:3px}
 .qty.step button{width:34px;height:36px} .qty.step input{width:52px;border:0;text-align:center;font-weight:700;min-height:36px;-moz-appearance:textfield}
 .qty.step input::-webkit-inner-spin-button{display:none}
 
@@ -508,6 +546,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:720px}
   .panel{grid-template-columns:1fr;background:var(--suave)}
   .p-side{position:sticky;top:0;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;z-index:30}
   .p-side .logo{display:none}
+  .p-user{flex:none;flex-direction:row;align-items:center;gap:6px;margin:0;padding:4px 8px}
+  .p-user > small,.p-user > b,.p-user-sel small{display:none}
+  .p-user-sel{margin:0}
   .p-tab{width:auto;flex:none;padding:8px 12px}
   .p-main{padding:16px}
   .form-g{grid-template-columns:1fr}
@@ -579,15 +620,16 @@ function logoSvg(sz=40){
 
 /* ---------- Categorías (juegos) ---------- */
 const CATS = [
-  {k:'pokemon',n:'Pokémon',c:'#D69E2E',tcg:1},
-  {k:'yugioh',n:'Yu-Gi-Oh!',c:'#6B46C1',tcg:1},
-  {k:'magic',n:'Magic: The Gathering',c:'#B7472A',tcg:1},
-  {k:'digimon',n:'Digimon',c:'#2B6CB0',tcg:1},
-  {k:'onepiece',n:'One Piece',c:'#C53030',tcg:1},
+  {k:'pokemon',n:'Pokémon',c:'#D69E2E',tcg:1,sg:1},
+  {k:'magic',n:'Magic: The Gathering',c:'#B7472A',tcg:1,sg:1},
+  {k:'yugioh',n:'Yu-Gi-Oh!',c:'#6B46C1',tcg:1,sg:1},
+  {k:'dragonball',n:'Dragon Ball',c:'#DD6B20',tcg:1,sg:1},
+  {k:'digimon',n:'Digimon',c:'#2B6CB0',tcg:1,sg:1},
+  {k:'onepiece',n:'One Piece',c:'#C53030',tcg:1,sg:1},
+  {k:'riftbound',n:'Riftbound (LoL)',c:'#2F6F9F',tcg:1,sg:1},
   {k:'myl',n:'Mitos y Leyendas',c:'#8C6239',tcg:1},
   {k:'lairen',n:'Lairen TCG',c:'#2C7A7B',tcg:1},
   {k:'swu',n:'Star Wars Unlimited',c:'#2D3748',tcg:1},
-  {k:'riftbound',n:'Riftbound',c:'#2F6F9F',tcg:1},
   {k:'mesa',n:'Juegos de mesa',c:'#4A7C2C',tcg:0},
   {k:'accesorios',n:'Accesorios',c:'#4A5568',tcg:0},
   {k:'coleccionables',n:'Coleccionables',c:'#B83280',tcg:0}
@@ -744,6 +786,7 @@ let db, cart;
 function cargar(){
   try{ db = JSON.parse(sGet(KEY)) || null; }catch(e){ db = null; }
   if(!db || !db.productos || !db.usuarios || !db.expansiones) db = seed();
+  db.expansiones.forEach(e => { if(e.id === '30c' && !e.api) e.api = 'pokemon:30th'; });
   try{ cart = JSON.parse(sGet(KEY+'_cart')) || []; }catch(e){ cart = []; }
 }
 function guardar(){
@@ -992,7 +1035,7 @@ function drawerCarrito(){
 /* ---------- Tarjeta de producto ---------- */
 function card(p){
   const o = off(p), ag = p.stock <= 0;
-  return `<article class="card ${ag?'agotado':''}">
+  return `<article class="card ${ag?'agotado':p.stock===1?'ultima':''}">
     <a class="card-img" href="#producto-${p.id}"><img src="${imgP(p)}" alt="${esc(p.nombre)}" loading="lazy">
       <div class="badges">${o?`<span class="b b-off">${o}% OFF</span>`:''}${p.nuevo?'<span class="b b-new">Nuevo</span>':''}${p.preventa?'<span class="b b-pre">Preventa</span>':''}${envioGratisP(p)?'<span class="b b-env">Envío gratis</span>':''}</div>
       ${ag?'<span class="sello-agotado">Agotado</span>':''}${p.stock===1?'<span class="sello-ultima">¡Última unidad!</span>':''}</a>
@@ -1385,11 +1428,17 @@ const PAGO_TXT = {mp:'Mercado Pago', transfer:'Transferencia', local:'Efectivo e
 const ENT_TXT = {retiro:'Retiro', sma:'Envío SMA', pais:'Envío país'};
 const TABS = [['resumen','Resumen'],['pedidos','Pedidos'],['club','Clientes y puntos'],['productos','Productos'],['singles','Singles'],['torneos','Torneos'],['clases','Clases'],['comunidad','Comunidad'],['config','Configuración']];
 function vPanel(){
+  const acc = quienAcc(), sop = acc.rol === 'soporte';
+  const tabs = sop ? TABS.filter(([k]) => TABS_SOPORTE.includes(k)) : TABS;
+  if(!tabs.some(([k]) => k === st.ptab)) st.ptab = sop ? 'singles' : 'resumen';
   const pend = db.pedidos.filter(p => ['Pendiente de pago','Pagado','En preparación'].includes(p.estado)).length;
   const cnt = {club:db.usuarios.length, pedidos:pend, productos:db.productos.length, singles:db.singles.filter(x => x.stock > 0).length};
-  const cont = {resumen:pResumen, pedidos:pPedidos, club:pClub, productos:pProductos, singles:pSingles, torneos:pTorneos, clases:pClases, comunidad:pComunidad, config:pConfig}[st.ptab] || pResumen;
+  const cont = sop && !acc.activo ? () => `<div class="caja" style="max-width:560px"><h2 style="margin-top:0">Este acceso fue quitado</h2><p>El dueño del local quitó el acceso de <b>${esc(acc.nombre)}</b>. Si necesitás volver a entrar, pedile que lo devuelva desde Configuración → Accesos al panel.</p><p style="color:var(--gris);font-size:.88rem">En la demo podés volver a entrar como dueño con el selector “Probar como”.</p></div>`
+    : st.ptab === 'config' ? () => pConfig() + pAccesos()
+    : {resumen:pResumen, pedidos:pPedidos, club:pClub, productos:pProductos, singles:pSingles, torneos:pTorneos, clases:pClases, comunidad:pComunidad}[st.ptab] || pResumen;
   return `<div class="panel"><nav class="p-side" aria-label="Secciones del panel"><div class="logo">${logoSvg(34)}<span><b style="font-size:1.05rem">Panel del local</b><small>El Ático de Hisui <span class="sma">SMA</span></small></span></div>
-    ${TABS.map(([k,t]) => `<button class="p-tab ${st.ptab===k?'on':''}" data-a="ptab" data-t="${k}">${t}${cnt[k]!==undefined?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('')}</nav>
+    ${usuarioPanel(acc)}
+    ${(sop && !acc.activo ? [] : tabs).map(([k,t]) => `<button class="p-tab ${st.ptab===k?'on':''}" data-a="ptab" data-t="${k}">${t}${cnt[k]!==undefined?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('')}</nav>
     <section class="p-main">${cont()}<div class="dev" style="margin-top:30px;border-radius:12px"><span>Propiedad de Cordobes Fausto</span><a class="wa" href="https://wa.me/${CONFIG.DEV_WHATSAPP}?text=${encodeURIComponent('Hola Fausto, vi el sistema de El Ático de Hisui SMA y quiero consultar')}" target="_blank" rel="noopener">${I.wa} Soporte</a></div></section></div>`;
 }
 function hoyAR(iso){ return new Date(iso).toLocaleDateString('en-CA',{timeZone:TZ}) === new Date().toLocaleDateString('en-CA',{timeZone:TZ}); }
@@ -1800,15 +1849,16 @@ window.addEventListener('hashchange', aplicarRuta);
    y Pokecottage (Colección Clásica). Las imágenes NO se toman de esos sitios: el local sube sus fotos.
    ========================================================= */
 const IDIOMAS = ['Español','Inglés','Japonés','Portugués','Otro'];
+const SG = () => CATS.filter(c => c.sg); /* juegos con singles */
 const CONDS = [['NM','Near Mint (como nueva)'],['LP','Lightly Played'],['MP','Moderately Played'],['HP','Heavily Played'],['DMG','Dañada']];
-const PRINTINGS = ['Holofoil','Normal','Reverse Holo','1.ª Edición'];
-const RAREZA_COL = {'Común':'#A0AEC0','Rara':'#4299E1','Rara Doble':'#805AD5','Rara Pikachu':'#D69E2E','Rara Ilustración':'#319795','Rara Ilustración Especial':'#D53F8C','Rara Futurista':'#00A3C4','Rara RGB':'#E53E3E','Colección Clásica':'#C05621','Energía básica':'#38A169'};
+const PRINTINGS = ['Holofoil','Normal','Reverse Holo','Foil','1.ª Edición'];
+const RAREZA_COL = {'Común':'#A0AEC0','Poco común':'#718096','Infrecuente':'#718096','Rara':'#4299E1','Mítica':'#DD6B20','Especial':'#B83280','Ultra Rara':'#6B46C1','Hiper Rara':'#B7791F','Rara Shiny':'#2C7A7B','Rara ACE SPEC':'#C53030','Rara Doble':'#805AD5','Rara Pikachu':'#D69E2E','Rara Ilustración':'#319795','Rara Ilustración Especial':'#D53F8C','Rara Futurista':'#00A3C4','Rara RGB':'#E53E3E','Colección Clásica':'#C05621','Energía básica':'#38A169'};
 const RAREZAS = Object.keys(RAREZA_COL);
 const rarCol = r => RAREZA_COL[r] || '#718096';
 const SET_30C = [["001/128","Exeggcute","Exeggcute","Común"],["002/128","Exeggutor de Alola","Alolan Exeggutor","Común"],["003/128","Volbeat","Volbeat","Común"],["004/128","Illumise","Illumise","Común"],["005/128","Tropius","Tropius","Común"],["006/128","Cherubi","Cherubi","Común"],["007/128","Cherrim","Cherrim","Común"],["008/128","Vivillon","Vivillon","Común"],["009/128","Vulpix","Vulpix","Común"],["010/128","Ninetales","Ninetales","Común"],["011/128","Moltres","Moltres","Común"],["012/128","Ho-Oh","Ho-Oh","Rara"],["013/128","Victini","Victini","Común"],["014/128","Reshiram","Reshiram","Rara"],["015/128","Fuecoco ex","Fuecoco ex","Rara Doble"],["016/128","Slowpoke","Slowpoke","Común"],["017/128","Lapras","Lapras","Común"],["018/128","Articuno","Articuno","Común"],["019/128","Kyogre","Kyogre","Rara"],["020/128","Palkia","Palkia","Rara"],["021/128","Greninja ex","Greninja ex","Rara Doble"],["022/128","Wishiwashi","Wishiwashi","Común"],["023/128","Pikachu","Pikachu","Rara Pikachu"],["024/128","Pikachu","Pikachu","Rara Pikachu"],["025/128","Pikachu","Pikachu","Rara Pikachu"],["026/128","Pikachu","Pikachu","Rara Pikachu"],["027/128","Pikachu","Pikachu","Rara Pikachu"],["028/128","Pikachu","Pikachu","Rara Pikachu"],["029/128","Pikachu","Pikachu","Rara Pikachu"],["030/128","Pikachu","Pikachu","Rara Pikachu"],["031/128","Pikachu","Pikachu","Rara Pikachu"],["032/128","Pikachu","Pikachu","Rara Pikachu"],["033/128","Pikachu","Pikachu","Rara Pikachu"],["034/128","Pikachu","Pikachu","Rara Pikachu"],["035/128","Pikachu","Pikachu","Rara Pikachu"],["036/128","Pikachu","Pikachu","Rara Pikachu"],["037/128","Pikachu","Pikachu","Rara Pikachu"],["038/128","Pikachu","Pikachu","Rara Pikachu"],["039/128","Pikachu","Pikachu","Rara Pikachu"],["040/128","Pikachu","Pikachu","Rara Pikachu"],["041/128","Pikachu","Pikachu","Rara Pikachu"],["042/128","Pikachu","Pikachu","Rara Pikachu"],["043/128","Pikachu","Pikachu","Rara Pikachu"],["044/128","Pikachu","Pikachu","Rara Pikachu"],["045/128","Pikachu","Pikachu","Rara Pikachu"],["046/128","Pikachu","Pikachu","Rara Pikachu"],["047/128","Pikachu","Pikachu","Rara Pikachu"],["048/128","Pikachu","Pikachu","Rara Pikachu"],["049/128","Pikachu","Pikachu","Rara Pikachu"],["050/128","Pikachu","Pikachu","Rara Pikachu"],["051/128","Pikachu","Pikachu","Rara Pikachu"],["052/128","Pikachu","Pikachu","Rara Pikachu"],["053/128","Pikachu ex","Pikachu ex","Rara Doble"],["054/128","Pikachu ex","Pikachu ex","Rara Doble"],["055/128","Zapdos","Zapdos","Común"],["056/128","Zekrom","Zekrom","Rara"],["057/128","Zeraora","Zeraora","Común"],["058/128","Toxel","Toxel","Común"],["059/128","Toxtricity","Toxtricity","Común"],["060/128","Toxtricity","Toxtricity","Común"],["061/128","Morpeko","Morpeko","Común"],["062/128","Miraidon","Miraidon","Rara"],["063/128","Mewtwo","Mewtwo","Rara"],["064/128","Mewtwo ex","Mewtwo ex","Rara Doble"],["065/128","Mew","Mew","Rara"],["066/128","Mew ex","Mew ex","Rara Doble"],["067/128","Marill","Marill","Común"],["068/128","Azumarill","Azumarill","Común"],["069/128","Espeon","Espeon","Común"],["070/128","Espeon ex","Espeon ex","Rara Doble"],["071/128","Sylveon ex","Sylveon ex","Rara Doble"],["072/128","Unown","Unown","Común"],["073/128","Drifloon","Drifloon","Común"],["074/128","Cresselia","Cresselia","Común"],["075/128","Chandelure","Chandelure","Común"],["076/128","Xerneas","Xerneas","Rara"],["077/128","Comfey","Comfey","Común"],["078/128","Cosmog","Cosmog","Común"],["079/128","Cosmoem","Cosmoem","Común"],["080/128","Lunala","Lunala","Rara"],["081/128","Gimmighoul","Gimmighoul","Común"],["082/128","Groudon","Groudon","Rara"],["083/128","Lucario","Lucario","Común"],["084/128","Seismitoad","Seismitoad","Común"],["085/128","Lycanroc","Lycanroc","Común"],["086/128","Koraidon","Koraidon","Rara"],["087/128","Nidoran♀","Nidoran F","Común"],["088/128","Nidorina","Nidorina","Común"],["089/128","Meowth de Alola","Alolan Meowth","Común"],["090/128","Gengar ex","Gengar ex","Rara Doble"],["091/128","Umbreon","Umbreon","Común"],["092/128","Umbreon ex","Umbreon ex","Rara Doble"],["093/128","Murkrow","Murkrow","Común"],["094/128","Scraggy","Scraggy","Común"],["095/128","Zorua","Zorua","Común"],["096/128","Zoroark","Zoroark","Común"],["097/128","Deino","Deino","Común"],["098/128","Zweilous","Zweilous","Común"],["099/128","Hydreigon","Hydreigon","Común"],["100/128","Yveltal","Yveltal","Rara"],["101/128","Meowth de Galar","Galarian Meowth","Común"],["102/128","Jirachi ex","Jirachi ex","Rara Doble"],["103/128","Dialga","Dialga","Rara"],["104/128","Ferrothorn","Ferrothorn","Común"],["105/128","Solgaleo","Solgaleo","Rara"],["106/128","Zacian","Zacian","Rara"],["107/128","Zamazenta","Zamazenta","Rara"],["108/128","Gholdengo","Gholdengo","Común"],["109/128","Salamence ex","Salamence ex","Rara Doble"],["110/128","Jangmo-o","Jangmo-o","Común"],["111/128","Hakamo-o","Hakamo-o","Común"],["112/128","Kommo-o","Kommo-o","Común"],["113/128","Meowth","Meowth","Común"],["114/128","Kangaskhan","Kangaskhan","Común"],["115/128","Ditto","Ditto","Común"],["116/128","Eevee","Eevee","Común"],["117/128","Eevee","Eevee","Común"],["118/128","Eevee","Eevee","Común"],["119/128","Snorlax","Snorlax","Común"],["120/128","Igglybuff","Igglybuff","Común"],["121/128","Lugia","Lugia","Rara"],["122/128","Zorua de Hisui","Hisuian Zorua","Común"],["123/128","Zoroark de Hisui","Hisuian Zoroark","Común"],["124/128","Minior","Minior","Común"],["125/128","Maushold","Maushold","Común"],["126/128","Pokétableta","Poke Pad","Común"],["127/128","Cambio","Switch","Común"],["128/128","Ultra Ball","Ultra Ball","Común"],["129/128","Exeggutor de Alola","Alolan Exeggutor","Rara Ilustración"],["130/128","Moltres","Moltres","Rara Ilustración"],["131/128","Lapras","Lapras","Rara Ilustración"],["132/128","Articuno","Articuno","Rara Ilustración"],["133/128","Zapdos","Zapdos","Rara Ilustración"],["134/128","Toxtricity","Toxtricity","Rara Ilustración"],["135/128","Morpeko","Morpeko","Rara Ilustración"],["136/128","Drifloon","Drifloon","Rara Ilustración"],["137/128","Chandelure","Chandelure","Rara Ilustración"],["138/128","Lycanroc","Lycanroc","Rara Ilustración"],["139/128","Meowth de Alola","Alolan Meowth","Rara Ilustración"],["140/128","Scraggy","Scraggy","Rara Ilustración"],["141/128","Meowth de Galar","Galarian Meowth","Rara Ilustración"],["142/128","Gholdengo","Gholdengo","Rara Ilustración"],["143/128","Kommo-o","Kommo-o","Rara Ilustración"],["144/128","Meowth","Meowth","Rara Ilustración"],["145/128","Zorua de Hisui","Hisuian Zorua","Rara Ilustración"],["146/128","Maushold","Maushold","Rara Ilustración"],["147/128","Fuecoco ex","Fuecoco ex","Rara Ilustración Especial"],["148/128","Greninja ex","Greninja ex","Rara Ilustración Especial"],["149/128","Pikachu ex","Pikachu ex","Rara Ilustración Especial"],["150/128","Pikachu ex","Pikachu ex","Rara Ilustración Especial"],["151/128","Mewtwo ex","Mewtwo ex","Rara Ilustración Especial"],["152/128","Mew ex","Mew ex","Rara Ilustración Especial"],["153/128","Sylveon ex","Sylveon ex","Rara Ilustración Especial"],["154/128","Gengar ex","Gengar ex","Rara Ilustración Especial"],["155/128","Jirachi ex","Jirachi ex","Rara Ilustración Especial"],["156/128","Salamence ex","Salamence ex","Rara Ilustración Especial"],["157/128","Mewtwo ex","Mewtwo ex","Rara Futurista"],["158/128","Mew ex","Mew ex","Rara Futurista"],["R/RGB","Mew","Mew","Rara RGB"],["G/RGB","Mew","Mew","Rara RGB"],["B/RGB","Mew","Mew","Rara RGB"],["58/102","Pikachu","Pikachu","Colección Clásica"],["4/102","Charizard","Charizard","Colección Clásica"],["18/132","Misty","Misty","Colección Clásica"],["61/132","Jigglypuff de Erika","Erika's Jigglypuff","Colección Clásica"],["25/111","Sneasel","Sneasel","Colección Clásica"],["106/105","Celebi Luminoso","Shining Celebi","Colección Clásica"],["149","Lugia","Lugia","Colección Clásica"],["5/109","Delcatty","Delcatty","Colección Clásica"],["19/109","Tyranitar Oscuro","Dark Tyranitar","Colección Clásica"],["108/115","Scizor ex","Scizor ex","Colección Clásica"],["11/113","Metagross δ","Metagross δ (Delta Species)","Colección Clásica"],["106/106","Palkia Nv. X","Palkia LV.X","Colección Clásica"],["43/146","Uxie","Uxie","Colección Clásica"],["47/127","Crobat G","Crobat G","Colección Clásica"],["94/102","Gengar","Gengar","Colección Clásica"],["99/102","Darkrai y Cresselia LEYENDA (parte superior)","Darkrai & Cresselia LEGEND (Top)","Colección Clásica"],["100/102","Darkrai y Cresselia LEYENDA (parte inferior)","Darkrai & Cresselia LEGEND (Bottom)","Colección Clásica"],["101/101","N","N","Colección Clásica"],["85/124","Rayquaza-EX","Rayquaza-EX","Colección Clásica"],["11/101","Genesect-EX","Genesect-EX","Colección Clásica"],["106/160","M-Gardevoir-EX","M Gardevoir-EX","Colección Clásica"],["41/122","Greninja TURBO","Greninja BREAK","Colección Clásica"],["89/149","Solgaleo-GX","Solgaleo-GX","Colección Clásica"],["57/111","Buzzwole-GX","Buzzwole-GX","Colección Clásica"],["33/181","Pikachu y Zekrom-GX","Pikachu & Zekrom-GX","Colección Clásica"],["138/202","Zacian V","Zacian V","Colección Clásica"],["050/185","Raikou","Raikou","Colección Clásica"],["114/264","Mew VMAX","Mew VMAX","Colección Clásica"],["123/172","Arceus V-ASTRO","Arceus VSTAR","Colección Clásica"],["203/193","Magikarp","Magikarp","Colección Clásica"],["009/E","Energía Planta básica","Basic Grass Energy","Energía básica"],["010/E","Energía Fuego básica","Basic Fire Energy","Energía básica"],["011/E","Energía Agua básica","Basic Water Energy","Energía básica"],["012/E","Energía Rayo básica","Basic Lightning Energy","Energía básica"],["013/E","Energía Psíquica básica","Basic Psychic Energy","Energía básica"],["014/E","Energía Lucha básica","Basic Fighting Energy","Energía básica"],["015/E","Energía Oscura básica","Basic Darkness Energy","Energía básica"],["016/E","Energía Metálica básica","Basic Metal Energy","Energía básica"]];
 
 function seedSingles(){
-  const expansiones = [{id:'30c', juego:'pokemon', nombre:'Celebración 30.º Aniversario', nombreEn:'30th Celebration', codigo:'30C'}];
+  const expansiones = [{id:'30c', juego:'pokemon', nombre:'Celebración 30.º Aniversario', nombreEn:'30th Celebration', codigo:'30C', api:'pokemon:30th'}];
   const singles = SET_30C.map(([codigo, nombre, nombreEn, rareza], i) => ({
     id:'s30c' + String(i+1).padStart(3,'0'), n:i, juego:'pokemon', exp:'30c', codigo, nombre, nombreEn, rareza,
     printing:'Holofoil', idioma:'Español', condicion:'NM', precio:0, stock:0, img:''}));
@@ -1843,7 +1893,8 @@ function imgOficial(x){
   if(x.rareza === 'Colección Clásica'){ const k = CLASICA_30C.indexOf(x.codigo); return k >= 0 ? IMG_30C + 'Classic_ES_' + (k + 1) + '.png' : ''; }
   const m = /^(\d{3})\/128$/.exec(x.codigo || ''); return m && +m[1] <= 158 ? IMG_30C + 'ES_' + (+m[1]) + '.png' : '';
 }
-const imgS = s => s.img || imgOficial(s) || phCarta(s);
+/* Foto: la que sube el local > la de la base de cartas según el idioma > la oficial de 30C > marco de ejemplo */
+const imgS = s => s.img || (s.idioma === 'Inglés' ? (s.imgEn || s.imgEs) : (s.imgEs || s.imgEn)) || imgOficial(s) || phCarta(s);
 window.imgFalla = (el, id) => { const x = db.singles.find(s => s.id === id); el.onerror = null; if(x) el.src = phCarta(x); };
 
 /* Precios que ve el cliente (como la foto de referencia): efectivo, transferencia y lista */
@@ -1867,7 +1918,7 @@ function filtrarSingles(){
     'precio-asc':(a,b) => (a.precio||9e9) - (b.precio||9e9), 'precio-desc':(a,b) => b.precio - a.precio}[s.orden] || ((a,b) => num(a) - num(b)));
 }
 function vSingles(){
-  const s = st.sf, tcgs = CATS.filter(c => c.tcg);
+  const s = st.sf, tcgs = SG();
   const exps = (db.expansiones || []).filter(e => !s.juego || e.juego === s.juego);
   const base = db.singles.filter(x => (!s.juego || x.juego === s.juego) && (!s.exp || x.exp === s.exp));
   const rarezas = [...new Set(base.map(x => x.rareza))];
@@ -1896,13 +1947,13 @@ function cardSingle(x){
     : `<div class="sc-p"><span>En efectivo</span><b>${$$(precioEfectivo(x.precio))}</b></div>
        <div class="sc-p sm"><span>Transferencia bancaria</span><b>${$$(precioTransf(x.precio))}</b></div>
        <div class="sc-p sm"><span>Precio de lista</span><b>${$$(x.precio)}</b></div>`;
-  return `<article class="sc ${ag?'agotado':''}">
+  return `<article class="sc ${ag?'agotado':x.stock===1?'ultima':''}">
     <div class="sc-img"><img src="${imgS(x)}" alt="${esc(x.nombre)} ${esc(x.codigo)}" loading="lazy" onerror="imgFalla(this,'${x.id}')">${badgeStock(x.stock, 's')}</div>
     <div class="sc-info"><small class="sc-exp">${esc(expNombre(x))}</small>
       <h3 class="sc-nom">${esc(x.nombre)} – ${esc(x.codigo)}</h3>${x.nombreEn && x.nombreEn !== x.nombre ? `<small class="sc-en">${esc(x.nombreEn)}</small>` : ''}
       <div class="sc-tags"><span style="--rc:${rarCol(x.rareza)}">${esc(x.rareza)}</span><span>${esc(x.condicion)}</span><span>${esc(x.idioma)}</span></div>
       ${pr}
-      ${!ag && x.stock > 1 && x.stock <= 3 ? `<small class="limite">Quedan ${x.stock}</small>` : ''}
+      ${ag ? '' : x.stock === 1 ? '<small class="copias una">Queda 1 copia</small>' : `<small class="copias">${x.stock} copias disponibles</small>`}
       <div class="sc-buy"><input class="inp" type="number" min="1" max="${max}" value="1" aria-label="Cantidad" id="q-${x.id}" ${ag||sinPrecio?'disabled':''}>
         <button class="btn ${ag||sinPrecio?'':'btn-rojo'}" data-a="addS" data-id="${x.id}" ${ag||sinPrecio?'disabled':''}>${ag ? 'Sin stock' : sinPrecio ? 'Consultar' : 'Agregar al carrito'}</button></div>
     </div></article>`;
@@ -1924,11 +1975,11 @@ function pSingles(){
   const sel = new Set(ps.sel.filter(id => r.some(x => x.id === id)));
   return `<div class="p-hdr"><h1>Singles</h1><div style="display:flex;gap:8px;flex-wrap:wrap">
       ${db.singles.some(x => x.ejStock) ? '<button class="btn btn-sm" data-a="quitarEj">Quitar stock de ejemplo</button>' : '<button class="btn btn-sm" data-a="cargarEj">Simular stock de ejemplo</button>'}
-      <button class="btn btn-sm" data-a="importar">Importar CSV</button><button class="btn btn-sm" data-a="nuevaExp">+ Nueva expansión</button><button class="btn btn-sm btn-rojo" data-a="editSingle" data-id="">+ Agregar carta</button></div></div>
+      <button class="btn btn-sm" data-a="importar">Importar CSV</button><button class="btn btn-sm" data-a="nuevaExp">+ Nueva expansión</button><button class="btn btn-sm" data-a="editSingle" data-id="">+ Agregar carta</button><button class="btn btn-sm btn-rojo" data-a="subirSet">⇪ Subir set</button></div></div>
   <div class="caja" style="margin-bottom:14px"><div class="ps-ver"><b>Ver otra expansión:</b>
-    <label>Juego <select class="sel" data-ch="psJuego">${CATS.filter(c => c.tcg).map(c => `<option value="${c.k}" ${ps.juego===c.k?'selected':''}>${c.n}</option>`).join('')}</select></label>
+    <label>Juego <select class="sel" data-ch="psJuego">${SG().map(c => `<option value="${c.k}" ${ps.juego===c.k?'selected':''}>${c.n}</option>`).join('')}</select></label>
     <label>Expansión <select class="sel" data-ch="psExp">${exps.map(e => `<option value="${e.id}" ${ps.exp===e.id?'selected':''}>${esc(e.nombre)}${e.nombreEn?' ('+esc(e.nombreEn)+')':''}</option>`).join('') || '<option value="">Sin expansiones cargadas</option>'}</select></label></div>
-    ${exp ? `<p style="margin:10px 0 0;color:var(--gris);font-size:.88rem"><b style="color:var(--tinta)">${esc(exp.nombre)}</b> · ${enExp.length} cartas · ${conStock} con stock · ${copias} copias en la web${valor ? ' · valor en stock ' + $$(valor) : ''}</p>` : ''}</div>
+    ${exp ? `<p style="margin:10px 0 0;color:var(--gris);font-size:.88rem"><b style="color:var(--tinta)">${esc(exp.nombre)}</b> · ${enExp.length} cartas · ${conStock} con stock · ${copias} copias en la web${valor ? ' · valor en stock ' + $$(valor) : ''}</p>${exp.subidoPor ? `<p style="margin:4px 0 0;color:var(--gris);font-size:.8rem">Subido por <b>${esc(exp.subidoPor)}</b> · ${fmtDia(exp.subidoEl)}${exp.api ? ' · lista oficial de ' + (exp.juego === 'magic' ? 'Scryfall' : 'TCGdex') : ''}</p>` : ''}` : ''}</div>
   <div class="ps-tabs"><button class="on">Singles</button><button data-a="ptab" data-t="productos">Productos sellados</button></div>
   <div class="p-tools"><input class="inp" style="flex:1;min-width:220px" type="search" placeholder="Buscar en cualquier columna" aria-label="Buscar carta" data-in="psq" value="${esc(ps.q)}">
     <select class="sel" data-ch="psRar" aria-label="Rareza"><option value="">Todas las rarezas</option>${rarezas.map(x => `<option ${ps.rareza===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
@@ -1937,23 +1988,23 @@ function pSingles(){
     <form data-form="psBulk" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap" novalidate><input class="inp" name="precio" type="number" min="0" step="100" placeholder="Precio $" style="width:120px"><button class="btn btn-sm btn-rojo">Poner precio</button></form>
     <button class="btn btn-sm" data-a="psBulkStock" data-d="1">+1 stock</button><button class="btn btn-sm" data-a="psBulkStock" data-d="0">Stock en 0</button><button class="btn btn-sm" data-a="psSelNone">Deseleccionar</button></div>` : ''}
   <div class="tbl-wrap"><table class="tbl ps-tbl"><thead><tr><th><input type="checkbox" aria-label="Seleccionar todas" data-ch="psSelAll" ${r.length && r.every(x => sel.has(x.id))?'checked':''}></th><th>Imagen</th><th>Nombre</th><th>Printing</th><th>Condición</th><th>Rareza</th><th>Número</th><th>Precio de lista</th><th>Cantidad en la web</th><th></th></tr></thead><tbody>
-    ${r.map(x => `<tr class="${x.stock===1?'ultima':''}">
+    ${r.map(x => `<tr class="${x.stock===1?'ultima':x.stock<=0?'sin':''}">
       <td><input type="checkbox" aria-label="Seleccionar ${esc(x.nombre)}" data-ch="psSel" data-id="${x.id}" ${sel.has(x.id)?'checked':''}></td>
       <td><img src="${imgS(x)}" alt="" loading="lazy" onerror="imgFalla(this,'${x.id}')" style="width:40px;height:56px;border-radius:4px;object-fit:cover"></td>
-      <td style="min-width:190px"><b>${esc(x.nombre)} – ${esc(x.codigo)}</b>${x.nombreEn && x.nombreEn !== x.nombre ? `<br><small style="color:var(--gris)">${esc(x.nombreEn)}</small>` : ''}</td>
+      <td style="min-width:190px"><b>${esc(x.nombre)} – ${esc(x.codigo)}</b>${x.nombreEn && x.nombreEn !== x.nombre ? `<br><small style="color:var(--gris)">${esc(x.nombreEn)}</small>` : ''}<br><small class="tag-idioma">${esc(x.idioma)}</small></td>
       <td>${esc(x.printing || '')}</td>
       <td><select class="sel" data-ch="sCond" data-id="${x.id}" aria-label="Condición">${CONDS.map(([v,t]) => `<option value="${v}" ${x.condicion===v?'selected':''}>${t}</option>`).join('')}</select></td>
       <td><span class="rar" style="--rc:${rarCol(x.rareza)}">${esc(x.rareza)}</span></td>
       <td>${esc(x.codigo)}</td>
       <td><input class="inp" type="number" min="0" step="100" value="${x.precio||''}" placeholder="Sin precio" data-ch="sRapido" data-id="${x.id}" data-k="precio" aria-label="Precio de ${esc(x.nombre)}"></td>
       <td><div class="qty step"><button data-a="sStep" data-id="${x.id}" data-d="-1" aria-label="Quitar una">−</button><input type="number" min="0" value="${x.stock}" data-ch="sRapido" data-id="${x.id}" data-k="stock" aria-label="Cantidad de ${esc(x.nombre)}"><button data-a="sStep" data-id="${x.id}" data-d="1" aria-label="Sumar una">+</button></div>${x.stock===1?'<small class="ultima-txt">Última copia</small>':''}</td>
-      <td style="white-space:nowrap"><button class="btn btn-sm" data-a="editSingle" data-id="${x.id}">Editar</button> <button class="btn btn-sm" data-a="sDup" data-id="${x.id}" title="Agregar la misma carta en otra condición">+ Condición</button> <button class="btn btn-sm" data-a="borrar" data-col="singles" data-id="${x.id}" aria-label="Borrar">✕</button></td></tr>`).join('') || `<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--gris)">${enExp.length ? 'No hay cartas con ese filtro' : 'Esta expansión todavía no tiene cartas. Agregalas con “+ Agregar carta” o “Importar CSV”.'}</td></tr>`}
+      <td style="white-space:nowrap"><button class="btn btn-sm" data-a="editSingle" data-id="${x.id}">Editar</button> <button class="btn btn-sm" data-a="sDup" data-id="${x.id}" title="Agregar la misma carta en otra condición">+ Condición</button>${x.imgEs && x.imgEn ? ` <button class="btn btn-sm" data-a="sDupIdioma" data-id="${x.id}" title="Agregar la misma carta en ${x.idioma === 'Inglés' ? 'español' : 'inglés'}">+ ${x.idioma === 'Inglés' ? 'Español' : 'Inglés'}</button>` : ''} <button class="btn btn-sm" data-a="borrar" data-col="singles" data-id="${x.id}" aria-label="Borrar">✕</button></td></tr>`).join('') || `<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--gris)">${enExp.length ? 'No hay cartas con ese filtro' : 'Esta expansión todavía no tiene cartas. Cargalas con “⇪ Subir set”, “Importar CSV” o “+ Agregar carta”.'}</td></tr>`}
   </tbody></table></div>
-  <p style="font-size:.8rem;color:var(--gris)">Las fotos de 30th Celebration son las oficiales en español de Pokémon (las Mew RGB y las energías no tienen foto oficial: subila con “Editar”). Las cartas con cantidad 0 se ven en la tienda como “Sin stock”. Las cartas sin precio se ven como “Precio a confirmar”. Si queda 1 sola copia, se marca “¡Última copia!” en naranja.</p>`;
+  <p style="font-size:.8rem;color:var(--gris)">Cómo se ve en la tienda: <b>0 copias</b> → carta en gris y “Sin stock” · <b>1 copia</b> → borde y cartel “¡Última copia!” en <span class="ultima-txt" style="margin:0">arcoíris</span> · <b>2 o más</b> → color normal con la cantidad. Las cartas sin precio se ven como “Precio a confirmar”. Si una carta no tiene foto, subila con “Editar”.</p>`;
 }
 const ESQ_SINGLE = [
   {k:'nombre',l:'Nombre en español',t:'text',req:1},{k:'nombreEn',l:'Nombre en inglés',t:'text'},
-  {k:'juego',l:'Juego',t:'select',ops:CATS.filter(c => c.tcg).map(c => [c.k,c.n])},{k:'exp',l:'Expansión',t:'select',ops:[]},
+  {k:'juego',l:'Juego',t:'select',ops:SG().map(c => [c.k,c.n])},{k:'exp',l:'Expansión',t:'select',ops:[]},
   {k:'codigo',l:'Número (ej.: 025/128)',t:'text'},{k:'rareza',l:'Rareza',t:'select',ops:RAREZAS.map(x => [x,x]).concat([['Otra','Otra']])},
   {k:'printing',l:'Printing',t:'select',ops:PRINTINGS.map(x => [x,x])},{k:'idioma',l:'Idioma',t:'select',ops:IDIOMAS.map(x => [x,x])},
   {k:'condicion',l:'Condición',t:'select',ops:CONDS},{k:'precio',l:'Precio de lista ($)',t:'number'},{k:'stock',l:'Cantidad en la web',t:'number',req:1},
@@ -1977,9 +2028,10 @@ Object.assign(A, {
   psBulkStock:(el) => { const ids = new Set(st.ps.sel), d = +el.dataset.d; let n = 0;
     db.singles.forEach(x => { if(ids.has(x.id)){ x.stock = d ? x.stock + 1 : 0; n++; } }); guardar(); render(); toast(`${n} cartas actualizadas`); },
   psSelNone:() => { st.ps.sel = []; render(); },
-  nuevaExp:() => abrirForm('Nueva expansión', [{k:'nombre',l:'Nombre (español)',t:'text',req:1,full:1},{k:'nombreEn',l:'Nombre (inglés)',t:'text'},{k:'codigo',l:'Código (ej.: 30C)',t:'text'},{k:'juego',l:'Juego',t:'select',ops:CATS.filter(c => c.tcg).map(c => [c.k,c.n])}],
-    {juego:(st.ps && st.ps.juego) || 'pokemon'}, v => { const e = {id:uid('x'), ...v}; (db.expansiones = db.expansiones || []).push(e); st.ps = {...(st.ps||{}), juego:e.juego, exp:e.id, sel:[]}; guardar(); toast('Expansión creada ✔'); }),
-  editSingle:(el) => { ESQ_SINGLE.find(c => c.k === 'exp').ops = (db.expansiones || []).map(e => [e.id, e.nombre + ' — ' + catBy(e.juego).n]).concat([['','(Sin expansión)']]);
+  nuevaExp:() => abrirForm('Nueva expansión', [{k:'nombre',l:'Nombre (español)',t:'text',req:1,full:1},{k:'nombreEn',l:'Nombre (inglés)',t:'text'},{k:'codigo',l:'Código (ej.: 30C)',t:'text'},{k:'juego',l:'Juego',t:'select',ops:SG().map(c => [c.k,c.n])}],
+    {juego:(st.ps && st.ps.juego) || 'pokemon'}, v => { const e = {id:uid('x'), ...v, subidoPor:quienNombre(), subidoEl:new Date().toISOString()}; (db.expansiones = db.expansiones || []).push(e); registrar('Creó la expansión ' + e.nombre + ' (' + catBy(e.juego).n + ')'); st.ps = {...(st.ps||{}), juego:e.juego, exp:e.id, sel:[]}; guardar(); toast('Expansión creada ✔'); }),
+  editSingle:(el) => { ESQ_SINGLE.find(c => c.k === 'rareza').ops = [...new Set([...RAREZAS, ...db.singles.map(x => x.rareza).filter(Boolean), 'Otra'])].map(x => [x,x]);
+    ESQ_SINGLE.find(c => c.k === 'exp').ops = (db.expansiones || []).map(e => [e.id, e.nombre + ' — ' + catBy(e.juego).n]).concat([['','(Sin expansión)']]);
     const ps = st.ps || {}; editarEn('singles', el.dataset.id, ESQ_SINGLE, 'carta', {juego:ps.juego || 'pokemon', exp:ps.exp || '', idioma:'Español', rareza:'Común', condicion:'NM', printing:'Holofoil', stock:1, precio:0, img:''}); },
   cargarEj:() => { const elegir = {'Común':6,'Rara':3,'Rara Doble':4,'Rara Pikachu':4,'Rara Ilustración':3,'Rara Ilustración Especial':2,'Rara Futurista':1,'Colección Clásica':3,'Energía básica':2}; let k = 0;
     Object.entries(elegir).forEach(([rz, cant]) => db.singles.filter(x => x.exp === '30c' && x.rareza === rz).slice(0, cant).forEach(x => { if(x.stock) return;
@@ -1990,7 +2042,7 @@ Object.assign(A, {
     abrirModal(`<button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>Importar singles desde un archivo</h2>
       <p style="font-size:.9rem">1. Armá una planilla en Excel o Google Sheets con estas columnas, en este orden:</p>
       <code style="display:block;background:var(--suave);padding:10px;border-radius:8px;font-size:.8rem;word-break:break-all">${CSV_SINGLES.join(';')}</code>
-      <p style="font-size:.85rem;color:var(--gris)">Si la carta ya existe (misma expansión, número y condición) se <b>actualizan</b> su precio y cantidad; si no, se crea. Si la expansión no existe, se crea sola. Juego: pokemon, yugioh, magic, digimon, onepiece, myl, lairen, swu o riftbound. Condición: NM, LP, MP, HP o DMG.</p>
+      <p style="font-size:.85rem;color:var(--gris)">Si la carta ya existe (misma expansión, número y condición) se <b>actualizan</b> su precio y cantidad; si no, se crea. Si la expansión no existe, se crea sola. Juego: ${SG().map(c => c.k).join(', ')}. Condición: NM, LP, MP, HP o DMG.</p>
       <p style="font-size:.9rem">2. Guardala como <b>CSV</b> y subila acá.</p>
       <div class="m-acc" style="justify-content:flex-start"><button class="btn btn-sm" data-a="plantilla">Ver plantilla de ejemplo</button><label class="btn btn-rojo" style="cursor:pointer">Elegir archivo CSV<input type="file" accept=".csv,text/csv" class="sr" data-ch="csvSingles"></label></div>`, true); },
   plantilla:() => mostrarExport('plantilla-singles', aCSV([CSV_SINGLES, ['pokemon','Celebración 30.º Aniversario','001/128','Exeggcute','Exeggcute','Común','Holofoil','Español','NM','1500','3'], ['pokemon','Celebración 30.º Aniversario','149/128','Pikachu ex','Pikachu ex','Rara Ilustración Especial','Holofoil','Español','NM','52000','1']]))
@@ -2012,7 +2064,7 @@ document.addEventListener('change', async e => {
     const file = el.files[0]; if(!file) return;
     const filas = leerCSV(await file.text());
     if(filas.length && filas[0][0].toLowerCase().includes('juego')) filas.shift();
-    const juegos = CATS.filter(c => c.tcg).map(c => c.k), num = v => Math.round(+(String(v||'0').replace(/[^\d,.]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.')) || 0);
+    const juegos = SG().map(c => c.k), num = v => Math.round(+(String(v||'0').replace(/[^\d,.]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.')) || 0);
     let nuevos = 0, act = 0; db.expansiones = db.expansiones || [];
     filas.filter(f => f[3]).forEach(f => {
       const juego = juegos.includes((f[0]||'').trim().toLowerCase()) ? f[0].trim().toLowerCase() : 'pokemon', expN = (f[1]||'').trim();
@@ -2024,6 +2076,7 @@ document.addEventListener('change', async e => {
       db.singles.push({id:uid('s'), juego, exp:ex ? ex.id : '', codigo, nombre:f[3].trim(), nombreEn:(f[4]||'').trim(), rareza:(f[5]||'Común').trim(), printing:(f[6]||'Holofoil').trim(), idioma:(f[7]||'Español').trim(), condicion:cond, precio:num(f[9]), stock:num(f[10] ?? 1), img:''}); nuevos++;
     });
     if(!nuevos && !act){ toast('No encontramos cartas en el archivo. Revisá las columnas.'); return; }
+    registrar(`Importó una planilla de singles: ${nuevos} nuevas · ${act} actualizadas`);
     guardar(); cerrarModal(); render(); toast(`Importación lista: ${nuevos} nuevas · ${act} actualizadas ✔`);
   }
 });
@@ -2036,6 +2089,225 @@ document.addEventListener('submit', e => {
 document.addEventListener('input', e => {
   if(e.target.dataset.in !== 'psq') return; const el = e.target; clearTimeout(window._tps);
   window._tps = setTimeout(() => { st.ps.q = el.value; render(); const n = document.querySelector('[data-in="psq"]'); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250);
+});
+
+/* =========================================================
+   SUBIR SET — trae la lista oficial de un set y la carga en Singles con stock 0
+   Pokémon: TCGdex (gratis, sin clave, en español e inglés).
+   Magic: Scryfall (gratis, inglés + nombre y foto en español cuando existen).
+   El resto de los juegos: planilla CSV hasta que tengan una base gratis.
+   En producción esto corre en el servidor y la foto de cada carta con stock se copia al almacenamiento propio.
+   ========================================================= */
+const URL_ONLINE = 'https://faustocordobes.github.io/el-atico-SMA-/';
+const AUTO_SET = {pokemon:'TCGdex', magic:'Scryfall'};
+const RAR_POKE = {'Common':'Común','Uncommon':'Poco común','Poco Común':'Poco común','Rare':'Rara','Double Rare':'Rara Doble','Ultra Rare':'Ultra Rara','Illustration Rare':'Rara Ilustración','Special Illustration Rare':'Rara Ilustración Especial','Hyper Rare':'Hiper Rara','Shiny Rare':'Rara Shiny','ACE SPEC Rare':'Rara ACE SPEC','Futuristic Rare':'Rara Futurista','Pikachu Rare':'Rara Pikachu','RGB Rare':'Rara RGB'};
+const RAR_MTG = {common:'Común', uncommon:'Infrecuente', rare:'Rara', mythic:'Mítica', special:'Especial', bonus:'Especial'};
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const fechaCorta = f => (f || '').split('-').reverse().join('/');
+const imgMtg = (c, t = 'normal') => (c.image_uris && c.image_uris[t]) || (c.card_faces && c.card_faces[0] && c.card_faces[0].image_uris && c.card_faces[0].image_uris[t]) || '';
+
+async function traerJSON(url){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+  try{
+    const r = await fetch(url, {signal:ctl.signal, headers:{Accept:'application/json'}});
+    if(r.status === 404) return null;
+    if(!r.ok) throw new Error('la base respondió ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+const errorRed = e => (e && (e.name === 'TypeError' || e.name === 'AbortError')) ? 'red' : 'La base de cartas respondió con un error (' + ((e && e.message) || 'desconocido') + '). Probá de nuevo en un rato.';
+
+const BASE = {
+  async sets(juego){
+    if(juego === 'pokemon'){
+      const r = await traerJSON('https://api.tcgdex.net/v2/es/sets');
+      return (r || []).map(x => ({id:x.id, nombre:x.name, total:(x.cardCount && (x.cardCount.total || x.cardCount.official)) || 0})).reverse();
+    }
+    const r = await traerJSON('https://api.scryfall.com/sets');
+    const tipos = ['expansion','core','masters','draft_innovation','commander','starter','funny'];
+    return ((r && r.data) || []).filter(x => !x.digital && tipos.includes(x.set_type) && x.card_count > 0)
+      .map(x => ({id:x.code, nombre:x.name, codigo:x.code.toUpperCase(), fecha:x.released_at, total:x.card_count}));
+  },
+  async detalle(juego, id){
+    if(juego === 'pokemon'){
+      const [es, en] = await Promise.all([traerJSON('https://api.tcgdex.net/v2/es/sets/' + encodeURIComponent(id)),
+        traerJSON('https://api.tcgdex.net/v2/en/sets/' + encodeURIComponent(id)).catch(() => null)]);
+      if(!es) throw new Error('no se encontró el set');
+      const cs = es.cards || [];
+      return {id, nombre:es.name, nombreEn:en ? en.name : '', codigo:(es.abbreviation && es.abbreviation.official) || id.toUpperCase(),
+        fecha:es.releaseDate || '', oficial:(es.cardCount && es.cardCount.official) || 0, cartas:cs, en:(en && en.cards) || [], total:cs.length,
+        muestras:cs.filter(c => c.image).slice(0, 8).map(c => c.image + '/low.webp')};
+    }
+    const x = await traerJSON('https://api.scryfall.com/sets/' + encodeURIComponent(id));
+    if(!x) throw new Error('no se encontró el set');
+    const pag = await traerJSON('https://api.scryfall.com/cards/search?q=' + encodeURIComponent('set:' + id) + '&unique=prints&order=set');
+    const cs = (pag && pag.data) || [];
+    return {id, nombre:x.name, nombreEn:x.name, codigo:x.code.toUpperCase(), fecha:x.released_at || '', total:pag ? pag.total_cards : 0, primera:pag,
+      muestras:cs.slice(0, 8).map(c => imgMtg(c, 'small')).filter(Boolean)};
+  },
+  async cartas(juego, d, prog){
+    if(juego === 'pokemon'){
+      const enN = {}, enI = {}; d.en.forEach(c => { enN[c.localId] = c.name; if(c.image) enI[c.localId] = c.image + '/high.webp'; });
+      const clasica = /-c$/i.test(d.id) || /clásica/i.test(d.nombre);
+      const out = new Array(d.cartas.length); let i = 0, hechas = 0;
+      const tarea = async () => {
+        while(i < d.cartas.length){
+          const k = i++, b = d.cartas[k]; let c = null;
+          try{ c = await traerJSON('https://api.tcgdex.net/v2/es/cards/' + encodeURIComponent(b.id)); }catch(e){ c = null; }
+          c = c || b; const v = c.variants || {};
+          const rz = c.rarity && c.rarity !== 'Ninguno' ? (RAR_POKE[c.rarity] || c.rarity) : (clasica ? 'Colección Clásica' : 'Sin rareza');
+          out[k] = {codigo:/^\d+$/.test(b.localId) && d.oficial ? b.localId + '/' + d.oficial : b.localId, nombre:c.name || b.name, nombreEn:enN[b.localId] || '',
+            rareza:rz, printing:v.normal ? 'Normal' : 'Holofoil', idioma:'Español', imgEs:b.image ? b.image + '/high.webp' : '', imgEn:enI[b.localId] || ''};
+          prog(++hechas, d.cartas.length);
+        }
+      };
+      await Promise.all(Array.from({length:8}, tarea));
+      return out;
+    }
+    const en = []; let pag = d.primera;
+    while(pag){ en.push(...pag.data); prog(en.length, d.total, 'inglés'); if(!pag.has_more) break; await espera(120); pag = await traerJSON(pag.next_page); }
+    const es = {}; let p2 = null, n = 0;
+    try{ p2 = await traerJSON('https://api.scryfall.com/cards/search?q=' + encodeURIComponent('set:' + d.id + ' lang:es') + '&unique=prints&order=set'); }catch(e){ p2 = null; }
+    while(p2){ p2.data.forEach(c => { if(!es[c.collector_number]) es[c.collector_number] = c; }); n += p2.data.length; prog(n, p2.total_cards, 'español');
+      if(!p2.has_more) break; await espera(120); try{ p2 = await traerJSON(p2.next_page); }catch(e){ p2 = null; } }
+    return en.map(c => { const e = es[c.collector_number];
+      const nomEs = e && (e.printed_name || (e.card_faces && e.card_faces.map(f => f.printed_name).filter(Boolean).join(' // ')));
+      return {codigo:c.collector_number, nombre:nomEs || c.name, nombreEn:c.name, rareza:RAR_MTG[c.rarity] || c.rarity,
+        printing:(c.finishes || []).includes('nonfoil') ? 'Normal' : 'Foil', idioma:'Inglés', imgEn:imgMtg(c), imgEs:e ? imgMtg(e) : ''}; });
+  }
+};
+
+/* ---------- Ventana "Subir set" ---------- */
+function abrirSubirSet(){
+  const j = st.ps && SG().some(c => c.k === st.ps.juego) ? st.ps.juego : 'pokemon';
+  st.ss = {juego:j, paso:'lista', cache:{}, q:'', error:'', det:null, res:null};
+  pintarSS(); cargarSets();
+}
+async function cargarSets(){
+  const s = st.ss; if(!s) return; const j = s.juego; if(!AUTO_SET[j] || s.cache[j]) return pintarSS();
+  s.error = ''; s.cargando = true; pintarSS();
+  try{ const r = await BASE.sets(j); if(st.ss !== s) return; s.cache[j] = r; }
+  catch(e){ if(st.ss !== s) return; s.error = errorRed(e); }
+  s.cargando = false; if(s.juego === j && s.paso === 'lista') pintarSS();
+}
+const ssAbierto = () => !!document.querySelector('#modal.on .ss-root');
+function pintarSS(){
+  const s = st.ss; if(!s) return;
+  const j = s.juego, auto = AUTO_SET[j], ocupado = s.paso === 'subiendo';
+  const chips = `<div class="chips" style="margin:12px 0">${SG().map(c => `<button class="chip ${j === c.k ? 'on' : ''}" data-a="ssJuego" data-k="${c.k}" ${ocupado ? 'disabled' : ''}><span class="dot" style="background:${c.c}"></span>${esc(c.n)}${AUTO_SET[c.k] ? '' : ' · CSV'}</button>`).join('')}</div>`;
+  let cuerpo = '';
+  if(!auto) cuerpo = `<div class="ss-aviso"><b>${esc(catBy(j).n)}: por ahora con planilla</b><p>Este juego todavía no tiene una base de cartas gratis para traer la lista sola. Buscá la lista del set, pasala a la planilla y subila con “Importar CSV”: las cartas quedan igual que las importadas.</p><button class="btn btn-rojo" data-a="importar">Importar CSV</button></div>`;
+  else if(s.paso === 'lista') cuerpo = s.error ? errHTML(s.error, 'ssRetry') : !s.cache[j] ? `<p class="ss-cargando">Buscando los sets de ${esc(catBy(j).n)} en ${auto}…</p>`
+    : `<input class="inp" type="search" placeholder="Buscar set por nombre o código" aria-label="Buscar set" data-in="ssq" value="${esc(s.q)}" style="width:100%;margin-bottom:10px"><div id="ss-lista" class="ss-lista">${listaSetsHTML()}</div>`;
+  else if(s.paso === 'detalle') cuerpo = detalleHTML();
+  else if(s.paso === 'subiendo') cuerpo = `<div class="ss-det-h"><b>${esc(s.det.nombre)}</b><small>${s.det.total} cartas · ${auto}</small></div><div id="ss-prog">${progHTML(s.prog)}</div><p style="font-size:.85rem;color:var(--gris)">Puede tardar unos segundos. Si cerrás esta ventana, sigue cargando igual.</p>`;
+  else if(s.paso === 'listo') cuerpo = listoHTML();
+  abrirModal(`<div class="ss-root"><button class="ico-btn m-x" data-a="mclose" aria-label="Cerrar">${I.x}</button><h2>⇪ Subir set</h2>
+    <p style="margin:0;color:var(--gris);font-size:.9rem">Elegí el juego y el set. El panel trae la lista oficial (nombre, número, rareza y foto) y la carga en Singles con <b>stock 0</b>. Después solo sumás las copias que tengas.</p>${chips}${cuerpo}</div>`, true);
+}
+function listaSetsHTML(){
+  const s = st.ss, q = s.q.trim().toLowerCase(), todos = s.cache[s.juego] || [];
+  const r = todos.filter(x => !q || (x.nombre + ' ' + x.id + ' ' + (x.codigo || '')).toLowerCase().includes(q));
+  if(!r.length) return '<p style="color:var(--gris);padding:12px;margin:0">No encontramos sets con ese nombre.</p>';
+  return r.slice(0, 60).map(x => { const ya = (db.expansiones || []).some(e => e.api === s.juego + ':' + x.id);
+    return `<button class="ss-set" data-a="ssVer" data-id="${esc(x.id)}"><span><b>${esc(x.nombre)}</b><small>${esc(x.codigo || x.id.toUpperCase())}${x.fecha ? ' · ' + fechaCorta(x.fecha) : ''}${x.total ? ' · ' + x.total + ' cartas' : ''}</small></span>${ya ? '<em class="ss-ya">Ya cargado</em>' : '<span class="ss-ir" aria-hidden="true">›</span>'}</button>`; }).join('')
+    + (r.length > 60 ? `<p style="color:var(--gris);font-size:.8rem;padding:10px;margin:0">Mostrando 60 de ${r.length}. Escribí el nombre para encontrar otros.</p>` : '');
+}
+function detalleHTML(){
+  const s = st.ss, d = s.det;
+  if(s.error) return errHTML(s.error, 'ssVolver');
+  if(!d) return '<p class="ss-cargando">Trayendo la lista del set…</p>';
+  const ya = (db.expansiones || []).find(e => e.api === s.juego + ':' + d.id), enDb = ya ? db.singles.filter(x => x.exp === ya.id).length : 0;
+  return `<button class="link" data-a="ssVolver">‹ Volver a la lista</button>
+    <div class="ss-det-h"><b>${esc(d.nombre)}</b>${d.nombreEn && d.nombreEn !== d.nombre ? `<small>${esc(d.nombreEn)}</small>` : ''}<small>${esc(d.codigo)}${d.fecha ? ' · ' + fechaCorta(d.fecha) : ''} · <b>${d.total} cartas</b> · fuente: ${AUTO_SET[s.juego]}</small></div>
+    ${d.muestras.length ? `<div class="ss-muestras">${d.muestras.map(u => `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</div>` : ''}
+    <ul class="ss-info"><li>Se ${ya ? 'actualiza' : 'crea'} la expansión <b>${esc(d.nombre)}</b> en ${esc(catBy(s.juego).n)}.</li>
+      <li>Cada carta queda con stock 0, estado NM y sin precio: no se vende hasta que le sumes copias.</li>
+      <li>${s.juego === 'magic' ? 'Idioma: inglés. Si la carta existe en español, se guarda también su nombre y su foto: con “+ Español” cargás las copias en español.' : 'Idioma: español. Si la carta existe en inglés, se guarda su nombre y su foto: con “+ Inglés” cargás las copias en inglés.'}</li>
+      ${ya ? `<li class="ss-ya-li">Este set ya está cargado (${enDb} cartas). Se agregan solo las que falten; no se tocan el stock ni los precios.</li>` : ''}</ul>
+    <div class="m-acc"><button class="btn" data-a="ssVolver">Elegir otro</button><button class="btn btn-rojo" data-a="ssSubir">${ya ? 'Actualizar set' : `Subir set (${d.total} cartas)`}</button></div>`;
+}
+const progHTML = p => { const pc = p.t ? Math.min(100, Math.round(p.n / p.t * 100)) : 0;
+  return `<div class="ss-bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pc}%"></span></div><p class="ss-cargando">Trayendo cartas${p.txt ? ' en ' + p.txt : ''}… ${p.n} de ${p.t || '?'}</p>`; };
+function listoHTML(){ const r = st.ss.res;
+  return `<div class="ss-ok"><b>✔ ${r.nueva ? 'Set subido' : 'Set actualizado'}</b><p style="margin:6px 0 0">${esc(r.nombre)}: ${r.agregadas} carta${r.agregadas === 1 ? '' : 's'} nueva${r.agregadas === 1 ? '' : 's'}${r.nueva ? '' : ` (el set trae ${r.total})`}. Quedaron con stock 0 hasta que sumes copias.</p>${r.ok ? '' : '<p class="err">Este navegador no pudo guardar todo: los cambios duran hasta cerrar la página.</p>'}</div>
+    <div class="m-acc"><button class="btn" data-a="ssOtro">Subir otro set</button><button class="btn btn-rojo" data-a="ssFin">Ver las cartas</button></div>`; }
+function errHTML(err, reintentar){
+  if(err === 'red') return `<div class="ss-aviso"><b>No pudimos conectarnos con la base de cartas</b><p>Si estás mirando la vista previa dentro de Claude, ahí la página no tiene internet: probalo en la versión online. Si no, revisá la conexión y probá de nuevo.</p>
+    <div class="m-acc" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn" href="${URL_ONLINE}#panel-singles" target="_blank" rel="noopener">Abrir la versión online</a><button class="btn" data-a="${reintentar}">Probar de nuevo</button><button class="btn btn-rojo" data-a="importar">Usar planilla CSV</button></div></div>`;
+  return `<div class="ss-aviso"><b>Algo falló</b><p>${esc(err)}</p><div class="m-acc" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-a="${reintentar}">Probar de nuevo</button><button class="btn btn-rojo" data-a="importar">Usar planilla CSV</button></div></div>`;
+}
+async function importarSet(){
+  const s = st.ss, d = s.det, juego = s.juego, api = juego + ':' + d.id;
+  s.paso = 'subiendo'; s.prog = {n:0, t:d.total, txt:''}; pintarSS();
+  let cartas;
+  try{ cartas = await BASE.cartas(juego, d, (n, t, txt) => { s.prog = {n, t, txt:txt || ''}; const el = document.getElementById('ss-prog'); if(el && st.ss === s) el.innerHTML = progHTML(s.prog); }); }
+  catch(e){ s.paso = 'detalle'; s.error = errorRed(e); if(ssAbierto()) pintarSS(); else toast('No se pudo subir el set: probá de nuevo'); return; }
+  cartas = cartas.filter(Boolean);
+  db.expansiones = db.expansiones || [];
+  let ex = db.expansiones.find(e => e.api === api); const nueva = !ex;
+  if(!ex){ ex = {id:uid('x'), juego, nombre:d.nombre, nombreEn:d.nombreEn || '', codigo:d.codigo, api, fecha:d.fecha}; db.expansiones.push(ex); }
+  ex.subidoPor = quienNombre(); ex.subidoEl = new Date().toISOString();
+  const ya = db.singles.filter(x => x.exp === ex.id), usado = new Set();
+  const base = ya.reduce((m, x) => Math.max(m, x.n ?? -1), -1) + 1; let agregadas = 0;
+  cartas.forEach((c, i) => {
+    const m = ya.find(x => !usado.has(x.id) && x.codigo === c.codigo) || ya.find(x => !usado.has(x.id) && x.nombre === c.nombre && x.rareza === c.rareza);
+    if(m){ ya.filter(x => x.codigo === m.codigo && x.nombre === m.nombre).forEach(x => { usado.add(x.id);
+      if(!x.imgEs && c.imgEs) x.imgEs = c.imgEs; if(!x.imgEn && c.imgEn) x.imgEn = c.imgEn; if(!x.nombreEn && c.nombreEn) x.nombreEn = c.nombreEn; }); return; }
+    db.singles.push({id:uid('s'), n:nueva ? i : base + i, juego, exp:ex.id, ...c, condicion:'NM', precio:0, stock:0, img:''}); agregadas++;
+  });
+  registrar(`${nueva ? 'Subió' : 'Actualizó'} el set ${ex.nombre} (${catBy(juego).n}): ${agregadas} cartas nuevas`);
+  const ok = guardar();
+  s.paso = 'listo'; s.res = {exp:ex.id, nombre:ex.nombre, agregadas, total:cartas.length, nueva, ok};
+  st.ps = {...(st.ps || {}), juego, exp:ex.id, q:'', rareza:'', solo:false, sel:[]};
+  if(st.modo === 'panel') render();
+  if(ssAbierto()) pintarSS(); else toast(`✔ ${ex.nombre}: ${agregadas} cartas cargadas`);
+}
+
+/* ---------- Accesos al panel: dueño y soporte de F-C Web Studio ---------- */
+const TABS_SOPORTE = ['singles','productos'];
+function asegurarAccesos(){
+  if(!db.accesos) db.accesos = [{id:'duenio', nombre:'Dueño del local', rol:'duenio', activo:true}, {id:'soporte', nombre:'Soporte F-C Web Studio', rol:'soporte', activo:true}];
+  if(!db.actividad) db.actividad = [];
+}
+const quienAcc = () => { asegurarAccesos(); return db.accesos.find(a => a.id === st.quien) || db.accesos[0]; };
+const quienNombre = () => quienAcc().nombre;
+function registrar(que){ asegurarAccesos(); db.actividad.unshift({quien:quienNombre(), que, fecha:new Date().toISOString()}); db.actividad = db.actividad.slice(0, 40); }
+st.quien = sGet(KEY + '_quien') || 'duenio';
+const usuarioPanel = acc => `<div class="p-user"><small>Entraste como</small><b>${esc(acc.nombre)}</b>
+  <label class="p-user-sel"><small>Probar como (demo)</small><select class="sel" data-ch="quien" aria-label="Probar el panel como">${db.accesos.map(a => `<option value="${a.id}" ${a.id === acc.id ? 'selected' : ''}>${esc(a.nombre)}</option>`).join('')}</select></label></div>`;
+function pAccesos(){
+  asegurarAccesos();
+  return `<div class="caja" style="margin-top:16px"><h3>Accesos al panel</h3><p style="color:var(--gris);font-size:.88rem;margin-top:0">Quién puede entrar al panel. El soporte de F-C Web Studio solo ve <b>Singles</b> y <b>Productos</b> (para subir sets nuevos): no ve pedidos, clientes, puntos ni configuración.</p>
+    <ul class="mini-l">${db.accesos.map(a => `<li><span><b>${esc(a.nombre)}</b><br><small style="color:var(--gris)">${a.rol === 'duenio' ? 'Acceso total' : 'Solo singles y productos'} · ${a.activo ? 'Activo' : 'Acceso quitado'}</small></span>${a.rol === 'duenio' ? '<small style="color:var(--gris)">Vos</small>' : `<button class="btn btn-sm" data-a="togAcceso" data-id="${a.id}">${a.activo ? 'Quitar acceso' : 'Devolver acceso'}</button>`}</li>`).join('')}</ul></div>
+  <div class="caja" style="margin-top:16px"><h3>Historial de cambios del catálogo</h3><ul class="mini-l">${db.actividad.slice(0, 12).map(x => `<li><span><b>${esc(x.quien)}</b><br><small style="color:var(--gris)">${esc(x.que)}</small></span><small style="white-space:nowrap">${fmtDia(x.fecha)}</small></li>`).join('') || '<li style="color:var(--gris)">Acá queda anotado quién sube cada set o planilla.</li>'}</ul></div>`;
+}
+
+Object.assign(A, {
+  subirSet:() => abrirSubirSet(),
+  ssJuego:(el) => { const s = st.ss; if(!s || s.paso === 'subiendo') return; s.juego = el.dataset.k; s.paso = 'lista'; s.q = ''; s.det = null; s.error = ''; pintarSS(); cargarSets(); },
+  ssRetry:() => { if(st.ss){ st.ss.error = ''; cargarSets(); } },
+  ssVer:async (el) => { const s = st.ss; if(!s) return; s.paso = 'detalle'; s.det = null; s.error = ''; pintarSS();
+    try{ const d = await BASE.detalle(s.juego, el.dataset.id); if(st.ss !== s) return; s.det = d; }catch(e){ if(st.ss !== s) return; s.error = errorRed(e); }
+    if(s.paso === 'detalle' && ssAbierto()) pintarSS(); },
+  ssVolver:() => { const s = st.ss; if(!s) return; s.paso = 'lista'; s.error = ''; s.det = null; pintarSS(); cargarSets(); },
+  ssSubir:() => { if(st.ss && st.ss.det) importarSet(); },
+  ssOtro:() => { const s = st.ss; s.paso = 'lista'; s.det = null; s.res = null; pintarSS(); cargarSets(); },
+  ssFin:() => { const r = st.ss && st.ss.res; cerrarModal(); if(r) st.ps = {...(st.ps || {}), juego:st.ss.juego, exp:r.exp, q:'', rareza:'', solo:false, sel:[]}; ir('panel', 'singles'); },
+  sDupIdioma:(el) => { const x = db.singles.find(s => s.id === el.dataset.id); if(!x) return; const idioma = x.idioma === 'Inglés' ? 'Español' : 'Inglés';
+    if(db.singles.some(s => s.exp === x.exp && s.codigo === x.codigo && s.nombre === x.nombre && s.idioma === idioma && s.condicion === x.condicion)){ toast(`Ya está cargada en ${idioma.toLowerCase()} (${x.condicion})`); return; }
+    db.singles.splice(db.singles.indexOf(x) + 1, 0, {...x, id:uid('s'), idioma, stock:0, img:'', ejStock:false}); guardar(); render(); toast(`Agregada en ${idioma.toLowerCase()}`); },
+  togAcceso:(el) => { const a = db.accesos.find(x => x.id === el.dataset.id); if(!a) return;
+    const hacer = () => { a.activo = !a.activo; registrar(`${a.activo ? 'Devolvió' : 'Quitó'} el acceso de ${a.nombre}`); guardar(); render(); toast(a.activo ? 'Acceso devuelto' : 'Acceso quitado'); };
+    if(a.activo) confirmar(`${a.nombre} no va a poder entrar más al panel. Lo podés devolver cuando quieras.`, hacer, 'Sí, quitar acceso'); else hacer(); }
+});
+document.addEventListener('input', e => {
+  if(e.target.dataset.in !== 'ssq' || !st.ss) return;
+  st.ss.q = e.target.value; const l = document.getElementById('ss-lista'); if(l) l.innerHTML = listaSetsHTML();
+});
+document.addEventListener('change', e => {
+  if(e.target.dataset.ch !== 'quien') return;
+  st.quien = e.target.value; sSet(KEY + '_quien', st.quien); render(); toast('Ahora ves el panel como ' + quienNombre());
 });
 
 /* =========================================================
